@@ -1,0 +1,25 @@
+{
+  "name": "shyamsundarchandiwala-showcase",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "assets:process": "node scripts/process-assets.mjs",
+    "build:gh-pages": "node scripts/build-gh-pages.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "3.7.7",
+    "@fontsource/cormorant-garamond": "5.3.0",
+    "@fontsource/jost": "5.3.0",
+    "astro": "7.4.14",
+    "gsap": "3.15.1",
+    "lenis": "1.3.30"
+  },
+  "devDependencies": {
+    "sharp": "0.35.6"
+  }
+}

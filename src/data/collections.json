@@ -1,0 +1,468 @@
+{
+  "categories": [
+    {
+      "slug": "jewellery",
+      "name": "Jewellery",
+      "kicker": "92.5 Sterling Craftsmanship",
+      "description": "Statement chokers, bridal enamelled necklaces, traditional shakha & red pola bangles, chandbali earrings, rings and ghungroo payals crafted in hallmarked 92.5 sterling silver.",
+      "heroAssetKey": "user/amethyst-choker-set.jpeg",
+      "subCategories": [
+        { "id": "bangle", "name": "Bangles, Shakha & Pola", "notes": "Traditional silver bangles, lattice cuffs, shakha filigree and crimson bridal pola." },
+        { "id": "necklace", "name": "Necklace (Cheek, Choker, Sita Haar)", "notes": "Heirloom bridal chokers, enamelled harams and gold-touch temple necklaces." },
+        { "id": "earrings", "name": "Earrings (Bali, Jhumka, Tops)", "notes": "Fine silver chandbalis, statement drops, jhumkas and pearl-accented lotkaans." },
+        { "id": "ring", "name": "Ladies Ring", "notes": "Openwork stone-set bands and cocktail rings in 92.5 sterling silver." },
+        { "id": "payal", "name": "Silver Anklet (Payal) & Mangtika", "notes": "Oxidised floral anklets, ghungroo payals and bridal designs." }
+      ],
+      "items": [
+        {
+          "id": "enamel-necklace-set",
+          "name": "Silver Enamel Necklace & Earrings Set",
+          "subCategory": "Necklace",
+          "badge": "Signature",
+          "assetKey": "user/enamel-necklace-set.jpeg",
+          "alt": "Handcrafted 92.5 sterling silver long necklace and drop earrings with red and green enamel work"
+        },
+        {
+          "id": "bridal-enamel-look",
+          "name": "Bridal Enamel Haram Ensemble",
+          "subCategory": "Necklace",
+          "badge": "Bridal",
+          "assetKey": "user/bridal-enamel-model.jpeg",
+          "alt": "Bridal portrait wearing meenakari 92.5 sterling silver necklace and chandelier earrings"
+        },
+        {
+          "id": "ganesh-temple-haram",
+          "name": "Oxidised Temple Haram Necklace Set",
+          "subCategory": "Necklace",
+          "badge": "Heritage",
+          "assetKey": "user/ganesh-temple-haram.jpeg",
+          "alt": "Oxidised silver temple necklace featuring sculpted Ganesh medallion, elephant motifs, ruby accents and pearl drops"
+        },
+        {
+          "id": "amethyst-choker-set",
+          "name": "Amethyst Statement Bridal Necklace",
+          "subCategory": "Necklace",
+          "badge": "Bridal",
+          "assetKey": "user/amethyst-choker-set.jpeg",
+          "alt": "Tiered 92.5 sterling silver necklace and earrings studded with violet amethyst-toned drops"
+        },
+        {
+          "id": "kundan-choker-bridal",
+          "name": "Gold-Touch Bridal Choker & Earrings",
+          "subCategory": "Necklace",
+          "badge": "Showcase",
+          "assetKey": "user/kundan-choker-bridal.jpeg",
+          "alt": "Layered gold-touch sterling silver bridal collar necklace with matching jhumka earrings"
+        },
+        {
+          "id": "red-pola-peacock-bangles",
+          "name": "Silver Peacock & Swastik Pola Bangles",
+          "subCategory": "Bangle",
+          "badge": "Bridal",
+          "assetKey": "user/red-pola-peacock-bangles.jpeg",
+          "alt": "Traditional crimson red Bengali pola bangles ornamented with hallmarked 92.5 silver peacock filigree"
+        },
+        {
+          "id": "red-pola-elephant-bangles",
+          "name": "Silver Oxidised Motif Pola Bangles",
+          "subCategory": "Bangle",
+          "badge": "Traditional",
+          "assetKey": "user/red-pola-elephant-bangles.jpeg",
+          "alt": "Crimson red bridal pola bangles bordered with carved oxidised sterling silver motifs"
+        },
+        {
+          "id": "shakha-oxidised-bangles",
+          "name": "Filigree Silver Shakha Bangles",
+          "subCategory": "Bangle",
+          "badge": "Traditional",
+          "assetKey": "user/shakha-oxidised-bangles.jpeg",
+          "alt": "Pair of white shakha bangles inlaid with oxidised floral sterling silver vine work"
+        },
+        {
+          "id": "shakha-meenakari-bangles",
+          "name": "Enamel Clasp Silver Shakha Bangles",
+          "subCategory": "Bangle",
+          "badge": "Traditional",
+          "assetKey": "user/shakha-meenakari-bangles.jpeg",
+          "alt": "White shakha bangles with sculpted sterling silver floral clasps and crimson enamel cabochons"
+        },
+        {
+          "id": "lattice-gemstone-bangle",
+          "name": "Lattice Multi-Stone Silver Bangle",
+          "subCategory": "Bangle",
+          "badge": "Collection",
+          "assetKey": "user/lattice-gemstone-bangle.jpeg",
+          "alt": "Openwork 92.5 sterling silver bangle studded with ruby red, emerald and onyx cabochon stones"
+        },
+        {
+          "id": "ruby-dual-tone-bangles",
+          "name": "Dual-Tone Ruby Silver Bangles",
+          "subCategory": "Bangle",
+          "badge": "Collection",
+          "assetKey": "user/ruby-dual-tone-bangles.jpeg",
+          "alt": "Pair of gold-touch sterling silver bangles set with alternate crimson and white stones"
+        },
+        {
+          "id": "emerald-stone-bangles",
+          "name": "Dual-Tone Emerald Silver Bangles",
+          "subCategory": "Bangle",
+          "badge": "Showcase",
+          "assetKey": "user/emerald-stone-bangles.jpeg",
+          "alt": "Broad gold-touch sterling silver bangle pair with tear-drop emerald stones and sparkle pavé"
+        },
+        {
+          "id": "sunburst-filigree-kada",
+          "name": "Enamelled Filigree Statement Cuff",
+          "subCategory": "Bangle",
+          "badge": "Signature",
+          "assetKey": "user/sunburst-filigree-kada.jpeg",
+          "alt": "Wide filigree 92.5 sterling silver hinged cuff bracelet with red and green floral enamel medallion"
+        },
+        {
+          "id": "peacock-chandbali-earrings",
+          "name": "Ruby & Emerald Chandbali Earrings",
+          "subCategory": "Earrings",
+          "badge": "New Arrival",
+          "assetKey": "user/peacock-chandbali-earrings.jpeg",
+          "alt": "Peacock-motif 92.5 silver chandbali earrings with crimson and emerald stones and pearl drops"
+        },
+        {
+          "id": "lotkaan-waterfall-earrings",
+          "name": "Multi-Drop Silver Lotkaan Earrings",
+          "subCategory": "Earrings",
+          "badge": "New Arrival",
+          "assetKey": "user/lotkaan-waterfall-earrings.jpeg",
+          "alt": "Elongated sterling silver cascading crystal drop earrings photographed on carved wood"
+        },
+        {
+          "id": "pearl-drop-chain-earrings",
+          "name": "Floral & Pearl Chain Drop Earrings",
+          "subCategory": "Earrings",
+          "badge": "Collection",
+          "assetKey": "user/pearl-drop-chain-earrings.jpeg",
+          "alt": "Floral mother-of-pearl sterling silver studs with delicate twin chains and faceted teardrop crystals"
+        },
+        {
+          "id": "sculpted-jhumka-earrings",
+          "name": "Ghungroo Silver Jhumka Earrings",
+          "subCategory": "Earrings",
+          "badge": "Signature",
+          "assetKey": "user/sculpted-jhumka-earrings.jpeg",
+          "alt": "High-polish 92.5 sterling silver loop-top jhumka earrings finished with silver ghungroo drops"
+        },
+        {
+          "id": "openwork-stone-ring",
+          "name": "Openwork Multi-Stone Ladies Ring",
+          "subCategory": "Ladies Ring",
+          "badge": "Collection",
+          "assetKey": "user/openwork-stone-ring.jpeg",
+          "alt": "Broad lattice 92.5 sterling silver band ring set with ruby red, emerald and black stones"
+        },
+        {
+          "id": "ruby-flower-payal-pair",
+          "name": "Oxidised Ruby Motif Silver Payal",
+          "subCategory": "Anklet",
+          "badge": "Collection",
+          "assetKey": "user/ruby-flower-payal-pair.jpeg",
+          "alt": "Multi-chain oxidised silver payal pair with ruby-stone floral clasps and ghungroo bells"
+        },
+        {
+          "id": "pink-heart-ghungroo-payal",
+          "name": "Ghungroo Bridal Silver Payal",
+          "subCategory": "Anklet",
+          "badge": "Bridal",
+          "assetKey": "user/pink-heart-ghungroo-payal.jpeg",
+          "alt": "Broad silver bridal anklets with delicate pink crystal hearts and clustered ghungroo bells"
+        },
+        {
+          "id": "ruby-floral-payal-worn",
+          "name": "Classic Oxidised Floral Silver Payal",
+          "subCategory": "Anklet",
+          "badge": "Showcase",
+          "assetKey": "user/ruby-floral-payal-worn.jpeg",
+          "alt": "Oxidised 92.5 sterling silver payals worn over embroidered cream attire"
+        },
+        {
+          "id": "bridal-ghungroo-payal-worn",
+          "name": "Dual-Tone Bridal Silver Payal",
+          "subCategory": "Anklet",
+          "badge": "Bridal",
+          "assetKey": "user/bridal-ghungroo-payal-worn.jpeg",
+          "alt": "Festive dual-tone silver and ruby floral bridal anklets with cascading ghungroo beads"
+        }
+      ]
+    },
+    {
+      "slug": "mens",
+      "name": "Men's Collection",
+      "kicker": "Tailored in Sterling",
+      "description": "Devotional inscribed karas, oxidised trishul cuffs, dual-tone chains and solid sterling bracelets engineered in 92.5 silver.",
+      "heroAssetKey": "user/trishul-rudraksha-kara.jpeg",
+      "subCategories": [
+        { "id": "kara", "name": "Kara", "notes": "Heavyweight inscribed and trishul-motif 92.5 sterling silver karas." },
+        { "id": "chain", "name": "Chain", "notes": "Dual-tone, box, curb and rope profiles in hallmarked silver." },
+        { "id": "bracelet", "name": "Bracelet", "notes": "Geometric link and solid sterling men's bracelets available across showrooms." }
+      ],
+      "items": [
+        {
+          "id": "trishul-rudraksha-kara",
+          "name": "Trishul & Rudraksha Men's Silver Kara",
+          "subCategory": "Kara",
+          "badge": "Signature",
+          "assetKey": "user/trishul-rudraksha-kara.jpeg",
+          "alt": "Sculpted 92.5 oxidised silver open cuff kara adorned with Trishul, damaru and Rudraksha bead"
+        },
+        {
+          "id": "hanuman-chalisa-kara",
+          "name": "Inscribed Devotional Men's Silver Kara",
+          "subCategory": "Kara",
+          "badge": "Heritage",
+          "assetKey": "user/hanuman-chalisa-kara.jpeg",
+          "alt": "Heavyweight 92.5 sterling silver men's kara engraved with Hanuman Chalisa verses and honeycomb interior"
+        },
+        {
+          "id": "dual-tone-box-chain",
+          "name": "Dual-Tone Men's Silver Chain",
+          "subCategory": "Chain",
+          "badge": "Showcase",
+          "assetKey": "user/dual-tone-box-chain.jpeg",
+          "alt": "Two-tone 92.5 sterling silver geometric box-link chain displayed on a beige bust"
+        }
+      ]
+    },
+    {
+      "slug": "gift-items",
+      "name": "Gift Items",
+      "kicker": "Ceremonial & Bridal Gifting",
+      "description": "Handcrafted oxidised silver clutches, framed divine artworks, royal silver elephants and bespoke heirloom showpieces for milestone gifting.",
+      "heroAssetKey": "user/royal-silver-elephant.jpeg",
+      "subCategories": [
+        { "id": "bridal-gifting", "name": "Bridal Clutches & Purses", "notes": "Embellished oxidised sterling silver evening clutches and wedding purses." },
+        { "id": "photo-frame", "name": "Photo Frames & Divine Art", "notes": "Framed sterling silver sacred keepsakes for homes and anniversaries." },
+        { "id": "gold-touch", "name": "Gold Touch & Collectibles", "notes": "Sculpted sterling silver elephant figurines and tabletop keepsakes." },
+        { "id": "wood", "name": "Bespoke Showpieces", "notes": "Collectible handcrafted sterling centerpieces crafted for heirloom interiors." }
+      ],
+      "items": [
+        {
+          "id": "oxidised-silver-clutch",
+          "name": "Oxidised Silver Stone Clutch",
+          "subCategory": "Bridal Gifting",
+          "badge": "Bridal",
+          "assetKey": "user/oxidised-silver-clutch.jpeg",
+          "alt": "Hand-carved oxidised silver clutch purse centered with pearl, ruby and turquoise stone work"
+        },
+        {
+          "id": "clutch-evening-model",
+          "name": "Silver Evening Clutch Ensemble",
+          "subCategory": "Bridal Gifting",
+          "badge": "Showcase",
+          "assetKey": "user/clutch-evening-model.jpeg",
+          "alt": "Statement sterling silver lattice clutch purse styled with contemporary evening wear"
+        },
+        {
+          "id": "radha-krishna-frame",
+          "name": "Framed Silver Radha Krishna Art",
+          "subCategory": "Photo Frame",
+          "badge": "Gifting",
+          "assetKey": "user/radha-krishna-frame.jpeg",
+          "alt": "Timber-framed 92.5 sterling silver Radha Krishna swing relief with dimensional botanical detailing"
+        },
+        {
+          "id": "royal-silver-elephant",
+          "name": "Gold-Touch Silver Elephant Figurine",
+          "subCategory": "Gold Touch",
+          "badge": "Signature",
+          "assetKey": "user/royal-silver-elephant.jpeg",
+          "alt": "Handcrafted 92.5 sterling silver royal elephant collectible with gold-touch caparison details"
+        },
+        {
+          "id": "ornate-silver-elephant",
+          "name": "Ornate Sterling Silver Elephant",
+          "subCategory": "Collectibles",
+          "badge": "Showcase",
+          "assetKey": "user/ornate-silver-elephant.jpeg",
+          "alt": "Trumpeting sterling silver elephant sculpture with floral saddle chasing on dark marble"
+        },
+        {
+          "id": "vintage-telephone-showpiece",
+          "name": "Heritage Silver Rotary Telephone",
+          "subCategory": "Bespoke Showpieces",
+          "badge": "Bespoke",
+          "assetKey": "user/vintage-telephone-showpiece.jpeg",
+          "alt": "Bespoke solid sterling silver vintage rotary telephone centerpiece crafted with scrolling relief"
+        },
+        {
+          "id": "sculpted-hookah-showpiece",
+          "name": "Sculpted Silver Collectible Base",
+          "subCategory": "Bespoke Showpieces",
+          "badge": "Bespoke",
+          "assetKey": "user/sculpted-hookah-showpiece.jpeg",
+          "alt": "Hand-sculpted 92.5 sterling silver portrait vessel showpiece displayed on matte slate"
+        }
+      ]
+    },
+    {
+      "slug": "utensils",
+      "name": "Utensils",
+      "kicker": "Heirloom & Pooja Silverware",
+      "description": "Traditional dinner sets, antique and plain glasses, katarinas, mirror-finished pooja vessels and sculpted silver aarti diyas.",
+      "heroAssetKey": "user/peacock-aarti-diya.jpeg",
+      "subCategories": [
+        { "id": "pooja-silverware", "name": "Pooja Vessels & Aarti Diyas", "notes": "Sculpted peacock diyas, ruby-accented lamps and traditional pooja ware." },
+        { "id": "dinner-set", "name": "Dinner Set", "notes": "Complete sterling silver thalis, katoris, glasses and spoons available in showroom." },
+        { "id": "antique-glass", "name": "Antique & Plain Glass", "notes": "Nakshi-bordered and mirror-finished sterling tumblers." },
+        { "id": "katarina", "name": "Katarina & Serving Bowls", "notes": "Fine silver katoris, panchaptra and milestone diningware." }
+      ],
+      "items": [
+        {
+          "id": "peacock-aarti-diya",
+          "name": "Sculpted Peacock Silver Aarti Diya",
+          "subCategory": "Pooja Silverware",
+          "badge": "Signature",
+          "assetKey": "user/peacock-aarti-diya.jpeg",
+          "alt": "Standing 92.5 sterling silver oil lamp crowned with a detailed peacock sculpture"
+        },
+        {
+          "id": "ruby-stand-silver-diya",
+          "name": "Ruby-Accent Silver Aarti Lamp",
+          "subCategory": "Pooja Silverware",
+          "badge": "Ceremonial",
+          "assetKey": "user/ruby-stand-silver-diya.jpeg",
+          "alt": "Mirror-finished sterling silver oil lamp featuring a ruby-stone finial holder"
+        },
+        {
+          "id": "panchapatra-pooja-vessel",
+          "name": "Shankh-Handle Silver Pooja Vessel",
+          "subCategory": "Katarina",
+          "badge": "Pure Silver",
+          "assetKey": "user/panchapatra-pooja-vessel.jpeg",
+          "alt": "Smooth mirror-finished pure silver spouted pooja ladle with embossed floral handle"
+        }
+      ]
+    },
+    {
+      "slug": "silver-idols",
+      "name": "Silver Idols",
+      "kicker": "Sacred Craftsmanship",
+      "description": "Revered Maa Durga murtis, framed Radha Krishna ensembles, pooja sindur koutos and sacred altar pieces sculpted with devotion.",
+      "heroAssetKey": "user/durga-maa-idol.jpeg",
+      "subCategories": [
+        { "id": "mata-ji", "name": "Mata Ji & Maa Durga", "notes": "Intricate arch-framed Devi Durga murtis with fine filigree detailing." },
+        { "id": "krishna-ji", "name": "Krishna Ji", "notes": "Framed Radha Krishna artwork and devotional keepsakes." },
+        { "id": "lakshmi-ganesh", "name": "Lakshmi Ganesh", "notes": "Auspicious pairs on lotus pedestals available across showrooms." },
+        { "id": "shiv-parivar", "name": "Shiv Parivar", "notes": "Detailed sacred family ensembles crafted in pure silver." },
+        { "id": "ram-darbar", "name": "Ram Darbar", "notes": "Traditional arch-framed Ram Darbar sculptures." },
+        { "id": "solid-murti", "name": "Solid Murti & Pooja Altars", "notes": "Solid silver murtis, ceremonial diyas and sindur koutos." }
+      ],
+      "items": [
+        {
+          "id": "durga-maa-idol",
+          "name": "92.5 Silver Maa Durga Temple Murti",
+          "subCategory": "Mata Ji",
+          "badge": "Sacred",
+          "assetKey": "user/durga-maa-idol.jpeg",
+          "alt": "Intricately sculpted solid silver Maa Durga idol seated inside an ornate floral arch with carved throne"
+        },
+        {
+          "id": "radha-krishna-altar-frame",
+          "name": "Silver Radha Krishna Sacred Frame",
+          "subCategory": "Krishna Ji",
+          "badge": "Devotional",
+          "assetKey": "user/radha-krishna-frame.jpeg",
+          "alt": "Framed sterling silver Radha Krishna relief depicting Vrindavan swing scene"
+        },
+        {
+          "id": "altar-peacock-diya",
+          "name": "Sanctuary Peacock Silver Diya",
+          "subCategory": "Solid Murti",
+          "badge": "Ceremonial",
+          "assetKey": "user/peacock-aarti-diya.jpeg",
+          "alt": "Traditional chased sterling silver temple lamp with sculpted peacock finial"
+        }
+      ]
+    }
+  ],
+  "homeTiles": [
+    { "name": "Necklace", "href": "/collections/jewellery#necklace", "assetKey": "user/enamel-necklace-set.jpeg", "alt": "92.5 silver enamel long necklace and earrings" },
+    { "name": "Pooja & Utensils", "href": "/collections/utensils", "assetKey": "user/panchapatra-pooja-vessel.jpeg", "alt": "Mirror-finished sterling silver pooja vessel" },
+    { "name": "Men's Collection", "href": "/collections/mens", "assetKey": "user/trishul-rudraksha-kara.jpeg", "alt": "Oxidised silver trishul and rudraksha men's kara" },
+    { "name": "Silver Bangles", "href": "/collections/jewellery#bangle", "assetKey": "user/sunburst-filigree-kada.jpeg", "alt": "Wide filigree sterling silver statement cuff bangle" },
+    { "name": "Earrings", "href": "/collections/jewellery#earrings", "assetKey": "user/peacock-chandbali-earrings.jpeg", "alt": "Ruby and emerald peacock motif silver chandbali earrings" },
+    { "name": "Temple Haram", "href": "/collections/jewellery#necklace", "assetKey": "user/ganesh-temple-haram.jpeg", "alt": "Oxidised silver Ganesh temple haram necklace" },
+    { "name": "Silver Anklet (Payal)", "href": "/collections/jewellery#payal", "assetKey": "user/ruby-flower-payal-pair.jpeg", "alt": "Multi-chain oxidised silver payal pair" },
+    { "name": "Silver Idols", "href": "/collections/silver-idols", "assetKey": "user/durga-maa-idol.jpeg", "alt": "Intricately sculpted 92.5 silver Maa Durga temple murti" },
+    { "name": "Aarti Silverware", "href": "/collections/utensils#pooja-silverware", "assetKey": "user/peacock-aarti-diya.jpeg", "alt": "Sculpted sterling silver peacock aarti diya" },
+    { "name": "Silver Pola", "href": "/collections/jewellery#bangle", "assetKey": "user/red-pola-peacock-bangles.jpeg", "alt": "Crimson Bengali bridal pola bangles with silver filigree" },
+    { "name": "Silver Shakha", "href": "/collections/jewellery#bangle", "assetKey": "user/shakha-meenakari-bangles.jpeg", "alt": "White shakha bangles with silver and crimson enamel motifs" },
+    { "name": "Silver Gift Items", "href": "/collections/gift-items", "assetKey": "user/royal-silver-elephant.jpeg", "alt": "Handcrafted 92.5 silver royal elephant collectible" }
+  ],
+  "editorials": [
+    {
+      "id": "new-arrivals",
+      "label": "New Arrivals",
+      "heading": "Fresh silver silhouettes",
+      "copy": "From cascading Silver Lotkaan drops and peacock chandbali earrings to enamelled cuffs and oxidised temple harams—discover designs arriving across our showrooms.",
+      "highlights": ["Silver Lotkaan", "Chandbali Earrings", "Filigree Bangles", "Temple Harams"],
+      "assetKey": "user/ganesh-temple-haram.jpeg",
+      "alt": "Oxidised 92.5 sterling silver Ganesh temple haram necklace with matching earrings",
+      "primaryCta": { "label": "Explore New Arrivals", "href": "/collections/jewellery" },
+      "whatsappMessage": "Hello Shyam Sundar Chandiwala, I would like to enquire about New Arrivals."
+    },
+    {
+      "id": "bridal-gifting",
+      "label": "Bridal & Gifting",
+      "heading": "Heirlooms for every celebration",
+      "copy": "Curate bridal chokers, red & silver pola bangles, embellished oxidised clutches and sculpted collectibles crafted for weddings, anniversaries and milestone gifting.",
+      "highlights": ["Bridal Chokers", "Silver Clutch / Purse", "Silver Pola", "Gift Collectibles"],
+      "assetKey": "user/kundan-choker-bridal.jpeg",
+      "alt": "Bridal portrait wearing gold-touch sterling silver choker and earrings against crimson velvet",
+      "primaryCta": { "label": "Explore Gifting", "href": "/collections/gift-items" },
+      "whatsappMessage": "Hello Shyam Sundar Chandiwala, I would like to enquire about Bridal & Silver Gifting."
+    },
+    {
+      "id": "silver-idols",
+      "label": "Divine Collection",
+      "heading": "Sacred idols in pure silver",
+      "copy": "Revered Maa Durga temple murtis, framed Radha Krishna art, Krishna Ji, Shiv Parivar, Lakshmi Ganesh and ceremonial aarti diyas crafted to bless home sanctuaries.",
+      "highlights": ["Maa Durga Murti", "Radha Krishna Art", "Lakshmi Ganesh", "Peacock Aarti Diya"],
+      "assetKey": "user/durga-maa-idol.jpeg",
+      "alt": "Handcrafted 92.5 silver Maa Durga temple murti flanked by glowing diyas and lotuses",
+      "primaryCta": { "label": "View Silver Idols", "href": "/collections/silver-idols" },
+      "whatsappMessage": "Hello Shyam Sundar Chandiwala, I would like to enquire about Silver Idols."
+    }
+  ],
+  "genderTiles": [
+    {
+      "id": "women",
+      "label": "Women",
+      "subtitle": "Enamel Harams, Bridal Pola, Chandbalis & Clutches",
+      "href": "/collections/jewellery",
+      "assetKey": "user/clutch-evening-model.jpeg",
+      "alt": "Contemporary silver evening clutch and drop earrings collection for women"
+    },
+    {
+      "id": "men",
+      "label": "Men",
+      "subtitle": "Inscribed Karas, Trishul Cuffs & Two-Tone Chains",
+      "href": "/collections/mens",
+      "assetKey": "user/trishul-rudraksha-kara.jpeg",
+      "alt": "Oxidised 92.5 sterling silver trishul and rudraksha kara for men"
+    },
+    {
+      "id": "sacred-gifting",
+      "label": "Sacred & Gifting",
+      "subtitle": "Divine Murtis, Aarti Diyas & Silver Collectibles",
+      "href": "/collections/gift-items",
+      "assetKey": "user/peacock-aarti-diya.jpeg",
+      "alt": "Handcrafted sterling silver peacock aarti diya and ceremonial keepsakes"
+    }
+  ],
+  "quickCategories": [
+    { "name": "Silver Idols", "href": "/collections/silver-idols", "icon": "idol" },
+    { "name": "Silver Crown", "href": "/collections/silver-idols", "icon": "crown" },
+    { "name": "Silver Lamp", "href": "/collections/utensils#pooja-silverware", "icon": "lamp" },
+    { "name": "Silver Purse", "href": "/collections/gift-items#bridal-gifting", "icon": "purse" },
+    { "name": "Men's Kara", "href": "/collections/mens#kara", "icon": "watch" },
+    { "name": "Silver Bangles", "href": "/collections/jewellery#bangle", "icon": "bangle" }
+  ]
+}

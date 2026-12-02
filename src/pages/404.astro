@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../utils/data';
+---
+
+<BaseLayout
+  title={`Page Not Found | ${site.brand.name}`}
+  description="The requested page could not be found. Explore Shyam Sundar Chandiwala collections and showrooms."
+>
+  <section class="section section--ivory not-found">
+    <div class="container-narrow not-found__inner">
+      <span class="eyebrow">404</span>
+      <h1 class="display-title not-found__title">Page Not Found</h1>
+      <p class="section-sub">
+        The silver showcase page you requested could not be found. Return home or browse our collections and showrooms.
+      </p>
+      <div class="not-found__actions">
+        <a href="/" class="btn btn--primary">Back to Home</a>
+        <a href="/collections" class="btn btn--outline">View Collections</a>
+        <a href="/showrooms" class="btn btn--outline">Find a Showroom</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found__inner {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+    padding-block: 3rem;
+  }
+
+  .not-found__title {
+    font-size: var(--text-3xl);
+  }
+
+  .not-found__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.85rem;
+    margin-top: 0.5rem;
+  }
+</style>

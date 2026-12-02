@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.gh-pages-dist/
+.astro/
+scripts/raw_assets/
+scripts/raw-download-report.json
+WhatsApp Image*.jpeg
+.DS_Store
+Thumbs.db
+*.log

@@ -1,0 +1,8 @@
+---
+import LegalDocument from '../components/LegalDocument.astro';
+import { legal, type LegalPageData } from '../utils/data';
+
+const doc = legal.pages['privacy-policy'] as LegalPageData;
+---
+
+<LegalDocument doc={doc} />

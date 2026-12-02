@@ -1,0 +1,57 @@
+{
+  "announcements": [
+    {
+      "id": "advance-booking",
+      "text": "Advance Booking Plan · Guaranteed Savings",
+      "href": "/services#advance-booking",
+      "cta": "Learn more"
+    },
+    {
+      "id": "purity-promise",
+      "text": "92.5 Hallmarked Silver · 1 Year Warranty",
+      "href": "/collections",
+      "cta": "Explore"
+    },
+    {
+      "id": "old-silver-exchange",
+      "text": "Old Silver Exchange · Transparent Value",
+      "href": "/services#old-silver-exchange",
+      "cta": "Enquire"
+    }
+  ],
+  "heroVideo": {
+    "active": true,
+    "mp4Src": "/assets/hero/hero-reel.mp4",
+    "posterSrc": "/assets/hero/hero-poster.webp",
+    "posterAssetKey": "user/bridal-enamel-model.jpeg",
+    "ariaLabel": "Shyam Sundar Chandiwala 92.5 sterling silver showcase reel"
+  },
+  "seasonalBanner": {
+    "active": false,
+    "id": "dhanteras-2026",
+    "title": "Dhanteras 2026 Showcase",
+    "validNote": "Seasonal archive (1st Nov – 8th Nov 2026). Toggle active=true for next festive campaign.",
+    "imageAssetKey": "user/durga-maa-idol.jpeg",
+    "href": "/collections/silver-idols"
+  },
+  "heroSlides": [
+    {
+      "id": "hero-bridal-enamel",
+      "assetKey": "user/bridal-enamel-model.jpeg",
+      "alt": "Bridal portrait in crimson and beige silk saree wearing 92.5 silver enamel necklace and chandelier earrings by Shyam Sundar Chandiwala",
+      "position": "center 16%"
+    },
+    {
+      "id": "hero-evening-clutch",
+      "assetKey": "user/clutch-evening-model.jpeg",
+      "alt": "Evening portrait featuring a handcrafted oxidised 92.5 sterling silver clutch purse with stone accents",
+      "position": "center 18%"
+    },
+    {
+      "id": "hero-statement-necklace",
+      "assetKey": "user/amethyst-choker-set.jpeg",
+      "alt": "Statement sterling silver bridal necklace and waterfall earrings set with violet stones against deep crimson velvet",
+      "position": "center 52%"
+    }
+  ]
+}

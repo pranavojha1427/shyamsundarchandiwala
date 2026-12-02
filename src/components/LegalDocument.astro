@@ -1,0 +1,400 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FinalCta from './FinalCta.astro';
+import { site, buildWhatsappUrl, type LegalPageData } from '../utils/data';
+
+interface Props {
+  doc: LegalPageData;
+}
+
+const { doc } = Astro.props;
+const whatsappHref = buildWhatsappUrl(`Hello Shyam Sundar Chandiwala, I have a query regarding your ${doc.title}.`);
+
+const headings = doc.blocks
+  .map((block, index) => (block.type === 'heading' && block.text ? { id: `section-${index}`, text: block.text } : null))
+  .filter((x): x is { id: string; text: string } => Boolean(x));
+
+const fieldLabels = new Set(['Name', 'Designation', 'Company', 'Email', 'Phone', 'Address', 'Website', 'Personal Information', 'Usage Data', 'Uploaded Content']);
+---
+
+<BaseLayout title={`${doc.title} | ${site.brand.name}`} description={doc.seoDescription}>
+  <section class="section section--ink legal-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{doc.title}</span>
+      </nav>
+
+      <div class="legal-hero__head">
+        <span class="eyebrow">{doc.eyebrow}</span>
+        <span class="glitter-sparks" aria-hidden="true">
+          <span class="glitter-star"></span>
+          <span class="glitter-star glitter-star--sm"></span>
+        </span>
+      </div>
+      <h1 class="display-title legal-hero__title glitter-text--silver">{doc.title}</h1>
+      <p class="legal-hero__sub">
+        Official policy documentation for {site.brand.name} ({site.brand.shortName}).
+      </p>
+
+      <div class="legal-hero__nav" aria-label="Legal policy pages">
+        {site.legalLinks.map((item) => {
+          const isCurrent = item.href === `/${doc.slug}`;
+          return (
+            <a
+              href={item.href}
+              class={`legal-tab ${isCurrent ? 'is-current' : ''}`}
+              aria-current={isCurrent ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--ivory legal-body">
+    <div class="container legal-body__grid">
+      <aside class="legal-sidebar" data-reveal>
+        <div class="legal-toc" data-tilt-card>
+          <span class="legal-sidebar__kicker">On This Page</span>
+          <ul class="legal-toc__list">
+            {headings.map((h) => (
+              <li>
+                <a href={`#${h.id}`}>{h.text}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="legal-desk" data-tilt-card>
+          <span class="legal-sidebar__kicker">{site.brand.name}</span>
+          <h2 class="display-title legal-desk__title">Customer Care & Policy Desk</h2>
+          <p class="legal-desk__hours">{site.contact.helpDeskHours}</p>
+          <ul class="legal-desk__meta">
+            <li>
+              <span>Phone</span>
+              <a href={site.contact.phoneHref}>{site.contact.phoneDisplay}</a>
+            </li>
+            <li>
+              <span>Email</span>
+              <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
+            </li>
+          </ul>
+          <div class="legal-desk__actions">
+            <a href={whatsappHref} target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp btn--sm btn--glint">
+              Enquire on WhatsApp
+            </a>
+            <a href="/contact" class="btn btn--outline-light btn--sm">
+              Contact Form
+            </a>
+          </div>
+        </div>
+      </aside>
+
+      <article class="legal-content" data-reveal>
+        {doc.blocks.map((block, index) => {
+          if (block.type === 'heading' && block.text) {
+            return (
+              <h2 id={`section-${index}`} class="section-heading legal-content__h2">
+                {block.text}
+              </h2>
+            );
+          }
+          if (block.type === 'list' && block.items) {
+            return (
+              <ul class="legal-content__list">
+                {block.items.map((item) => {
+                  const colonIdx = item.indexOf(':');
+                  const hasLabel = colonIdx > 0 && colonIdx <= 30 && fieldLabels.has(item.slice(0, colonIdx).trim());
+                  return (
+                    <li>
+                      {hasLabel ? (
+                        <>
+                          <strong>{item.slice(0, colonIdx + 1)}</strong>
+                          {item.slice(colonIdx + 1)}
+                        </>
+                      ) : (
+                        item
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            );
+          }
+          const txt = block.text || '';
+          const colonIdx = txt.indexOf(':');
+          const hasFieldLabel = colonIdx > 0 && colonIdx <= 20 && fieldLabels.has(txt.slice(0, colonIdx).trim());
+          return (
+            <p class="legal-content__p">
+              {hasFieldLabel ? (
+                <>
+                  <strong>{txt.slice(0, colonIdx + 1)}</strong>
+                  {txt.slice(colonIdx + 1)}
+                </>
+              ) : (
+                txt
+              )}
+            </p>
+          );
+        })}
+      </article>
+    </div>
+  </section>
+
+  <FinalCta />
+</BaseLayout>
+
+<style>
+  .legal-hero {
+    padding-block: clamp(2.5rem, 5vw, 4.25rem);
+    border-bottom: 1px solid rgba(158, 27, 36, 0.42);
+  }
+
+  .breadcrumbs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: var(--text-xs);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-silver);
+    margin-bottom: 1.5rem;
+  }
+
+  .breadcrumbs a:hover {
+    color: var(--color-ivory);
+  }
+
+  .legal-hero__head {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .legal-hero__title {
+    font-size: clamp(2.4rem, 1.8rem + 2.5vw, 4.25rem);
+    margin-top: 0.65rem;
+    color: var(--color-white);
+  }
+
+  .legal-hero__sub {
+    margin-top: 0.65rem;
+    color: var(--color-silver);
+    font-size: 1rem;
+    max-width: 56ch;
+  }
+
+  .legal-hero__nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-top: 1.75rem;
+  }
+
+  .legal-tab {
+    padding: 0.55rem 1.05rem;
+    font-size: 0.74rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-silver);
+    border: 1px solid var(--color-border-dark);
+    background-color: rgba(246, 241, 231, 0.04);
+    transition: background-color 0.25s var(--ease-luxury), color 0.25s var(--ease-luxury), border-color 0.25s var(--ease-luxury);
+  }
+
+  .legal-tab:hover,
+  .legal-tab.is-current {
+    background-color: var(--color-red-deep);
+    background-image: var(--gradient-crimson);
+    color: var(--color-ivory);
+    border-color: var(--color-red);
+  }
+
+  .legal-body__grid {
+    display: grid;
+    grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
+    gap: clamp(2rem, 4.5vw, 4rem);
+    align-items: start;
+  }
+
+  .legal-sidebar {
+    position: sticky;
+    top: calc(var(--header-height) + 1.5rem);
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .legal-toc {
+    padding: 1.45rem;
+    background-color: var(--color-beige-light);
+    background-image: var(--gradient-beige-light);
+    border: 1px solid var(--color-border-strong);
+    border-top: 2px solid var(--color-red);
+  }
+
+  .legal-sidebar__kicker {
+    display: block;
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-accent-text);
+    margin-bottom: 0.8rem;
+  }
+
+  .legal-toc__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .legal-toc__list a {
+    font-size: 0.88rem;
+    color: var(--color-ink);
+    line-height: 1.4;
+    transition: color 0.2s var(--ease-luxury), padding-left 0.2s var(--ease-luxury);
+  }
+
+  .legal-toc__list a:hover {
+    color: var(--color-accent-text);
+    padding-left: 4px;
+  }
+
+  .legal-desk {
+    padding: 1.5rem;
+    background-color: var(--color-ink);
+    background-image: var(--gradient-black);
+    color: var(--color-ivory);
+    border: 1px solid rgba(158, 27, 36, 0.45);
+  }
+
+  .legal-desk .legal-sidebar__kicker {
+    color: var(--color-accent-on-dark);
+  }
+
+  .legal-desk__title {
+    font-size: 1.45rem;
+    color: var(--color-ivory);
+    margin-bottom: 0.35rem;
+  }
+
+  .legal-desk__hours {
+    font-size: 0.85rem;
+    color: var(--color-silver);
+    margin-bottom: 1rem;
+  }
+
+  .legal-desk__meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--color-border-dark);
+    margin-bottom: 1.15rem;
+  }
+
+  .legal-desk__meta li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+  }
+
+  .legal-desk__meta span {
+    font-size: 0.66rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-silver);
+  }
+
+  .legal-desk__meta a {
+    font-size: 0.9rem;
+    color: var(--color-ivory);
+    overflow-wrap: anywhere;
+  }
+
+  .legal-desk__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+
+  .legal-content {
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border-strong);
+    box-shadow: 0 12px 32px rgba(15, 15, 16, 0.05);
+  }
+
+  .legal-content__h2 {
+    font-size: clamp(1.45rem, 1.2rem + 0.9vw, 2rem);
+    color: var(--color-accent-text);
+    padding-top: 1.6rem;
+    padding-bottom: 0.45rem;
+    margin-top: 1.4rem;
+    margin-bottom: 0.85rem;
+    border-bottom: 1px solid var(--color-border);
+    scroll-margin-top: calc(var(--header-height) + 1.5rem);
+  }
+
+  .legal-content__h2:first-child {
+    margin-top: 0;
+    padding-top: 0;
+  }
+
+  .legal-content__p {
+    font-size: 0.98rem;
+    line-height: 1.78;
+    color: var(--color-text-secondary);
+    margin-bottom: 0.85rem;
+    overflow-wrap: anywhere;
+  }
+
+  .legal-content__p strong {
+    color: var(--color-ink);
+  }
+
+  .legal-content__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    margin-block: 0.85rem 1.2rem;
+    padding: 0.95rem 1.15rem;
+    background-color: var(--color-beige-light);
+    border-left: 3px solid var(--color-red);
+  }
+
+  .legal-content__list li {
+    position: relative;
+    padding-left: 0.95rem;
+    font-size: 0.94rem;
+    line-height: 1.65;
+    color: var(--color-ink);
+  }
+
+  .legal-content__list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.62rem;
+    width: 5px;
+    height: 5px;
+    background-color: var(--color-red);
+  }
+
+  @media (max-width: 960px) {
+    .legal-body__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .legal-sidebar {
+      position: static;
+    }
+  }
+</style>

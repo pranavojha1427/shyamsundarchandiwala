@@ -1,0 +1,313 @@
+{
+  "brand": {
+    "name": "Shyam Sundar Chandiwala",
+    "shortName": "SSC",
+    "tagline": "The Shine of Purity",
+    "heroStatement": "A Legacy of Silver. A Tradition of Trust.",
+    "positioning": "92.5 sterling silver jewellery, silverware, utensils, divine silver idols and heirloom silver gifts.",
+    "values": [
+      {
+        "title": "Purity",
+        "description": "92.5 hallmarked sterling silver crafted and verified for lasting brilliance."
+      },
+      {
+        "title": "Precision",
+        "description": "Thoughtful detailing across traditional karigari and contemporary silhouettes."
+      },
+      {
+        "title": "Trust",
+        "description": "Price transparency, certified craftsmanship and warm showroom guidance."
+      }
+    ]
+  },
+  "contact": {
+    "phoneDisplay": "+91 86532 81818",
+    "phoneHref": "tel:+918653281818",
+    "whatsappNumber": "918653281818",
+    "whatsappBaseUrl": "https://wa.me/918653281818",
+    "email": "info@shyamsundarchandiwala.com",
+    "helpDeskHours": "Mon–Sun, 10:30 AM – 9:00 PM",
+    "profilePdf": "/assets/docs/Profile.pdf",
+    "ecommerceUrl": "https://shyamsundarchandiwala.com/",
+    "socials": [
+      {
+        "name": "Instagram",
+        "href": "https://www.instagram.com/shyamsundar_chandiwala/",
+        "handle": "@shyamsundar_chandiwala"
+      },
+      {
+        "name": "Facebook",
+        "href": "https://www.facebook.com/sschandiwala/",
+        "handle": "sschandiwala"
+      },
+      {
+        "name": "YouTube",
+        "href": "https://www.youtube.com/@shyamsundarchandiwala",
+        "handle": "@shyamsundarchandiwala"
+      },
+      {
+        "name": "LinkedIn",
+        "href": "https://www.linkedin.com/in/shyamsundarchandiwala/",
+        "handle": "shyamsundarchandiwala"
+      },
+      {
+        "name": "X",
+        "href": "https://x.com/SSC_LLP",
+        "handle": "@SSC_LLP"
+      }
+    ]
+  },
+  "brandFilm": {
+    "youtubeId": "C2ky92HfEKw",
+    "youtubeUrl": "https://www.youtube.com/watch?v=C2ky92HfEKw",
+    "title": "The House of Shyam Sundar Chandiwala",
+    "caption": "Step inside our showrooms and explore the artistry behind every piece of 92.5 sterling silver."
+  },
+  "story": {
+    "headline": "A trusted name in silver",
+    "lead": "Founded by Mr. Sundar Bhalotia and Mr. Shyam Bhalotia, Shyam Sundar Chandiwala is built on quality, craftsmanship and lasting relationships.",
+    "mission": "Bring the timeless elegance of fine silver craftsmanship to discerning customers across India, with purity, thoughtful design, price transparency and trusted quality.",
+    "vision": "Build high-visibility, high-credibility retail destinations across India that stand for Purity, Precision and Trust—each offering silver jewellery, silverware, gift items and divine religious idols.",
+    "communityPromise": "Support local economies and celebrate the cultural heritage of every community we serve.",
+    "foundersGroup": "Brothers Shyam and Sundar Bhalotia lead a diversified group spanning real estate, healthcare and lifestyle ventures.",
+    "showTeam": true
+  },
+  "aboutPage": {
+    "heroEyebrow": "Who We Are",
+    "heroTitle": "Welcome to Shyam Sundar Chandiwala",
+    "introParagraphs": [
+      "Our mission is to bring the timeless elegance of fine silver craftsmanship to discerning customers across India. As a premier silver showroom destination for those who value heritage and style, we showcase our artistry across Durgapur, Asansol, Siliguri, Kolkata, Deoghar, Gaya, Guwahati, Ranchi, Delhi, Dhanbad, Purulia, Bhagalpur, Bokaro, Raigarh, Burdwan, Bhubaneswar, Kanpur and Hazaribagh.",
+      "Renowned for balancing purity with thoughtful design, our showrooms offer an unparalleled experience, price transparency, and trusted quality for every milestone and special gift.",
+      "With every new location, we remain committed to supporting local economies and celebrating the rich cultural heritage of the communities we serve."
+    ],
+    "whyChoose": [
+      {
+        "title": "Purity",
+        "subtitle": "The Shine of Purity",
+        "iconAssetKey": "about/shield-1.png"
+      },
+      {
+        "title": "Hallmark",
+        "subtitle": "Get Hallmarked Silver",
+        "iconAssetKey": "about/hm1.png"
+      },
+      {
+        "title": "Trending Collection",
+        "subtitle": "Catch the Trend. Set the Vibe.",
+        "iconAssetKey": "about/brush-1.png"
+      },
+      {
+        "title": "Friendly Support",
+        "subtitle": "Supportive Staff to Guide Every Visit",
+        "iconAssetKey": "about/customer-service-1.png"
+      },
+      {
+        "title": "Trusted Guarantee",
+        "subtitle": "Continuous Innovation of New Craftsmanship",
+        "iconAssetKey": "about/puzzle-1.png"
+      },
+      {
+        "title": "Flexibility",
+        "subtitle": "Designed to Move with You.",
+        "iconAssetKey": "about/flexibility-1.png"
+      }
+    ],
+    "foundersSection": {
+      "lead": "From vision to ventures — the story of the group powering Shyam Sundar Chandiwala.",
+      "groupLogoKey": "about/hn-logo.png",
+      "subTitle": "The Founding Pillars — Sundar Bhalotia & Shyam Bhalotia",
+      "experienceHeadline": "Over 30 Years of Business Integrity",
+      "copy": "With over seven decades of entrepreneurial experience, brothers Shyam & Sundar Bhalotia have laid the foundation for a group built on trust, quality, and long-term vision. From real estate and healthcare to lifestyle ventures, their leadership continues to guide businesses rooted in relationships and responsibility.",
+      "founders": [
+        {
+          "name": "Sundar Bhalotia",
+          "role": "Founding Pillar",
+          "assetKey": "team/SUNDAR.webp",
+          "alt": "Sundar Bhalotia, Founding Pillar of Shyam Sundar Chandiwala"
+        },
+        {
+          "name": "Shyam Bhalotia",
+          "role": "Founding Pillar",
+          "assetKey": "team/Screenshot-2025-09-22-140301-1.png",
+          "alt": "Shyam Bhalotia, Founding Pillar of Shyam Sundar Chandiwala"
+        }
+      ]
+    },
+    "missionParagraphs": [
+      "At Shyam Sundar Chandiwala, our mission is to bring the timeless elegance of fine silver craftsmanship to discerning customers across India. We believe that true growth is measured not just in numbers, but in purpose—which is why every showroom we open reflects our enduring promise to uphold the highest standards of purity, thoughtful design, price transparency, and trusted quality.",
+      "With every milestone, special gift, and new location, we remain deeply committed to supporting local economies and celebrating the rich cultural heritage of the communities we serve. As we bring “The Shine of Purity” to life across the nation, we warmly invite premier retail destinations to join us in making heritage craftsmanship accessible to more homes and hearts."
+    ],
+    "visionParagraphs": [
+      "Our vision is to establish high-visibility, high-credibility retail destinations across India that embody the foundational values of our brand: Purity, Precision, and Trust.",
+      "Each Shyam Sundar Chandiwala showroom is thoughtfully designed to offer a seamless and enriching visit. We aim to be the nationwide benchmark for fine silver by bringing together a curated selection of exquisite silver jewellery, timeless silverware, memorable gift items, and divine religious idols—each piece crafted with meticulous attention to detail and absolute price transparency."
+    ],
+    "team": [
+      {
+        "name": "Shilpa Bhalotia",
+        "role": "Founder",
+        "assetKey": "team/shilpa.webp",
+        "alt": "Shilpa Bhalotia, Shyam Sundar Chandiwala"
+      },
+      {
+        "name": "Tejas Bhalotia",
+        "role": "Management",
+        "assetKey": "team/Tejas-Bhalotia.webp",
+        "alt": "Tejas Bhalotia, Management at Shyam Sundar Chandiwala"
+      },
+      {
+        "name": "Ravi Bhalotia",
+        "role": "Management",
+        "assetKey": "team/Ravi-Bhalotia.webp",
+        "alt": "Ravi Bhalotia, Management at Shyam Sundar Chandiwala"
+      },
+      {
+        "name": "Amit Kumar Tiwari",
+        "role": "General Manager",
+        "assetKey": "team/AMIT-SIR.webp",
+        "alt": "Amit Kumar Tiwari, General Manager at Shyam Sundar Chandiwala"
+      }
+    ],
+    "milestoneLabel": "Over 100,000 Designs Completed for Happy Clients"
+  },
+  "whySsc": {
+    "pillars": [
+      {
+        "id": "purity",
+        "title": "92.5 Sterling Purity",
+        "description": "Every ornament and silver article is crafted to strict purity standards."
+      },
+      {
+        "id": "hallmark",
+        "title": "Hallmark Assurance",
+        "description": "Authentic hallmarked pieces backed by transparent quality verification."
+      },
+      {
+        "id": "variety",
+        "title": "Endless Variety",
+        "description": "Trendy designs with a constantly refreshed showroom collection across categories."
+      },
+      {
+        "id": "support",
+        "title": "Warm Guidance",
+        "description": "Courteous and knowledgeable specialists at every showroom counter."
+      },
+      {
+        "id": "guarantee",
+        "title": "Lasting Guarantee",
+        "description": "Backed by 1 Year Warranty and 1 Year Free Repairing support."
+      },
+      {
+        "id": "flexibility",
+        "title": "Exchange Flexibility",
+        "description": "Exchange from any showroom and receive the right value for old silver after testing."
+      }
+    ],
+    "promises": [
+      {
+        "id": "certified",
+        "title": "100% Certified",
+        "subtitle": "92.5 Hallmark Silver"
+      },
+      {
+        "id": "exchange",
+        "title": "15-Day Exchange",
+        "subtitle": "Exchange & Returns"
+      },
+      {
+        "id": "warranty",
+        "title": "1 Year Warranty",
+        "subtitle": "On Craftsmanship"
+      },
+      {
+        "id": "repair",
+        "title": "1 Year Free Repairing",
+        "subtitle": "Care & Restoration"
+      }
+    ]
+  },
+  "services": [
+    {
+      "id": "jewellery-care",
+      "slug": "jewellery-care",
+      "title": "Jewellery Care",
+      "summary": "Simple storage and care practices to preserve the luminous sheen of 92.5 sterling silver.",
+      "details": [
+        "Store each piece individually in a soft pouch away from moisture and direct sunlight.",
+        "Keep silver away from perfumes, hairsprays and household chemicals.",
+        "Gently wipe with a dry soft cloth after wear to retain natural brilliance.",
+        "Visit any showroom for guided restoration and 1 Year Free Repairing support."
+      ],
+      "whatsappText": "Hello Shyam Sundar Chandiwala, I would like guidance on Jewellery Care and silver maintenance."
+    },
+    {
+      "id": "advance-booking",
+      "slug": "advance-booking",
+      "title": "Advance Booking Plan",
+      "summary": "Plan ahead for weddings, festivals and family milestones with guaranteed savings.",
+      "details": [
+        "Designed for bridal trousseaus, festive idols and milestone silver purchases.",
+        "Guaranteed savings under our structured Advance Booking Plan.",
+        "Dedicated consultation across all showroom counters for customised selections."
+      ],
+      "whatsappText": "Hello Shyam Sundar Chandiwala, please share details about your Advance Booking Plan."
+    },
+    {
+      "id": "store-appointment",
+      "slug": "store-appointment",
+      "title": "Store Appointment",
+      "summary": "Schedule a private counter viewing at your preferred showroom across India.",
+      "details": [
+        "Book a preferred date and showroom location for one-on-one viewing.",
+        "Explore bridal sets, sterling idols, utensils and gifting curations at ease.",
+        "Speak with our team via WhatsApp or phone to confirm your slot."
+      ],
+      "whatsappText": "Hello Shyam Sundar Chandiwala, I would like to book a Store Appointment at my nearest showroom."
+    },
+    {
+      "id": "old-silver-exchange",
+      "slug": "old-silver-exchange",
+      "title": "Old Silver Exchange",
+      "summary": "Receive the right value for your old silver after transparent purity testing.",
+      "details": [
+        "Bring your existing silver items to any SSC showroom counter.",
+        "Transparent purity testing carried out in front of you.",
+        "Receive fair exchange value towards new jewellery, utensils, gifts or idols."
+      ],
+      "whatsappText": "Hello Shyam Sundar Chandiwala, I would like to enquire about Old Silver Exchange."
+    },
+    {
+      "id": "any-showroom-exchange",
+      "slug": "any-showroom-exchange",
+      "title": "Pan-Showroom Exchange",
+      "summary": "Enjoy 15-day exchange flexibility across any Shyam Sundar Chandiwala showroom.",
+      "details": [
+        "Seamless 15-day exchange support across our regional showroom network.",
+        "Friendly, courteous staff to help you find the right design and fit."
+      ],
+      "whatsappText": "Hello Shyam Sundar Chandiwala, I have a question regarding showroom exchange."
+    }
+  ],
+  "testimonials": [
+    {
+      "id": "ajay-mehta-gaya",
+      "quote": "Exceptional designs and unbeatable purity. I bought a silver pooja thali and was amazed by the quality. Their staff is very courteous and knowledgeable too!",
+      "author": "Ajay Mehta",
+      "location": "Gaya",
+      "category": "Silverware & Pooja Thali"
+    }
+  ],
+  "legalLinks": [
+    {
+      "label": "Privacy Policy",
+      "href": "/privacy-policy"
+    },
+    {
+      "label": "Terms & Conditions",
+      "href": "/terms-conditions"
+    },
+    {
+      "label": "Return & Refund",
+      "href": "/return-refund"
+    }
+  ]
+}

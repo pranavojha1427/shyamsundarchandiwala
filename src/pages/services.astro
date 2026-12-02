@@ -1,0 +1,146 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import WhySsc from '../components/WhySsc.astro';
+import FinalCta from '../components/FinalCta.astro';
+import { site, buildWhatsappUrl } from '../utils/data';
+
+const title = `Services, Care & Appointments | ${site.brand.name}`;
+const description =
+  'Explore Shyam Sundar Chandiwala showroom services: Jewellery Care tips, Advance Booking Plan, Store Appointment, Old Silver Exchange and Pan-Showroom Exchange.';
+---
+
+<BaseLayout title={title} description={description}>
+  <section class="section section--ivory srv-page">
+    <div class="container">
+      <div class="srv-page__head" data-reveal>
+        <span class="eyebrow">Showroom Services</span>
+        <h1 class="display-title srv-page__title">Care, Advance Booking & Exchange</h1>
+        <p class="section-sub">
+          Every Shyam Sundar Chandiwala showroom supports your silver journey before, during and long after purchase.
+        </p>
+      </div>
+
+      <div class="srv-list" data-stagger>
+        {site.services.map((srv, idx) => (
+          <article id={srv.slug} class="srv-row">
+            <div class="srv-row__head">
+              <span class="srv-row__num">0{idx + 1}</span>
+              <h2 class="display-title srv-row__title">{srv.title}</h2>
+              <p class="srv-row__summary">{srv.summary}</p>
+            </div>
+
+            <div class="srv-row__body">
+              <ul class="srv-row__points">
+                {srv.details.map((pt) => (
+                  <li>{pt}</li>
+                ))}
+              </ul>
+
+              <div class="srv-row__actions">
+                <a
+                  href={buildWhatsappUrl(srv.whatsappText)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn--primary btn--sm"
+                >
+                  Enquire on WhatsApp
+                </a>
+                <a href="/showrooms" class="btn btn--outline btn--sm">
+                  Find Nearest Showroom
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <WhySsc />
+  <FinalCta />
+</BaseLayout>
+
+<style>
+  .srv-page__head {
+    max-width: 720px;
+    margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .srv-page__title {
+    font-size: var(--text-3xl);
+    margin-block: 0.65rem 0.85rem;
+  }
+
+  .srv-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .srv-row {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    background-color: var(--color-pale-silver);
+    border: 1px solid var(--color-border);
+  }
+
+  .srv-row__num {
+    display: block;
+    font-size: var(--text-xs);
+    letter-spacing: 0.2em;
+    color: var(--color-accent-text);
+    margin-bottom: 0.5rem;
+  }
+
+  .srv-row__title {
+    font-size: clamp(1.65rem, 1.35rem + 0.8vw, 2.25rem);
+    margin-bottom: 0.65rem;
+  }
+
+  .srv-row__summary {
+    color: var(--color-text-secondary);
+  }
+
+  .srv-row__body {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  .srv-row__points {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .srv-row__points li {
+    position: relative;
+    padding-left: 1.25rem;
+    color: var(--color-ink);
+  }
+
+  .srv-row__points li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.65em;
+    width: 6px;
+    height: 1px;
+    background-color: var(--color-accent);
+  }
+
+  .srv-row__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  @media (max-width: 860px) {
+    .srv-row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

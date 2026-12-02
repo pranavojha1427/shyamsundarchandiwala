@@ -1,0 +1,46 @@
+---
+import { getAsset } from '../utils/data';
+
+interface Props {
+  assetKey: string;
+  alt: string;
+  sizes?: string;
+  class?: string;
+  imgClass?: string;
+  loading?: 'lazy' | 'eager';
+  fetchpriority?: 'high' | 'low' | 'auto';
+  decoding?: 'async' | 'sync' | 'auto';
+  objectPosition?: string;
+}
+
+const {
+  assetKey,
+  alt,
+  sizes = '(max-width: 768px) 100vw, 50vw',
+  class: pictureClass = '',
+  imgClass = '',
+  loading = 'lazy',
+  fetchpriority = loading === 'lazy' ? 'low' : 'auto',
+  decoding = 'async',
+  objectPosition,
+} = Astro.props;
+
+const asset = getAsset(assetKey);
+const style = objectPosition ? `object-position: ${objectPosition};` : undefined;
+---
+
+<picture class={pictureClass}>
+  <source type="image/avif" srcset={asset.avifSrcset} sizes={sizes} />
+  <source type="image/webp" srcset={asset.webpSrcset} sizes={sizes} />
+  <img
+    src={asset.fallbackSrc}
+    alt={alt}
+    width={asset.width}
+    height={asset.height}
+    class={imgClass}
+    style={style}
+    loading={loading}
+    decoding={decoding}
+    fetchpriority={fetchpriority}
+  />
+</picture>

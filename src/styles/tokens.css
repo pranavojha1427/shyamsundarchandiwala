@@ -1,0 +1,81 @@
+:root {
+  /* Palette: 80% Black & Beige Gradients + 20% Rich Crimson Red */
+  --color-ink: #0F0F10;
+  --color-charcoal: #1A1817;
+  --color-noir-deep: #24201E;
+  --color-ivory: #F6F1E7;
+  --color-beige-light: #EFE6D5;
+  --color-beige: #E5D7C1;
+  --color-silver: #D4CDC2;
+  --color-pale-silver: #ECE2D0;
+  --color-red: #9E1B24;
+  --color-red-bright: #B01E28;
+  --color-red-deep: #6B0E14;
+  --color-accent: #9E1B24;
+  --color-accent-text: #84141D;
+  --color-accent-on-dark: #EA9197;
+
+  /* Derived accessible surface, gradient & text tokens */
+  --color-white: #FAF6EE;
+  --color-surface-ivory: #F6F1E7;
+  --color-surface-silver: #E5D7C1;
+  --color-surface-dark: #0F0F10;
+  --color-surface-charcoal: #1A1817;
+  --gradient-beige-light: linear-gradient(150deg, #F8F3EA 0%, #EFE6D5 56%, #E7D9C4 100%);
+  --gradient-beige: linear-gradient(155deg, #EFE5D3 0%, #E5D7C1 55%, #DAC8AD 100%);
+  --gradient-black: linear-gradient(145deg, #0D0D0E 0%, #191716 55%, #231F1D 100%);
+  --gradient-charcoal: linear-gradient(170deg, #161413 0%, #0E0E10 68%, #1F1415 100%);
+  --gradient-crimson: linear-gradient(135deg, #981821 0%, #6D0F16 56%, #45090E 100%);
+  --gradient-crimson-soft: linear-gradient(155deg, #741017 0%, #241012 100%);
+  --color-text-primary: #0F0F10;
+  --color-text-secondary: #433E37;
+  --color-text-on-dark: #F6F1E7;
+  --color-text-muted-on-dark: #D4CDC2;
+  --color-border: rgba(15, 15, 16, 0.14);
+  --color-border-strong: rgba(15, 15, 16, 0.28);
+  --color-border-dark: rgba(212, 205, 194, 0.18);
+  --color-border-red: rgba(158, 27, 36, 0.42);
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-body: 'Jost', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Fluid Type Scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  --text-2xl: clamp(1.5rem, 1.25rem + 1vw, 2.25rem);
+  --text-3xl: clamp(2rem, 1.55rem + 1.8vw, 3.25rem);
+  --text-hero: clamp(3.35rem, 2.2rem + 4.4vw, 6.4rem);
+
+  /* Spacing & Layout */
+  --container-max: 1400px;
+  --container-narrow: 980px;
+  --gutter: clamp(1.125rem, 3vw, 3rem);
+  --section-py: clamp(3.75rem, 7vw, 7.5rem);
+  --header-height: 76px;
+  --announcement-height: 36px;
+
+  /* Radius */
+  --radius-none: 0px;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-pill: 9999px;
+
+  /* Single site-wide easing curve */
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 0.35s;
+  --duration-base: 0.65s;
+  --duration-slow: 0.9s;
+  --duration-media: 0.8s;
+
+  /* Z-index layers */
+  --z-base: 1;
+  --z-header: 60;
+  --z-megamenu: 55;
+  --z-drawer: 80;
+  --z-overlay: 90;
+  --z-fab: 50;
+}

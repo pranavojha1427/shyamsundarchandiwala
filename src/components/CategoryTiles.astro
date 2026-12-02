@@ -1,0 +1,199 @@
+---
+import Picture from './Picture.astro';
+import { collections } from '../utils/data';
+---
+
+<section id="categories" class="section section--silver categories">
+  <div class="container">
+    <div class="categories__header" data-reveal>
+      <div>
+        <div class="categories__eyebrow-row">
+          <span class="eyebrow">Shop by Category</span>
+          <span class="glitter-sparks" aria-hidden="true">
+            <span class="glitter-star glitter-star--crimson"></span>
+            <span class="glitter-star glitter-star--sm"></span>
+          </span>
+        </div>
+        <h2 class="section-heading">Signature Silver Collections</h2>
+      </div>
+      <a href="/collections" class="link-draw">View All Categories</a>
+    </div>
+
+    <div class="categories__grid" data-stagger>
+      {collections.homeTiles.map((tile) => (
+        <a href={tile.href} class="cat-tile hover-card">
+          <div class="cat-tile__media media-zoom">
+            <Picture
+              assetKey={tile.assetKey}
+              alt={tile.alt}
+              sizes="(max-width: 768px) 46vw, (max-width: 1200px) 25vw, 310px"
+              loading="lazy"
+            />
+            <div class="cat-tile__sheen" aria-hidden="true"></div>
+          </div>
+          <div class="cat-tile__meta">
+            <h3 class="cat-tile__name">{tile.name}</h3>
+            <span class="cat-tile__arrow" aria-hidden="true">Explore &rarr;</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .categories__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.25rem;
+    margin-bottom: clamp(2rem, 3.5vw, 3rem);
+  }
+
+  .categories__eyebrow-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+
+  .categories__header .section-heading {
+    margin-top: 0.6rem;
+  }
+
+  .categories__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(1rem, 2vw, 1.5rem);
+  }
+
+  .cat-tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--color-ivory);
+    border: 1px solid var(--color-border);
+    box-shadow: 0 10px 26px rgba(15, 15, 16, 0.06);
+    overflow: hidden;
+    content-visibility: auto;
+    contain-intrinsic-size: auto 340px;
+    transition: border-color 0.45s var(--ease-luxury),
+      box-shadow 0.45s var(--ease-luxury);
+  }
+
+  .cat-tile:hover {
+    border-color: var(--color-red);
+    box-shadow: 0 18px 36px rgba(15, 15, 16, 0.14);
+  }
+
+  .cat-tile__media {
+    aspect-ratio: 1 / 1;
+    position: relative;
+  }
+
+  .cat-tile__sheen {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(15, 15, 16, 0) 55%, rgba(107, 14, 20, 0.34) 100%);
+    opacity: 0;
+    transition: opacity 0.55s var(--ease-luxury);
+    pointer-events: none;
+  }
+
+  .cat-tile:hover .cat-tile__sheen {
+    opacity: 1;
+  }
+
+  .cat-tile__meta {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    min-height: 58px;
+    padding: 0.85rem 1rem;
+    background-color: var(--color-ivory);
+    background-image: var(--gradient-beige-light);
+    border-top: 2px solid transparent;
+    transition: transform 0.55s var(--ease-luxury),
+      border-color 0.45s var(--ease-luxury),
+      background-color 0.45s var(--ease-luxury);
+  }
+
+  .cat-tile:hover .cat-tile__meta {
+    transform: translateY(-6px);
+    border-top-color: var(--color-red);
+  }
+
+  .cat-tile__name {
+    font-family: var(--font-display);
+    font-size: 1.18rem;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--color-ink);
+    transition: transform 0.55s var(--ease-luxury);
+  }
+
+  .cat-tile:hover .cat-tile__name {
+    transform: translateY(-1px);
+  }
+
+  .cat-tile__arrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-accent-text);
+    opacity: 0.75;
+    transform: translateY(4px);
+    transition: opacity 0.45s var(--ease-luxury), transform 0.55s var(--ease-luxury);
+    white-space: nowrap;
+  }
+
+  .cat-tile:hover .cat-tile__arrow {
+    opacity: 1;
+    color: var(--color-red);
+    transform: translateY(-1px);
+  }
+
+  @media (max-width: 1024px) {
+    .categories__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  /* Compact 2-up horizontal scroll-snap on mobile matching Swarovski card proportions */
+  @media (max-width: 767px) {
+    .categories__grid {
+      display: grid;
+      grid-auto-flow: column;
+      grid-template-columns: none;
+      grid-auto-columns: 46%;
+      gap: 0.75rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 0.75rem;
+      scrollbar-width: thin;
+      scrollbar-color: var(--color-red) transparent;
+    }
+
+    .cat-tile {
+      scroll-snap-align: start;
+      contain-intrinsic-size: auto 245px;
+    }
+
+    .cat-tile__meta {
+      padding: 0.7rem 0.75rem;
+      min-height: 60px;
+    }
+
+    .cat-tile__name {
+      font-size: 1.02rem;
+    }
+
+    .cat-tile__arrow {
+      display: none;
+    }
+  }
+</style>

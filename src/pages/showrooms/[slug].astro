@@ -1,0 +1,1404 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Picture from '../../components/Picture.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import {
+  showrooms,
+  collections,
+  storeReviewHighlights,
+  site,
+  buildStoreMapUrl,
+  buildStorePhoneHref,
+  buildWhatsappUrl,
+} from '../../utils/data';
+
+export function getStaticPaths() {
+  return showrooms.map((store) => ({
+    params: { slug: store.slug },
+    props: { store },
+  }));
+}
+
+const { store } = Astro.props;
+const telHref = buildStorePhoneHref(store.phone);
+const waHref = buildWhatsappUrl(
+  `Hello Shyam Sundar Chandiwala (${store.name}), I would like to enquire about silver collections or check design availability.`,
+  store.phone
+);
+const appointmentWaHref = buildWhatsappUrl(
+  `Hello Shyam Sundar Chandiwala (${store.name}), I would like to book a showroom appointment.`,
+  store.phone
+);
+const mapHref = store.mapDirectUrl || buildStoreMapUrl(store);
+
+const nearbyStores = showrooms.filter((s) => s.state === store.state && s.slug !== store.slug);
+
+const title = store.seoTitle || `Silver Shop in ${store.name} | ${site.brand.name}`;
+const description =
+  store.seoDescription ||
+  `Visit ${site.brand.name} showroom in ${store.name}, ${store.state}. Address: ${store.address}. Hours: ${store.hours}. Call or WhatsApp ${store.phoneFormatted}.`;
+
+const storeServices = [
+  {
+    assetKey: 'store_ui/group-11866.png',
+    title: 'Jewellery Care',
+    description: "Expert tips for maintaining your jewellery's enduring lustre and 92.5 sterling finish.",
+    href: '/services#jewellery-care',
+    waText: `Hello Shyam Sundar Chandiwala (${store.name}), I need silver jewellery care advice.`,
+  },
+  {
+    assetKey: 'store_ui/group-11949.png',
+    title: 'Advance Booking',
+    description: 'Guaranteed savings with our Advance Booking Plan across all silver categories.',
+    href: '/services#advance-booking',
+    waText: `Hello Shyam Sundar Chandiwala (${store.name}), please share details of your Advance Booking Plan.`,
+  },
+  {
+    assetKey: 'store_ui/group-11867.png',
+    title: 'Store Appointment',
+    description: `Book a personalised consultation at ${store.sourceHeading || store.name}.`,
+    href: '/services#store-appointment',
+    waText: `Hello Shyam Sundar Chandiwala (${store.name}), I want to schedule a showroom appointment.`,
+  },
+];
+
+const storeSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'JewelryStore',
+  name: `${site.brand.name} — ${store.name}`,
+  description,
+  url: `https://shyamsundarchandiwala.com/showrooms/${store.slug}`,
+  image: `https://shyamsundarchandiwala.com/assets/logo/SSC-logo-01-scaled.png`,
+  telephone: `+91-${store.phone}`,
+  email: store.email || site.contact.email,
+  openingHours: store.hoursSchema,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: store.address,
+    addressLocality: store.city,
+    addressRegion: store.state,
+    ...(store.pincodeConfirmed && store.pincode ? { postalCode: store.pincode } : {}),
+    addressCountry: 'IN',
+  },
+  parentOrganization: {
+    '@type': 'Organization',
+    name: site.brand.name,
+  },
+};
+---
+
+<BaseLayout title={title} description={description} structuredData={storeSchema}>
+  <!-- 1. Showroom Banner Header (Obsidian + Crimson Trim) -->
+  <section class="section--ink store-detail-hero">
+    <div class="container">
+      <nav class="breadcrumbs breadcrumbs--light" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/showrooms">Store</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{store.sourceHeading || store.name}</span>
+      </nav>
+
+      <div class="store-detail-banner">
+        <Picture
+          assetKey={store.bannerAssetKey}
+          alt={`${site.brand.name} Hallmark Silver Showcase Banner`}
+          sizes="(max-width: 768px) 100vw, 1340px"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+          imgClass="store-detail-banner__img"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Store Info Box + About Store Two-Column Section (Light Beige Gradient) -->
+  <section class="section section--ivory store-detail-main">
+    <div class="container store-detail-main__grid">
+      <aside class="store-info-card" data-reveal>
+        <div class="store-info-card__top">
+          <span class="eyebrow">{store.state}</span>
+          {store.statusConfirmed && store.status === 'open' && (
+            <span class="store-info-card__status">Open Daily</span>
+          )}
+        </div>
+
+        <h1 class="display-title store-info-card__title glitter-text--noir">
+          {store.sourceHeading || store.name}
+        </h1>
+
+        <div class="store-info-card__photo media-zoom">
+          <Picture
+            assetKey={store.photoAssetKey}
+            alt={`${store.sourceHeading || store.name} — Shyam Sundar Chandiwala showroom view`}
+            sizes="(max-width: 960px) 100vw, 480px"
+            loading="eager"
+            decoding="async"
+          />
+        </div>
+
+        <dl class="store-info-card__meta">
+          <div>
+            <dt class="store-info-card__addr-head">
+              <span>Showroom Address</span>
+              <button
+                type="button"
+                class="store-copy-btn"
+                data-copy-text={store.address}
+                aria-label={`Copy address for ${store.name}`}
+              >
+                Copy Address
+              </button>
+            </dt>
+            <dd>{store.address}</dd>
+          </div>
+          {store.pincodeConfirmed && store.pincode && (
+            <div>
+              <dt>Pincode</dt>
+              <dd>{store.pincode}</dd>
+            </div>
+          )}
+          <div>
+            <dt>Store Hours</dt>
+            <dd>{store.hours}</dd>
+          </div>
+          <div>
+            <dt>Phone / WhatsApp</dt>
+            <dd><a href={telHref}>{store.phoneFormatted}</a></dd>
+          </div>
+        </dl>
+
+        <div class="store-info-card__actions">
+          <a
+            href={waHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--whatsapp btn--glint"
+            data-magnetic
+          >
+            Enquire on WhatsApp
+          </a>
+          <a
+            href={appointmentWaHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--primary"
+          >
+            Book Appointment
+          </a>
+          <div class="store-info-card__pair">
+            <a href={telHref} class="btn btn--outline btn--sm">
+              Call Showroom
+            </a>
+            <a
+              href={mapHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--outline btn--sm"
+            >
+              Directions
+            </a>
+          </div>
+        </div>
+
+        <div id="store-qr" class="store-qr-panel">
+          <div class="store-qr-panel__code">
+            <Picture
+              assetKey={store.qrAssetKey}
+              alt={`${store.sourceHeading || store.name} official QR code`}
+              sizes="96px"
+              loading="lazy"
+              imgClass="store-qr-panel__img"
+            />
+          </div>
+          <div class="store-qr-panel__copy">
+            <span class="store-qr-panel__kicker">Showroom QR Code</span>
+            <p>Scan with your phone camera to open store directions and leave a showroom review.</p>
+          </div>
+        </div>
+      </aside>
+
+      <article class="store-about" data-reveal>
+        <div class="store-about__eyebrow-row">
+          <span class="eyebrow">About Store</span>
+          <span class="glitter-sparks" aria-hidden="true">
+            <span class="glitter-star glitter-star--crimson"></span>
+            <span class="glitter-star glitter-star--sm"></span>
+          </span>
+        </div>
+
+        <ul class="store-about__highlights" aria-label="Showroom quality assurances">
+          <li>92.5 Hallmarked Silver</li>
+          <li>Transparent Pricing</li>
+          <li>Lifetime Buyback Assurance</li>
+        </ul>
+
+        {store.aboutBlocks.length > 0 ? (
+          <div class="store-about__blocks">
+            {store.aboutBlocks.map((block) => {
+              if (block.type === 'h2') {
+                return <h2 class="section-heading store-about__h2">{block.text}</h2>;
+              }
+              if (block.type === 'h3' || block.type === 'h4') {
+                return <h3 class="display-title store-about__h3">{block.text}</h3>;
+              }
+              if (block.type === 'list' && block.items) {
+                return (
+                  <ul class="store-about__list">
+                    {block.items.map((item) => {
+                      const colonIdx = item.indexOf(':');
+                      const hasPrefix = colonIdx > 0 && colonIdx <= 34;
+                      return (
+                        <li>
+                          {hasPrefix ? (
+                            <>
+                              <strong>{item.slice(0, colonIdx + 1)}</strong>
+                              {item.slice(colonIdx + 1)}
+                            </>
+                          ) : (
+                            item
+                          )}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                );
+              }
+              return <p class="store-about__p">{block.text}</p>;
+            })}
+          </div>
+        ) : (
+          <p class="store-about__p">
+            Visit {site.brand.name} at {store.address} to explore hallmarked 92.5 sterling silver jewellery, pure silver utensils, divine murtis, and curated silver gifts with complete purity and price transparency.
+          </p>
+        )}
+
+        <div class="store-about__cats">
+          <span class="store-about__cats-label">Collections in Stock</span>
+          <div class="store-about__cats-links">
+            {collections.categories.map((cat) => (
+              <a href={`/collections/${cat.slug}`} class="store-cat-pill">
+                {cat.name}
+              </a>
+            ))}
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 3. Contact Store, Operation Hours & Google Map Embed (Dark Obsidian + Crimson) -->
+  <section class="section section--charcoal store-logistics">
+    <div class="container store-logistics__grid">
+      <div class="store-logistics__cards" data-reveal>
+        <div class="logistics-card" data-tilt-card>
+          <span class="eyebrow">Direct Desk</span>
+          <h2 class="display-title logistics-card__heading">Contact Store</h2>
+
+          <div class="logistics-card__rows">
+            <div class="logistics-card__row">
+              <span class="logistics-card__label">Phone / WhatsApp</span>
+              <a href={telHref} class="logistics-card__val">{store.phoneFormatted}</a>
+            </div>
+            <div class="logistics-card__row">
+              <span class="logistics-card__label">Email</span>
+              <a href={`mailto:${store.email}`} class="logistics-card__val logistics-card__email">
+                {store.email}
+              </a>
+            </div>
+          </div>
+
+          <a
+            href={waHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--whatsapp btn--sm logistics-card__cta"
+          >
+            WhatsApp {store.city} Desk
+          </a>
+        </div>
+
+        <div class="logistics-card" data-tilt-card>
+          <span class="eyebrow">Schedule</span>
+          <h2 class="display-title logistics-card__heading">Operation Hours</h2>
+          {store.operationHours.length > 0 ? (
+            <ul class="hours-list">
+              {store.operationHours.map((row) => (
+                <li class="hours-list__row">
+                  <span>{row.day}</span>
+                  <span>{row.hours}</span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p class="hours-list__fallback">Daily: {store.hours}</p>
+          )}
+          <p class="hours-list__note">
+            Also open on Sundays ({store.hours}) — confirm holiday or festive hours via WhatsApp.
+          </p>
+        </div>
+      </div>
+
+      <div class="store-map-panel" data-reveal>
+        <div class="store-map-panel__head">
+          <div>
+            <span class="eyebrow">How to Find Us</span>
+            <h2 class="display-title store-map-panel__title">Showroom Location Map</h2>
+          </div>
+          <a
+            href={mapHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--outline-light btn--sm"
+          >
+            Open in Google Maps
+          </a>
+        </div>
+
+        {store.mapEmbedUrl ? (
+          <div class="store-map-panel__frame">
+            <iframe
+              src={store.mapEmbedUrl}
+              title={`Google Maps location for Shyam Sundar Chandiwala — ${store.name}`}
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+            ></iframe>
+          </div>
+        ) : (
+          <div class="store-map-panel__fallback">
+            <p>{store.address}</p>
+            <a href={mapHref} target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp">
+              Open in Google Maps
+            </a>
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Full-Width Virtual Showroom Tour Video (Obsidian + Crimson Lazy Facade) -->
+  <section class="section section--ink store-video-section">
+    <div class="container">
+      <div class="store-video__head" data-reveal>
+        <div>
+          <span class="eyebrow">Virtual Showroom Tour</span>
+          <h2 class="section-heading store-video__title">
+            Inside {site.brand.name}
+          </h2>
+        </div>
+        <a
+          href={`https://www.youtube.com/watch?v=${store.youtubeVideoId}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="link-draw"
+        >
+          Watch on YouTube
+        </a>
+      </div>
+
+      <div class="store-video__stage" data-store-video={store.youtubeVideoId} data-store-title={`${store.name} Virtual Tour`}>
+        <div class="store-video__poster">
+          <Picture
+            assetKey={store.photoAssetKey}
+            alt={`${store.name} showroom virtual tour poster`}
+            sizes="(max-width: 768px) 100vw, 1340px"
+            loading="lazy"
+          />
+          <div class="store-video__scrim"></div>
+        </div>
+        <button
+          type="button"
+          class="store-video__play-btn"
+          data-store-video-play
+          aria-label={`Play virtual tour video for ${store.name}`}
+        >
+          <span class="store-video__play-circle" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="6 4 20 12 6 20 6 4" />
+            </svg>
+          </span>
+          <span class="store-video__play-label">Play Virtual Showroom Tour</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Store FAQs & Store Gallery (Warm Beige Gradient) -->
+  <section class="section section--silver store-faq-gallery">
+    <div class="container store-faq-gallery__grid">
+      <div class="store-faqs" data-reveal>
+        <span class="eyebrow">Questions & Clarity</span>
+        <h2 class="section-heading store-faq-gallery__title">Store FAQs</h2>
+
+        <div class="faq-accordion">
+          {store.faqs.map((faq, idx) => (
+            <details class="faq-item" open={idx === 0}>
+              <summary class="faq-item__q">
+                <span>{faq.question}</span>
+                <span class="faq-item__icon" aria-hidden="true">+</span>
+              </summary>
+              <p class="faq-item__a">{faq.answer}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+
+      <div class="store-gallery" data-reveal>
+        <span class="eyebrow">Curated Categories</span>
+        <h2 class="section-heading store-faq-gallery__title">Store Gallery</h2>
+
+        <div class="store-gallery__grid" data-stagger>
+          {store.galleryItems.map((item) => (
+            <a href={item.href} class="hex-tile hover-card">
+              <div class="hex-tile__media media-zoom">
+                <Picture
+                  assetKey={item.assetKey}
+                  alt={item.title}
+                  sizes="(max-width: 768px) 50vw, 280px"
+                  loading="lazy"
+                />
+              </div>
+              <span class="hex-tile__title">{item.title}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Store Reviews (Rich Crimson-Noir Gradient) -->
+  <section class="section section--crimson store-reviews">
+    <div class="container">
+      <div class="store-reviews__head" data-reveal>
+        <div>
+          <span class="eyebrow store-reviews__eyebrow">Google Store Reviews</span>
+          <h2 class="section-heading store-reviews__title">What Our Guests Share</h2>
+        </div>
+        <a href={`${mapHref}`} target="_blank" rel="noopener noreferrer" class="btn btn--ivory btn--sm">
+          View Showroom on Google Maps
+        </a>
+      </div>
+
+      <div class="store-reviews__grid" data-stagger>
+        {storeReviewHighlights.map((rev) => (
+          <blockquote class="review-card">
+            <p class="review-card__quote">“{rev.quote}”</p>
+            <footer class="review-card__author">
+              <strong>{rev.author}</strong>
+              <span>{rev.location}</span>
+            </footer>
+          </blockquote>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. More Showrooms in Same State (if applicable) -->
+  {nearbyStores.length > 0 && (
+    <section class="section section--ivory store-nearby">
+      <div class="container">
+        <div class="store-nearby__head" data-reveal>
+          <div>
+            <span class="eyebrow">{store.state} Network</span>
+            <h2 class="section-heading">More Showrooms in {store.state}</h2>
+          </div>
+          <a href="/showrooms" class="link-draw">View All {showrooms.length} Showrooms</a>
+        </div>
+
+        <div class="store-nearby__grid" data-stagger>
+          {nearbyStores.map((ns) => (
+            <a href={`/showrooms/${ns.slug}`} class="nearby-card">
+              <span class="nearby-card__state">{ns.locality}, {ns.city}</span>
+              <strong class="display-title nearby-card__name">{ns.sourceHeading || ns.name}</strong>
+              <span class="nearby-card__addr">{ns.address}</span>
+              <span class="link-draw">Explore Showroom</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- 8. Pre-Footer 3-Card Service Strip (Obsidian + Extracted Icons) -->
+  <section class="section section--charcoal store-services-strip">
+    <div class="container">
+      <div class="store-services-strip__grid" data-stagger>
+        {storeServices.map((srv) => (
+          <article class="store-service-card" data-tilt-card>
+            <div class="store-service-card__icon-box">
+              <Picture
+                assetKey={srv.assetKey}
+                alt={srv.title}
+                sizes="56px"
+                loading="lazy"
+                imgClass="store-service-card__icon"
+              />
+            </div>
+            <div>
+              <h2 class="display-title store-service-card__title">{srv.title}</h2>
+              <p class="store-service-card__desc">{srv.description}</p>
+            </div>
+            <div class="store-service-card__actions">
+              <a
+                href={buildWhatsappUrl(srv.waText, store.phone)}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--whatsapp btn--sm"
+              >
+                WhatsApp
+              </a>
+              <a href={srv.href} class="link-draw">Learn More</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <FinalCta />
+</BaseLayout>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-store-video]').forEach((stage) => {
+    const playBtn = stage.querySelector<HTMLButtonElement>('[data-store-video-play]');
+    const videoId = stage.dataset.storeVideo;
+    const title = stage.dataset.storeTitle || 'Showroom Virtual Tour';
+
+    playBtn?.addEventListener('click', () => {
+      if (!videoId) return;
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0`;
+      iframe.title = title;
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      iframe.allowFullscreen = true;
+      iframe.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0;';
+      stage.innerHTML = '';
+      stage.appendChild(iframe);
+    });
+  });
+</script>
+
+<style>
+  /* 1. Top Showroom Showcase Banner */
+  .store-detail-hero {
+    padding-block: 1.5rem 2.5rem;
+    border-bottom: 1px solid rgba(158, 27, 36, 0.42);
+  }
+
+  .breadcrumbs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: var(--text-xs);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 1.25rem;
+  }
+
+  .breadcrumbs--light {
+    color: var(--color-silver);
+  }
+
+  .breadcrumbs--light a:hover {
+    color: var(--color-ivory);
+  }
+
+  .store-detail-banner {
+    max-width: 980px;
+    margin-inline: auto;
+    overflow: hidden;
+    border: 1px solid rgba(158, 27, 36, 0.45);
+    background-color: var(--color-ink);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
+  }
+
+  .store-detail-banner :global(picture),
+  .store-detail-banner :global(img) {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* 2. Store Info + About Store */
+  .store-detail-main__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.15fr);
+    gap: clamp(2rem, 4.5vw, 4rem);
+    align-items: start;
+  }
+
+  .store-info-card {
+    position: sticky;
+    top: calc(var(--header-height) + 1.5rem);
+    padding: clamp(1.35rem, 2.5vw, 2rem);
+    background-color: var(--color-ivory);
+    background-image: var(--gradient-beige);
+    border: 1px solid var(--color-border-strong);
+    border-top: 3px solid var(--color-red);
+    box-shadow: 0 18px 42px rgba(15, 15, 16, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+  }
+
+  .store-info-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .store-info-card__status {
+    padding: 0.25rem 0.65rem;
+    background-color: var(--color-red-deep);
+    color: var(--color-ivory);
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .store-info-card__title {
+    font-size: clamp(1.9rem, 1.5rem + 1.4vw, 2.75rem);
+    line-height: 1.12;
+    color: var(--color-ink);
+  }
+
+  .store-info-card__photo {
+    aspect-ratio: 16 / 10;
+    background-color: var(--color-ink);
+    border: 1px solid var(--color-border-strong);
+  }
+
+  .store-info-card__photo :global(picture),
+  .store-info-card__photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .store-info-card__meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin: 0;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .store-info-card__meta dt {
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--color-accent-text);
+    margin-bottom: 0.15rem;
+  }
+
+  .store-info-card__addr-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .store-copy-btn {
+    padding: 0.2rem 0.55rem;
+    font-size: 0.64rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-accent-text);
+    border: 1px solid var(--color-border-strong);
+    background-color: var(--color-beige-light);
+    transition: background-color 0.25s var(--ease-luxury), color 0.25s var(--ease-luxury), border-color 0.25s var(--ease-luxury);
+  }
+
+  .store-copy-btn:hover,
+  .store-copy-btn:focus-visible {
+    background-color: var(--color-red-deep);
+    color: var(--color-ivory);
+    border-color: var(--color-red);
+  }
+
+  .store-about__eyebrow-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .store-about__highlights {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-top: 0.9rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .store-about__highlights li {
+    padding: 0.35rem 0.75rem;
+    background-color: var(--color-beige-light);
+    border: 1px solid var(--color-border-strong);
+    border-left: 2px solid var(--color-red);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-ink);
+  }
+
+  .store-info-card__meta dd {
+    margin: 0;
+    font-size: 0.96rem;
+    color: var(--color-ink);
+  }
+
+  .store-info-card__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .store-info-card__pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.55rem;
+  }
+
+  .store-qr-panel {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.9rem 1rem;
+    background-color: var(--color-ink);
+    background-image: var(--gradient-black);
+    color: var(--color-ivory);
+    border: 1px solid rgba(158, 27, 36, 0.5);
+  }
+
+  .store-qr-panel__code {
+    flex-shrink: 0;
+    padding: 0.45rem;
+    background-color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  :global(.store-qr-panel__img) {
+    width: 82px;
+    height: 82px;
+    object-fit: contain;
+  }
+
+  .store-qr-panel__kicker {
+    display: block;
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-accent-on-dark);
+    margin-bottom: 0.25rem;
+  }
+
+  .store-qr-panel__copy p {
+    font-size: 0.85rem;
+    line-height: 1.45;
+    color: var(--color-silver);
+  }
+
+  .store-about__blocks {
+    margin-top: 0.9rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .store-about__h2 {
+    font-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.5rem);
+    color: var(--color-ink);
+  }
+
+  .store-about__h3 {
+    margin-top: 0.75rem;
+    font-size: clamp(1.35rem, 1.15rem + 0.7vw, 1.75rem);
+    color: var(--color-accent-text);
+  }
+
+  .store-about__p {
+    font-size: var(--text-base);
+    line-height: 1.78;
+    color: var(--color-text-secondary);
+  }
+
+  .store-about__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    padding: 1rem 1.25rem;
+    background-color: var(--color-beige-light);
+    border-left: 3px solid var(--color-red);
+  }
+
+  .store-about__list li {
+    position: relative;
+    padding-left: 1rem;
+    font-size: 0.96rem;
+    line-height: 1.65;
+    color: var(--color-ink);
+  }
+
+  .store-about__list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.62rem;
+    width: 6px;
+    height: 6px;
+    background-color: var(--color-red);
+  }
+
+  .store-about__cats {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .store-about__cats-label {
+    display: block;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-accent-text);
+    margin-bottom: 0.75rem;
+  }
+
+  .store-about__cats-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .store-cat-pill {
+    padding: 0.5rem 1rem;
+    background-color: var(--color-pale-silver);
+    border: 1px solid var(--color-border-strong);
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-ink);
+    transition: background-color 0.25s var(--ease-luxury), color 0.25s var(--ease-luxury);
+  }
+
+  .store-cat-pill:hover {
+    background-color: var(--color-red-deep);
+    color: var(--color-ivory);
+    border-color: var(--color-red);
+  }
+
+  /* 3. Contact, Hours & Embedded Map */
+  .store-logistics__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: clamp(1.75rem, 3.5vw, 3rem);
+    align-items: stretch;
+  }
+
+  .store-logistics__cards {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .logistics-card {
+    padding: clamp(1.35rem, 2.5vw, 2rem);
+    background-color: var(--color-surface-dark);
+    background-image: linear-gradient(155deg, rgba(246, 241, 231, 0.05) 0%, rgba(15, 15, 16, 0.65) 100%);
+    border: 1px solid var(--color-border-dark);
+    border-top: 2px solid var(--color-red);
+  }
+
+  .logistics-card__heading {
+    font-size: 1.65rem;
+    color: var(--color-ivory);
+    margin-top: 0.45rem;
+    margin-bottom: 1rem;
+  }
+
+  .logistics-card__rows {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.15rem;
+  }
+
+  .logistics-card__label {
+    display: block;
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-silver);
+    margin-bottom: 0.2rem;
+  }
+
+  .logistics-card__val {
+    font-size: 0.98rem;
+    color: var(--color-ivory);
+    overflow-wrap: anywhere;
+  }
+
+  .hours-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .hours-list__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid rgba(212, 205, 194, 0.14);
+    font-size: 0.9rem;
+    color: var(--color-ivory);
+  }
+
+  .hours-list__row span:first-child {
+    color: var(--color-silver);
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .hours-list__note {
+    margin-top: 0.85rem;
+    font-size: 0.82rem;
+    color: var(--color-silver);
+  }
+
+  .store-map-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .store-map-panel__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .store-map-panel__title {
+    font-size: 1.65rem;
+    color: var(--color-ivory);
+    margin-top: 0.45rem;
+  }
+
+  .store-map-panel__frame {
+    flex: 1;
+    min-height: 360px;
+    border: 1px solid rgba(158, 27, 36, 0.45);
+    background-color: var(--color-ink);
+  }
+
+  .store-map-panel__frame iframe {
+    width: 100%;
+    height: 100%;
+    min-height: 360px;
+    border: 0;
+  }
+
+  .store-map-panel__fallback {
+    flex: 1;
+    min-height: 320px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 2rem;
+    border: 1px solid var(--color-border-dark);
+    text-align: center;
+  }
+
+  /* 4. Virtual Tour Video */
+  .store-video__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .store-video__title {
+    color: var(--color-ivory);
+    margin-top: 0.45rem;
+  }
+
+  .store-video__stage {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    max-height: 620px;
+    width: 100%;
+    overflow: hidden;
+    background-color: var(--color-ink);
+    border: 1px solid rgba(158, 27, 36, 0.48);
+  }
+
+  .store-video__poster {
+    position: absolute;
+    inset: 0;
+  }
+
+  .store-video__poster :global(picture),
+  .store-video__poster :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .store-video__scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(155deg, rgba(15, 15, 16, 0.65) 0%, rgba(107, 14, 20, 0.45) 100%);
+  }
+
+  .store-video__play-btn {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.9rem;
+    color: var(--color-ivory);
+  }
+
+  .store-video__play-circle {
+    width: 72px;
+    height: 72px;
+    border-radius: 9999px;
+    display: grid;
+    place-items: center;
+    background: var(--gradient-crimson);
+    border: 1px solid rgba(246, 241, 231, 0.55);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+    transition: transform 0.35s var(--ease-luxury);
+  }
+
+  .store-video__play-btn:hover .store-video__play-circle {
+    transform: scale(1.08);
+  }
+
+  .store-video__play-label {
+    padding: 0.45rem 1rem;
+    background-color: rgba(15, 15, 16, 0.85);
+    border: 1px solid rgba(246, 241, 231, 0.25);
+    font-size: 0.74rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  /* 5. FAQs & Store Gallery */
+  .store-faq-gallery__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: clamp(2rem, 4.5vw, 4rem);
+    align-items: start;
+  }
+
+  .store-faq-gallery__title {
+    margin-top: 0.45rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .faq-accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .faq-item {
+    background-color: var(--color-ivory);
+    border: 1px solid var(--color-border-strong);
+  }
+
+  .faq-item[open] {
+    border-color: var(--color-red);
+  }
+
+  .faq-item__q {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.2rem;
+    font-family: var(--font-display);
+    font-size: 1.18rem;
+    font-weight: 600;
+    color: var(--color-ink);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .faq-item__q::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-item__icon {
+    flex-shrink: 0;
+    font-size: 1.35rem;
+    color: var(--color-red);
+    transition: transform 0.25s var(--ease-luxury);
+  }
+
+  .faq-item[open] .faq-item__icon {
+    transform: rotate(45deg);
+  }
+
+  .faq-item__a {
+    padding: 0 1.2rem 1.1rem;
+    font-size: 0.94rem;
+    line-height: 1.65;
+    color: var(--color-text-secondary);
+  }
+
+  .store-gallery__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .hex-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1.15rem;
+    background-color: var(--color-ivory);
+    border: 1px solid var(--color-border-strong);
+    text-align: center;
+  }
+
+  .hex-tile__media {
+    width: min(148px, 100%);
+    aspect-ratio: 1 / 1;
+  }
+
+  .hex-tile__media :global(picture),
+  .hex-tile__media :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .hex-tile__title {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: var(--color-ink);
+  }
+
+  /* 6. Store Reviews */
+  .store-reviews__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .store-reviews__eyebrow {
+    color: var(--color-ivory);
+  }
+
+  .store-reviews__eyebrow::before {
+    background-color: var(--color-ivory);
+  }
+
+  .store-reviews__title {
+    color: var(--color-ivory);
+    margin-top: 0.45rem;
+  }
+
+  .store-reviews__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .review-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.35rem;
+    background-color: rgba(15, 15, 16, 0.34);
+    border: 1px solid rgba(246, 241, 231, 0.2);
+    margin: 0;
+  }
+
+  .review-card__quote {
+    font-family: var(--font-display);
+    font-size: 1.12rem;
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--color-ivory);
+  }
+
+  .review-card__author {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    font-size: 0.78rem;
+    color: var(--color-silver);
+  }
+
+  .review-card__author strong {
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-ivory);
+  }
+
+  /* 7. Nearby Showrooms */
+  .store-nearby__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .store-nearby__head .section-heading {
+    margin-top: 0.45rem;
+  }
+
+  .store-nearby__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1rem;
+  }
+
+  .nearby-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    padding: 1.25rem;
+    background-color: var(--color-beige-light);
+    border: 1px solid var(--color-border-strong);
+    transition: border-color 0.25s var(--ease-luxury);
+  }
+
+  .nearby-card:hover {
+    border-color: var(--color-red);
+  }
+
+  .nearby-card__state {
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-accent-text);
+  }
+
+  .nearby-card__name {
+    font-size: 1.3rem;
+    color: var(--color-ink);
+  }
+
+  .nearby-card__addr {
+    font-size: 0.85rem;
+    color: var(--color-text-secondary);
+    margin-bottom: 0.5rem;
+  }
+
+  /* 8. Pre-Footer 3-Card Service Strip */
+  .store-services-strip__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .store-service-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.65rem;
+    background-color: var(--color-surface-dark);
+    background-image: linear-gradient(155deg, rgba(246, 241, 231, 0.05) 0%, rgba(15, 15, 16, 0.6) 100%);
+    border: 1px solid var(--color-border-dark);
+    border-top: 2px solid var(--color-red);
+  }
+
+  .store-service-card__icon-box {
+    width: 56px;
+    height: 56px;
+    padding: 0.5rem;
+    background-color: var(--color-ivory);
+    border: 1px solid rgba(158, 27, 36, 0.4);
+    display: grid;
+    place-items: center;
+  }
+
+  :global(.store-service-card__icon) {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+  }
+
+  .store-service-card__title {
+    font-size: 1.45rem;
+    color: var(--color-ivory);
+    margin-bottom: 0.4rem;
+  }
+
+  .store-service-card__desc {
+    font-size: 0.9rem;
+    color: var(--color-silver);
+  }
+
+  .store-service-card__actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-top: 0.4rem;
+  }
+
+  @media (max-width: 1024px) {
+    .store-detail-main__grid,
+    .store-logistics__grid,
+    .store-faq-gallery__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .store-info-card {
+      position: static;
+    }
+
+    .store-reviews__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .store-services-strip__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .logistics-card__rows,
+    .store-reviews__grid,
+    .store-info-card__pair {
+      grid-template-columns: 1fr;
+    }
+
+    .store-qr-panel {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>

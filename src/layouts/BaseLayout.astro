@@ -1,0 +1,213 @@
+---
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/motion.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppFab from '../components/WhatsAppFab.astro';
+import { site, campaigns } from '../utils/data';
+import cormorant400Url from '@fontsource/cormorant-garamond/files/cormorant-garamond-latin-400-normal.woff2?url';
+import cormorant500Url from '@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-normal.woff2?url';
+import cormorant400ItalicUrl from '@fontsource/cormorant-garamond/files/cormorant-garamond-latin-400-italic.woff2?url';
+import jost400Url from '@fontsource/jost/files/jost-latin-400-normal.woff2?url';
+import jost500Url from '@fontsource/jost/files/jost-latin-500-normal.woff2?url';
+
+interface Props {
+  title: string;
+  description: string;
+  ogImage?: string;
+  canonicalPath?: string;
+  heroOverlay?: boolean;
+  preloadHeroAsset?: { srcset?: string; fallback: string; type?: string };
+  structuredData?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  title,
+  description,
+  ogImage = '/assets/logo/SSC-logo-01-scaled.png',
+  canonicalPath = Astro.url.pathname,
+  heroOverlay = false,
+  preloadHeroAsset,
+  structuredData,
+} = Astro.props;
+
+const siteOrigin = 'https://shyamsundarchandiwala.com';
+const canonicalUrl = new URL(canonicalPath, siteOrigin).toString();
+const ogImageUrl = new URL(ogImage, siteOrigin).toString();
+
+const organizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: site.brand.name,
+  alternateName: site.brand.shortName,
+  description: site.brand.positioning,
+  url: siteOrigin,
+  logo: `${siteOrigin}/assets/logo/SSC-logo-01-scaled.png`,
+  telephone: '+91-86532-81818',
+  email: site.contact.email,
+  sameAs: site.contact.socials.map((s) => s.href),
+  contactPoint: {
+    '@type': 'ContactPoint',
+    telephone: '+91-86532-81818',
+    contactType: 'customer service',
+    areaServed: 'IN',
+    availableLanguage: ['English', 'Hindi', 'Bengali'],
+  },
+};
+
+const schemas = structuredData
+  ? Array.isArray(structuredData)
+    ? [organizationSchema, ...structuredData]
+    : [organizationSchema, structuredData]
+  : [organizationSchema];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    {preloadHeroAsset && (
+      <link
+        rel="preload"
+        as="image"
+        type={preloadHeroAsset.type || 'image/avif'}
+        href={preloadHeroAsset.fallback}
+        imagesrcset={preloadHeroAsset.srcset}
+        imagesizes={preloadHeroAsset.srcset ? '100vw' : undefined}
+        fetchpriority="high"
+      />
+    )}
+    <link rel="preload" as="font" type="font/woff2" href={cormorant400Url} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={cormorant500Url} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={cormorant400ItalicUrl} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={jost400Url} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={jost500Url} crossorigin />
+    <meta name="theme-color" content="#0F0F10" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.brand.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@SSC_LLP" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    {schemas.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
+  </head>
+  <body>
+    <div id="scroll-progress-bar" class="scroll-progress" aria-hidden="true"></div>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <div id="announcement-bar" class="announcement-bar" role="region" aria-label="Showroom highlights">
+      <div class="container announcement-bar__inner">
+        {campaigns.announcements.map((item, idx) => (
+          <a
+            href={item.href}
+            class={`announcement-bar__item ${idx === 0 ? 'is-active' : ''}`}
+            data-announcement-item
+            aria-hidden={idx === 0 ? 'false' : 'true'}
+            tabindex={idx === 0 ? 0 : -1}
+          >
+            <span>{item.text}</span>
+            <span class="announcement-bar__cta">{item.cta}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <Header heroOverlay={heroOverlay} />
+
+    <main id="main-content" class={heroOverlay ? 'page-shell page-shell--home' : 'page-shell page-shell--sub'} tabindex="-1">
+      <slot />
+    </main>
+
+    <Footer />
+    <WhatsAppFab />
+
+    <script>
+      import { initSiteMotion } from '../scripts/motion';
+      initSiteMotion();
+    </script>
+  </body>
+</html>
+
+<style>
+  .announcement-bar {
+    position: relative;
+    z-index: calc(var(--z-header) + 2);
+    height: var(--announcement-height);
+    background-color: var(--color-red-deep);
+    background-image: var(--gradient-crimson);
+    color: var(--color-ivory);
+    border-bottom: 1px solid rgba(15, 15, 16, 0.38);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .announcement-bar__inner {
+    position: relative;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .announcement-bar__item {
+    position: absolute;
+    inset-inline: var(--gutter);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.7s var(--ease-luxury);
+  }
+
+  .announcement-bar__item > span:first-child {
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .announcement-bar__item.is-active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .announcement-bar__cta {
+    color: var(--color-ivory);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  @media (max-width: 640px) {
+    .announcement-bar {
+      font-size: 0.62rem;
+      letter-spacing: 0.06em;
+    }
+
+    .announcement-bar__cta {
+      display: none;
+    }
+  }
+</style>

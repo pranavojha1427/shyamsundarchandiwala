@@ -1,0 +1,78 @@
+---
+import { site, buildWhatsappUrl } from '../utils/data';
+
+const whatsappHref = buildWhatsappUrl('Hello Shyam Sundar Chandiwala, I would like to visit a showroom or enquire about your silver pieces.');
+---
+
+<section id="visit-cta" class="section section--charcoal final-cta">
+  <div class="container final-cta__inner" data-reveal>
+    <div class="final-cta__eyebrow-row">
+      <span class="eyebrow">Experience Pure Silver</span>
+      <span class="glitter-sparks" aria-hidden="true">
+        <span class="glitter-star"></span>
+        <span class="glitter-star glitter-star--crimson"></span>
+      </span>
+    </div>
+    <h2 class="display-title final-cta__title glitter-text--silver">Visit your nearest showroom</h2>
+    <p class="section-sub final-cta__sub">
+      Speak directly with our counter specialists for design availability, custom orders, advance booking or store directions.
+    </p>
+    <div class="final-cta__actions">
+      <a
+        href={whatsappHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn--whatsapp btn--glint"
+        data-magnetic
+      >
+        Enquire on WhatsApp
+      </a>
+      <a href="/showrooms" class="btn btn--outline-light">
+        Find a Showroom
+      </a>
+      <a href={site.contact.phoneHref} class="btn btn--outline-light">
+        Call {site.contact.phoneDisplay}
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .final-cta {
+    background-color: var(--color-surface-charcoal);
+    background-image:
+      radial-gradient(circle at 84% 20%, rgba(158, 27, 36, 0.16) 0%, transparent 46%),
+      var(--gradient-charcoal);
+  }
+
+  .final-cta__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1.25rem;
+  }
+
+  .final-cta__eyebrow-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+
+  .final-cta__title {
+    font-size: clamp(2.25rem, 1.7rem + 2.2vw, 3.75rem);
+    color: var(--color-white);
+  }
+
+  .final-cta__sub {
+    margin-inline: auto;
+  }
+
+  .final-cta__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 0.75rem;
+  }
+</style>

@@ -1,0 +1,150 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Picture from '../../components/Picture.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import { collections, buildWhatsappUrl, site } from '../../utils/data';
+
+const title = `Collections — 92.5 Sterling Silver | ${site.brand.name}`;
+const description =
+  'Explore Shyam Sundar Chandiwala showcase collections: Jewellery, Men’s Collection, Gift Items, Utensils and Silver Idols in 92.5 hallmarked silver.';
+---
+
+<BaseLayout title={title} description={description}>
+  <section class="section section--ivory col-hero">
+    <div class="container">
+      <div class="col-hero__head" data-reveal>
+        <span class="eyebrow">Showcase Catalogue</span>
+        <h1 class="display-title col-hero__title">Collections in Pure 92.5 Silver</h1>
+        <p class="section-sub">
+          Explore our five curated silver universes. Select any piece or category to enquire directly with our showroom specialists on WhatsApp.
+        </p>
+      </div>
+
+      <div class="col-grid" data-stagger>
+        {collections.categories.map((cat) => (
+          <article class="col-card hover-card">
+            <a href={`/collections/${cat.slug}`} class="col-card__media media-zoom">
+              <Picture
+                assetKey={cat.heroAssetKey}
+                alt={`${cat.name} by ${site.brand.name}`}
+                sizes="(max-width: 768px) 100vw, 45vw"
+                loading="lazy"
+              />
+            </a>
+            <div class="col-card__body">
+              <span class="eyebrow">{cat.kicker}</span>
+              <h2 class="display-title col-card__title">
+                <a href={`/collections/${cat.slug}`}>{cat.name}</a>
+              </h2>
+              <p class="col-card__desc">{cat.description}</p>
+              <ul class="col-card__subs">
+                {cat.subCategories.map((sub) => (
+                  <li>
+                    <a href={`/collections/${cat.slug}#${sub.id}`}>{sub.name}</a>
+                  </li>
+                ))}
+              </ul>
+              <div class="col-card__actions">
+                <a href={`/collections/${cat.slug}`} class="btn btn--primary btn--sm">
+                  View {cat.name}
+                </a>
+                <a
+                  href={buildWhatsappUrl(`Hello Shyam Sundar Chandiwala, I would like to enquire about your ${cat.name} collection.`)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn--outline btn--sm"
+                >
+                  Enquire on WhatsApp
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <FinalCta />
+</BaseLayout>
+
+<style>
+  .col-hero__head {
+    max-width: 720px;
+    margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .col-hero__title {
+    font-size: var(--text-3xl);
+    margin-block: 0.75rem 1rem;
+  }
+
+  .col-grid {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(2.5rem, 4.5vw, 4rem);
+  }
+
+  .col-card {
+    display: grid;
+    grid-template-columns: 0.95fr 1.15fr;
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    align-items: center;
+    padding: clamp(1.25rem, 3vw, 2.25rem);
+    background-color: var(--color-pale-silver);
+    border: 1px solid var(--color-border);
+  }
+
+  .col-card__media {
+    aspect-ratio: 4 / 3;
+    border: 1px solid var(--color-border);
+  }
+
+  .col-card__body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.9rem;
+  }
+
+  .col-card__title {
+    font-size: clamp(1.75rem, 1.4rem + 1vw, 2.5rem);
+  }
+
+  .col-card__desc {
+    color: var(--color-text-secondary);
+  }
+
+  .col-card__subs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .col-card__subs a {
+    display: inline-block;
+    padding: 0.35rem 0.75rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background-color: var(--color-ivory);
+    border: 1px solid var(--color-border);
+    transition: border-color 0.25s;
+  }
+
+  .col-card__subs a:hover {
+    border-color: var(--color-ink);
+  }
+
+  .col-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+  }
+
+  @media (max-width: 900px) {
+    .col-card {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import HeritageStatement from '../components/HeritageStatement.astro';
+import CategoryTiles from '../components/CategoryTiles.astro';
+import EditorialBlocks from '../components/EditorialBlocks.astro';
+import GenderTiles from '../components/GenderTiles.astro';
+import WhySsc from '../components/WhySsc.astro';
+import BrandFilmSection from '../components/BrandFilmSection.astro';
+import ServicesStrip from '../components/ServicesStrip.astro';
+import TestimonialCarousel from '../components/TestimonialCarousel.astro';
+import FinalCta from '../components/FinalCta.astro';
+import Picture from '../components/Picture.astro';
+import { site, campaigns, getStateSummary, getAsset } from '../utils/data';
+
+const summary = getStateSummary();
+const heroAsset = getAsset(campaigns.heroSlides[0].assetKey);
+const heroAvifFallback = heroAsset.avifSrcset.split(',').pop()?.trim().split(' ')[0] || heroAsset.fallbackSrc;
+const preloadHero = campaigns.heroVideo?.active
+  ? { fallback: campaigns.heroVideo.posterSrc || '/assets/hero/hero-poster.webp', type: 'image/webp' }
+  : { srcset: heroAsset.avifSrcset, fallback: heroAvifFallback, type: 'image/avif' };
+const title = `${site.brand.name} — ${site.brand.tagline} | 92.5 Silver Showrooms`;
+const description = `${site.brand.heroStatement} Explore 92.5 hallmarked silver jewellery, utensils, divine silver idols and gifts across ${summary.totalShowrooms} showrooms in ${summary.totalStates} states.`;
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  heroOverlay={true}
+  preloadHeroAsset={preloadHero}
+>
+  <Hero />
+
+  {campaigns.seasonalBanner.active && (
+    <section class="section section--ink" aria-label={campaigns.seasonalBanner.title}>
+      <div class="container">
+        <a href={campaigns.seasonalBanner.href} class="seasonal-banner">
+          <Picture
+            assetKey={campaigns.seasonalBanner.imageAssetKey}
+            alt={campaigns.seasonalBanner.title}
+            sizes="100vw"
+            loading="lazy"
+          />
+        </a>
+      </div>
+    </section>
+  )}
+
+  <HeritageStatement />
+  <CategoryTiles />
+  <EditorialBlocks />
+  <GenderTiles />
+  <WhySsc />
+  <BrandFilmSection />
+  <ServicesStrip />
+  <TestimonialCarousel />
+  <FinalCta />
+</BaseLayout>
+
+<style>
+  .seasonal-banner {
+    display: block;
+    overflow: hidden;
+    border: 1px solid var(--color-border-dark);
+  }
+</style>

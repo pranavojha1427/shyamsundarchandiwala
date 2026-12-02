@@ -1,0 +1,230 @@
+---
+import Picture from './Picture.astro';
+import { site } from '../utils/data';
+---
+
+<section id="brand-film" class="section section--ivory film-section">
+  <div class="container">
+    <div class="film-section__header" data-reveal>
+      <div>
+        <span class="eyebrow">Brand Film</span>
+        <h2 class="section-heading">{site.brandFilm.title}</h2>
+      </div>
+      <a href="/video" class="link-draw">Open Dedicated Film Page</a>
+    </div>
+
+    <button
+      id="film-lightbox-trigger"
+      type="button"
+      class="film-poster hover-card"
+      data-youtube-id={site.brandFilm.youtubeId}
+      data-reveal
+    >
+      <div class="film-poster__media media-zoom">
+        <Picture
+          assetKey="user/vintage-telephone-showpiece.jpeg"
+          alt="Shyam Sundar Chandiwala handcrafted heritage silver artwork showcase"
+          sizes="(max-width: 1400px) 100vw, 1340px"
+          loading="lazy"
+        />
+      </div>
+      <div class="film-poster__scrim" aria-hidden="true"></div>
+
+      <div class="film-poster__center">
+        <span class="film-poster__play-btn" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+            <polygon points="8,5 20,12 8,19" />
+          </svg>
+        </span>
+        <span class="film-poster__caption">
+          <span class="sr-only">Play brand film: </span>
+          {site.brandFilm.caption}
+        </span>
+      </div>
+
+      <span id="film-cursor-bubble" class="film-cursor-bubble" aria-hidden="true">Play</span>
+    </button>
+  </div>
+
+  <div
+    id="film-lightbox-modal"
+    class="film-modal"
+    aria-hidden="true"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Shyam Sundar Chandiwala Brand Film"
+  >
+    <div class="film-modal__dialog">
+      <button
+        id="film-lightbox-close"
+        type="button"
+        class="film-modal__close"
+        aria-label="Close video player"
+      >
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <line x1="5" y1="5" x2="19" y2="19" />
+          <line x1="19" y1="5" x2="5" y2="19" />
+        </svg>
+      </button>
+      <div id="film-iframe-host" class="film-modal__frame"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .film-section__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.25rem;
+    margin-bottom: clamp(1.75rem, 3vw, 2.75rem);
+  }
+
+  .film-section__header .section-heading {
+    margin-top: 0.6rem;
+  }
+
+  .film-poster {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 7.5;
+    min-height: 300px;
+    overflow: hidden;
+    text-align: center;
+    color: var(--color-ivory);
+    border: 1px solid var(--color-border);
+    content-visibility: auto;
+    contain-intrinsic-size: auto 420px;
+  }
+
+  .film-poster__media {
+    position: absolute;
+    inset: 0;
+  }
+
+  .film-poster__scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(15, 15, 16, 0.25) 0%, rgba(15, 15, 16, 0.74) 100%);
+  }
+
+  .film-poster__center {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+    padding: 2rem;
+  }
+
+  .film-poster__play-btn {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background-color: rgba(246, 244, 239, 0.94);
+    color: var(--color-ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.45s var(--ease-luxury), background-color 0.45s var(--ease-luxury);
+  }
+
+  .film-poster:hover .film-poster__play-btn {
+    transform: scale(1.08);
+    background-color: var(--color-white);
+  }
+
+  .film-poster__caption {
+    font-family: var(--font-display);
+    font-size: clamp(1.2rem, 1rem + 0.8vw, 1.7rem);
+    max-width: 44ch;
+    color: var(--color-ivory);
+  }
+
+  .film-cursor-bubble {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 3;
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.25s var(--ease-luxury);
+  }
+
+  .film-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    background-color: rgba(17, 18, 20, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(1rem, 4vw, 3rem);
+    opacity: 0;
+    visibility: hidden;
+    content-visibility: hidden;
+    transition: opacity 0.35s var(--ease-luxury), visibility 0.35s;
+  }
+
+  .film-modal.is-open {
+    opacity: 1;
+    visibility: visible;
+    content-visibility: visible;
+  }
+
+  .film-modal__dialog {
+    position: relative;
+    width: min(1040px, 100%);
+  }
+
+  .film-modal__close {
+    position: absolute;
+    top: -46px;
+    right: 0;
+    width: 40px;
+    height: 40px;
+    color: var(--color-ivory);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .film-modal__frame {
+    aspect-ratio: 16 / 9;
+    width: 100%;
+    background-color: #000;
+  }
+
+  .film-modal__frame :global(iframe) {
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  @media (max-width: 768px) {
+    .film-poster {
+      aspect-ratio: 16 / 10;
+    }
+
+    .film-cursor-bubble {
+      display: none;
+    }
+  }
+</style>

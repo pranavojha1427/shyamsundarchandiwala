@@ -1,0 +1,510 @@
+{
+  "pages": {
+    "privacy-policy": {
+      "slug": "privacy-policy",
+      "title": "Privacy Policy",
+      "eyebrow": "Legal & Data Protection",
+      "sourceUrl": "https://shyamsundarchandiwala.com/privacy-policy/",
+      "seoDescription": "Privacy Policy for Shyam Sundar Chandiwala — how information is collected, used, secured, and protected across our retail stores and platform.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Introduction"
+        },
+        {
+          "type": "p",
+          "text": "We, Shyam Sundar Chandiwala (“SSC”, “we”, “us” or “our”), carry out our business from our retail stores (under our brand “Shyam Sundar Chandiwala”) and our website (https://shyamsundarchandiwala.com) (collectively “Platform”). At SSC, we respect your privacy and are committed to take reasonable precautions to protect your information and comply with our obligations related to privacy."
+        },
+        {
+          "type": "p",
+          "text": "This policy (“Privacy Policy”) outlines the manner in which your information is collected by us through various interactions with you on the Platform, and the manner in which the information so collected is used by us."
+        },
+        {
+          "type": "p",
+          "text": "Please note that this Privacy Policy may be amended or updated from time to time to reflect changes in our practices with respect to processing of personal data or changes in applicable law. We encourage you to read this Privacy Policy carefully, and to regularly check it to review any changes that we might make to it."
+        },
+        {
+          "type": "p",
+          "text": "By accessing the services provided by the Platform, you agree to the collection, use, sharing and storage of your information by SSC in the manner provided in this Privacy Policy."
+        },
+        {
+          "type": "heading",
+          "text": "Data Collection Practices"
+        },
+        {
+          "type": "p",
+          "text": "When you visit the Platform, We automatically collect certain information about your device, including information about your web browser, IP address, time zone, and some of the cookies that are installed on your device. Additionally, as you browse the Platform, We collect information about the individual web pages or products that you view, what websites or search terms referred you to the Platform, and information about how you interact with the Platform."
+        },
+        {
+          "type": "p",
+          "text": "We may collect the following personally identifiable information about you when you are transacting on the Platform:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "First and last name;",
+            "Email addresses;",
+            "Contact details including mobile phone numbers;",
+            "PIN/ZIP code;",
+            "Demographic profile (such as your age, gender, date of birth, date of anniversary, date of spouse birthday and address); and",
+            "Your opinion on services, products, features, etc. on our Platform."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "We also collect certain data as you access and use our services on the Platform which include the following:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Device information;",
+            "Domain server;",
+            "Location information;",
+            "IP address;",
+            "Type of web browser you are using;",
+            "Network carrier."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "We may also collect information about:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "The pages you visit/access;",
+            "The links you click on our Platform;",
+            "The number of times you access the page; and"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "We may collect additional information in connection with your participation in any schemes, promotions or contests offered by us and information you provide when giving us feedback or completing profile forms. We may also monitor customer traffic patterns and Platform use, which enable us to improve the service we provide to customers."
+        },
+        {
+          "type": "heading",
+          "text": "Purpose of Data Usage"
+        },
+        {
+          "type": "p",
+          "text": "We use collected data for the following purposes:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "To provide, operate, and improve our platform’s features and services.",
+            "To personalize user experience and offer relevant content recommendations.",
+            "To process transactions, and provide customer support.",
+            "To send important service updates, notifications, or promotional content (with opt-out options).",
+            "To ensure compliance with legal and security requirements."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "All personal data and information collected by us is used only for the purpose specified in this Privacy Policy."
+        },
+        {
+          "type": "heading",
+          "text": "Data Sharing and Disclosure"
+        },
+        {
+          "type": "p",
+          "text": "We respect your privacy and do not sell or rent your personal information. However, we may share data in the following cases:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "With trusted third-party service providers to facilitate operations such as payment processing, cloud hosting, and analytics.",
+            "To comply with legal obligations if required by law enforcement, regulatory authorities, or court orders.",
+            "To protect our rights and security, including fraud prevention, abuse detection, and enforcing our terms of use."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "All third parties handling data on our behalf adhere to strict confidentiality and security policies."
+        },
+        {
+          "type": "heading",
+          "text": "User Data Control"
+        },
+        {
+          "type": "p",
+          "text": "We believe in giving users control over their data. You can:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Access, update, or modify your personal information through your account settings.",
+            "Request data deletion if you no longer wish to use our services.",
+            "Opt-out of marketing communications at any time."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "For any data access or deletion requests, please contact us using the details below."
+        },
+        {
+          "type": "heading",
+          "text": "Data Security Measures"
+        },
+        {
+          "type": "p",
+          "text": "We prioritize data security and implement robust measures to safeguard user information, including:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Encryption protocols to protect sensitive data during transmission and storage.",
+            "Secure access controls to prevent unauthorized access to user accounts.",
+            "Regular security audits and updates to mitigate potential vulnerabilities.",
+            "Compliance with industry standards to ensure a safe digital environment for our users."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "While we take every precaution to protect your data, we encourage users to maintain strong passwords and follow best security practices."
+        },
+        {
+          "type": "heading",
+          "text": "Link to other websites"
+        },
+        {
+          "type": "p",
+          "text": "Our Platform may contain links to other websites. However, please note that once you have used these links to leave our site, we do not have control over those websites. We are not responsible for the protection and privacy of any information that you provide whilst visiting such sites. This Privacy Policy does not govern such sites. Please exercise caution and look at the privacy policy applicable to the website in question prior to sharing any personal information."
+        },
+        {
+          "type": "heading",
+          "text": "Your Rights"
+        },
+        {
+          "type": "p",
+          "text": "You have the right to access or correct the personal information that we collect. You are also entitled to restrict or object, at any time, to the further processing of your personal information. You may write to us at info@shyamsundarchandiwala.com regarding the personal information collected by us."
+        },
+        {
+          "type": "p",
+          "text": "If you believe that any information we are holding on you is incorrect or incomplete, you may write to us at the above-mentioned email address. We will promptly correct any information which is incorrect in our records."
+        },
+        {
+          "type": "p",
+          "text": "For any of the uses of your personal information described in the Privacy Policy that require your consent, note that you may withdraw your consent by writing to us at the above-mentioned email address. In the event you refuse to share any information or withdraw consent to process information that you have previously given to us, we reserve the right to restrict or deny access to the Platform and the provision of our services for which we consider such information to be necessary."
+        },
+        {
+          "type": "heading",
+          "text": "Data Retention"
+        },
+        {
+          "type": "p",
+          "text": "We store and retain the personal data provided by the users for such period of time as is required to fulfil the purposes for which such information is collected, as outlined in this Privacy Policy, subject to such longer periods of retention as may be required under applicable laws."
+        },
+        {
+          "type": "heading",
+          "text": "Cookies & Tracking Technologies"
+        },
+        {
+          "type": "p",
+          "text": "We may use cookies and other technologies to provide, protect, and improve our products and services, such as by personalizing content, offering and measuring advertisements, understanding user behaviour, and providing a safer experience."
+        },
+        {
+          "type": "p",
+          "text": "You can remove or reject cookies using your browser or device settings, but in some cases doing so may affect your ability to use the Platform/ our services."
+        },
+        {
+          "type": "heading",
+          "text": "Grievance & Data Protection contact"
+        },
+        {
+          "type": "p",
+          "text": "In accordance with the Information Technology Act, 2000, the Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021, and the Digital Personal Data Protection Act, 2023, the contact details of our Grievance Officer are below:"
+        },
+        {
+          "type": "p",
+          "text": "Name: Amit Kumar Tiwari"
+        },
+        {
+          "type": "p",
+          "text": "Designation: Grievance Officer"
+        },
+        {
+          "type": "p",
+          "text": "Company: Shyam Sundar Chandiwala"
+        },
+        {
+          "type": "p",
+          "text": "Email: vp@shyamsundarchandiwala.com"
+        },
+        {
+          "type": "p",
+          "text": "Phone: +91 86532 82255"
+        },
+        {
+          "type": "p",
+          "text": "Address: Bye Lane, 7C N.S.B. Road, 3rd Floor, Sadanand Chakraborty Lane, Searsole, Raniganj, Paschim Bardhaman- 713358"
+        },
+        {
+          "type": "heading",
+          "text": "Contact Us"
+        },
+        {
+          "type": "p",
+          "text": "If you have any questions regarding this Privacy Policy, you may contact us at:"
+        },
+        {
+          "type": "p",
+          "text": "Address: Bye Lane, 7C N.S.B. Road, 3rd Floor, Sadanand Chakraborty Lane, Searsole, Raniganj, Paschim Bardhaman- 713358"
+        },
+        {
+          "type": "p",
+          "text": "Phone: +91 86532 81818"
+        },
+        {
+          "type": "p",
+          "text": "Email: info@shyamsundarchandiwala.com"
+        },
+        {
+          "type": "p",
+          "text": "Website: https://shyamsundarchandiwala.com"
+        }
+      ]
+    },
+    "terms-conditions": {
+      "slug": "terms-conditions",
+      "title": "Terms & Conditions",
+      "eyebrow": "Legal & Platform Terms",
+      "sourceUrl": "https://shyamsundarchandiwala.com/terms-conditions/",
+      "seoDescription": "Terms & Conditions page for Shyam Sundar Chandiwala.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "1. Data Collection Practices"
+        },
+        {
+          "type": "p",
+          "text": "We collect certain information to enhance user experience and improve our services. The types of data we collect include:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Personal Information: Name, email address, phone number, and institution details when you sign up or contact us.",
+            "Usage Data: Information about how you interact with our platform, including page visits, login activity, and device information.",
+            "Uploaded Content: Any files, documents, or resources shared by users within our platform."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "We ensure that data collection is limited to what is necessary for delivering our services efficiently."
+        },
+        {
+          "type": "heading",
+          "text": "2. Purpose of Data Usage"
+        },
+        {
+          "type": "p",
+          "text": "We use collected data for the following purposes:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "To provide, operate, and improve our platform’s features and services.",
+            "To personalize user experience and offer relevant content recommendations.",
+            "To process transactions, manage subscriptions, and provide customer support.",
+            "To send important service updates, notifications, or promotional content (with opt-out options).",
+            "To ensure compliance with legal and security requirements."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "3. Data Sharing and Disclosure"
+        },
+        {
+          "type": "p",
+          "text": "We respect your privacy and do not sell or rent your personal information. However, we may share data in the following cases:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "With trusted third-party service providers to facilitate operations such as payment processing, cloud hosting, and analytics.",
+            "To comply with legal obligations if required by law enforcement, regulatory authorities, or court orders.",
+            "To protect our rights and security, including fraud prevention, abuse detection, and enforcing our terms of use."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "All third parties handling data on our behalf adhere to strict confidentiality and security policies."
+        },
+        {
+          "type": "heading",
+          "text": "4. User Data Control"
+        },
+        {
+          "type": "p",
+          "text": "We believe in giving users control over their data. You can:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Access, update, or modify your personal information through your account settings.",
+            "Request data deletion if you no longer wish to use our services.",
+            "Opt-out of marketing communications at any time."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "For any data access or deletion requests, please contact us using the details below."
+        },
+        {
+          "type": "heading",
+          "text": "5. Data Security Measures"
+        },
+        {
+          "type": "p",
+          "text": "We prioritize data security and implement robust measures to safeguard user information, including:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Encryption protocols to protect sensitive data during transmission and storage.",
+            "Secure access controls to prevent unauthorized access to user accounts.",
+            "Regular security audits and updates to mitigate potential vulnerabilities.",
+            "Compliance with industry standards to ensure a safe digital environment for our users."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "While we take every precaution to protect your data, we encourage users to maintain strong passwords and follow best security practices."
+        },
+        {
+          "type": "heading",
+          "text": "6. Cookies & Tracking Technologies"
+        },
+        {
+          "type": "p",
+          "text": "Our website may use cookies and similar technologies to enhance user experience, track visitor behavior, and analyze website performance. You can modify your browser settings to disable cookies, though this may impact certain website functionalities."
+        },
+        {
+          "type": "p",
+          "text": "For any questions, concerns, or requests regarding your data and privacy, please contact us at info@myedulearn.com"
+        }
+      ]
+    },
+    "return-refund": {
+      "slug": "return-refund",
+      "title": "Return & Refund",
+      "eyebrow": "Store & Order Policies",
+      "sourceUrl": "https://shyamsundarchandiwala.com/return-refund/",
+      "seoDescription": "Return & Refund page for Shyam Sundar Chandiwala.",
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "1. Data Collection Practices"
+        },
+        {
+          "type": "p",
+          "text": "We collect certain information to enhance user experience and improve our services. The types of data we collect include:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Personal Information: Name, email address, phone number, and institution details when you sign up or contact us.",
+            "Usage Data: Information about how you interact with our platform, including page visits, login activity, and device information.",
+            "Uploaded Content: Any files, documents, or resources shared by users within our platform."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "We ensure that data collection is limited to what is necessary for delivering our services efficiently."
+        },
+        {
+          "type": "heading",
+          "text": "2. Purpose of Data Usage"
+        },
+        {
+          "type": "p",
+          "text": "We use collected data for the following purposes:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "To provide, operate, and improve our platform’s features and services.",
+            "To personalize user experience and offer relevant content recommendations.",
+            "To process transactions, manage subscriptions, and provide customer support.",
+            "To send important service updates, notifications, or promotional content (with opt-out options).",
+            "To ensure compliance with legal and security requirements."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "3. Data Sharing and Disclosure"
+        },
+        {
+          "type": "p",
+          "text": "We respect your privacy and do not sell or rent your personal information. However, we may share data in the following cases:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "With trusted third-party service providers to facilitate operations such as payment processing, cloud hosting, and analytics.",
+            "To comply with legal obligations if required by law enforcement, regulatory authorities, or court orders.",
+            "To protect our rights and security, including fraud prevention, abuse detection, and enforcing our terms of use."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "All third parties handling data on our behalf adhere to strict confidentiality and security policies."
+        },
+        {
+          "type": "heading",
+          "text": "4. User Data Control"
+        },
+        {
+          "type": "p",
+          "text": "We believe in giving users control over their data. You can:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Access, update, or modify your personal information through your account settings.",
+            "Request data deletion if you no longer wish to use our services.",
+            "Opt-out of marketing communications at any time."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "For any data access or deletion requests, please contact us using the details below."
+        },
+        {
+          "type": "heading",
+          "text": "5. Data Security Measures"
+        },
+        {
+          "type": "p",
+          "text": "We prioritize data security and implement robust measures to safeguard user information, including:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Encryption protocols to protect sensitive data during transmission and storage.",
+            "Secure access controls to prevent unauthorized access to user accounts.",
+            "Regular security audits and updates to mitigate potential vulnerabilities.",
+            "Compliance with industry standards to ensure a safe digital environment for our users."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "While we take every precaution to protect your data, we encourage users to maintain strong passwords and follow best security practices."
+        },
+        {
+          "type": "heading",
+          "text": "6. Cookies & Tracking Technologies"
+        },
+        {
+          "type": "p",
+          "text": "Our website may use cookies and similar technologies to enhance user experience, track visitor behavior, and analyze website performance. You can modify your browser settings to disable cookies, though this may impact certain website functionalities."
+        },
+        {
+          "type": "p",
+          "text": "For any questions, concerns, or requests regarding your data and privacy, please contact us at info@myedulearn.com"
+        }
+      ]
+    }
+  }
+}

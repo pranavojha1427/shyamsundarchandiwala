@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import StoreFinder from '../../components/StoreFinder.astro';
+import ServicesStrip from '../../components/ServicesStrip.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import { showrooms, getStateSummary, site } from '../../utils/data';
+
+const summary = getStateSummary();
+const title = `Store — ${summary.totalShowrooms} Silver Showrooms Across ${summary.totalStates} States | ${site.brand.name}`;
+const description = `Find your nearest Shyam Sundar Chandiwala silver showroom across ${summary.states.map((s) => s.state).join(', ')}. Search by pincode, scan showroom QR codes, call, enquire on WhatsApp or open Google Maps.`;
+
+const storesItemListSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: `${site.brand.name} Showrooms`,
+  numberOfItems: showrooms.length,
+  itemListElement: showrooms.map((store, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    item: {
+      '@type': 'JewelryStore',
+      name: `${site.brand.name} — ${store.name}`,
+      url: `https://shyamsundarchandiwala.com/showrooms/${store.slug}`,
+      telephone: `+91-${store.phone}`,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: store.address,
+        addressLocality: store.city,
+        addressRegion: store.state,
+        ...(store.pincodeConfirmed && store.pincode ? { postalCode: store.pincode } : {}),
+        addressCountry: 'IN',
+      },
+      openingHours: store.hoursSchema,
+    },
+  })),
+};
+---
+
+<BaseLayout title={title} description={description} structuredData={storesItemListSchema}>
+  <StoreFinder headingLevel="h1" />
+  <ServicesStrip />
+  <FinalCta />
+</BaseLayout>

@@ -1,0 +1,458 @@
+/* Scroll progress indicator bar */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 95;
+  background: linear-gradient(90deg, var(--color-red) 0%, #e8e2d8 50%, var(--color-red-bright) 100%);
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+/* Soft page entrance on subpages (<= 400ms, never blocks navigation or wraps giant home DOM) */
+@keyframes sscPageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-shell--sub > section:first-child {
+  animation: sscPageEnter 0.36s var(--ease-luxury) both;
+}
+
+/* Hero stage layout */
+.hero__title-stage {
+  position: relative;
+  display: block;
+}
+
+/* Brushed 92.5 Silver Metallic Text Finish */
+.hero__title,
+.glitter-text--silver,
+.final-cta__title {
+  color: var(--color-white);
+  background-image: linear-gradient(
+    114deg,
+    #efe9de 0%,
+    #d4cdc2 24%,
+    #ffffff 44%,
+    #c6d0dd 52%,
+    #ffffff 58%,
+    #d4cdc2 78%,
+    #f6f1e7 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.store-about__h2,
+.glitter-text--noir {
+  color: var(--color-ink);
+  background-image: linear-gradient(
+    114deg,
+    #0f0f10 0%,
+    #2d2824 32%,
+    #9e1b24 47%,
+    #57514b 54%,
+    #0f0f10 68%,
+    #1a1817 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* 4-point diamond/silver crystal sparkle glints (100% GPU composited once interactive) */
+@keyframes sscSparkTwinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.65) rotate(0deg);
+  }
+  45% {
+    opacity: 0.95;
+    transform: scale(1.16) rotate(45deg);
+  }
+  65% {
+    opacity: 0.8;
+    transform: scale(0.95) rotate(90deg);
+  }
+}
+
+.glitter-sparks {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  pointer-events: none;
+}
+
+.glitter-star {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  background: radial-gradient(circle, #ffffff 10%, #e5e8ee 60%, rgba(255, 255, 255, 0) 100%);
+  clip-path: polygon(
+    50% 0%,
+    59% 41%,
+    100% 50%,
+    59% 59%,
+    50% 100%,
+    41% 59%,
+    0% 50%,
+    41% 41%
+  );
+  opacity: 0.72;
+}
+
+.glitter-star--lg {
+  width: 15px;
+  height: 15px;
+}
+
+.glitter-star--sm {
+  width: 7px;
+  height: 7px;
+  animation-delay: 0.35s;
+}
+
+.glitter-star--crimson {
+  width: 10px;
+  height: 10px;
+  background: radial-gradient(circle, #ffffff 0%, #ea9197 55%, #9e1b24 100%);
+  animation-delay: 0.2s;
+}
+
+body.is-motion-active .glitter-star {
+  animation: sscSparkTwinkle 3.2s var(--ease-luxury) infinite;
+}
+
+body.is-motion-active .glitter-star--sm {
+  animation-duration: 2.7s;
+  animation-delay: 0.95s;
+}
+
+body.is-motion-active .glitter-star--crimson {
+  animation-duration: 3.6s;
+  animation-delay: 0.55s;
+}
+
+/* Hero Headline Diamond Glint Constellation */
+.hero__glints {
+  position: absolute;
+  inset: -4px -8px;
+  pointer-events: none;
+}
+
+.hero__glints .glitter-star {
+  position: absolute;
+}
+
+.hero__glint--1 { top: 4%; left: 8%; animation-delay: 0.1s; }
+.hero__glint--2 { top: 18%; left: 32%; animation-delay: 0.5s; }
+.hero__glint--3 { top: 6%; left: 56%; animation-delay: 0.25s; }
+.hero__glint--4 { bottom: 20%; left: 68%; animation-delay: 0.7s; }
+.hero__glint--5 { bottom: 10%; left: 40%; animation-delay: 0.4s; }
+
+/* Button diagonal silver light-sweep gleam */
+@keyframes sscBtnGleam {
+  0%,
+  66% {
+    transform: translate3d(-160%, 0, 0) skewX(-24deg);
+    opacity: 0;
+  }
+  74% {
+    opacity: 0.65;
+  }
+  92%,
+  100% {
+    transform: translate3d(260%, 0, 0) skewX(-24deg);
+    opacity: 0;
+  }
+}
+
+.btn::after {
+  content: '';
+  position: absolute;
+  top: -15%;
+  bottom: -15%;
+  left: 0;
+  width: 42%;
+  z-index: 1;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.36) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: translate3d(-160%, 0, 0) skewX(-24deg);
+  pointer-events: none;
+  transition: transform 0.72s var(--ease-luxury);
+}
+
+.btn:hover::after,
+.btn:focus-visible::after {
+  transform: translate3d(280%, 0, 0) skewX(-24deg);
+}
+
+body.is-motion-active .btn--glint::after {
+  animation: sscBtnGleam 5.8s ease-in-out infinite;
+}
+
+/* GPU-composited halo pulse ring on floating WhatsApp FAB (only once interactive) */
+@keyframes sscFabPulseRing {
+  0% {
+    transform: scale(1);
+    opacity: 0.65;
+  }
+  70%,
+  100% {
+    transform: scale(1.18, 1.32);
+    opacity: 0;
+  }
+}
+
+.whatsapp-fab::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  border: 1.5px solid rgba(158, 27, 36, 0.72);
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0;
+}
+
+body.is-motion-active .whatsapp-fab::before {
+  animation: sscFabPulseRing 3.6s ease-out infinite;
+}
+
+/* Scroll cue line animation */
+@keyframes sscScrollLine {
+  0%,
+  100% {
+    transform: scaleY(0.4);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.hero__scroll-line {
+  transform-origin: top center;
+}
+
+body.is-motion-active .hero__scroll-line {
+  animation: sscScrollLine 2.4s var(--ease-luxury) infinite;
+}
+
+/* Cross-viewport CSS Scroll Choreography (triggered cleanly via IO on interaction) */
+[data-reveal].is-reveal-pending {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+}
+
+[data-reveal] {
+  transition:
+    opacity 0.8s var(--ease-luxury),
+    transform 0.8s var(--ease-luxury);
+}
+
+[data-line-reveal].is-reveal-pending [data-line] {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+}
+
+[data-line-reveal] [data-line] {
+  transition:
+    opacity 0.78s var(--ease-luxury) var(--reveal-delay, 0ms),
+    transform 0.78s var(--ease-luxury) var(--reveal-delay, 0ms);
+}
+
+[data-stagger].is-reveal-pending > * {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+}
+
+[data-stagger] > * {
+  transition:
+    opacity 0.72s var(--ease-luxury) var(--stagger-delay, 0ms),
+    transform 0.72s var(--ease-luxury) var(--stagger-delay, 0ms);
+}
+
+[data-editorial-row].is-reveal-pending [data-editorial-body] {
+  opacity: 0;
+  transform: translate3d(26px, 0, 0);
+}
+
+[data-editorial-row].is-reversed.is-reveal-pending [data-editorial-body] {
+  transform: translate3d(-26px, 0, 0);
+}
+
+[data-editorial-row] [data-editorial-body] {
+  transition:
+    opacity 0.85s var(--ease-luxury),
+    transform 0.85s var(--ease-luxury);
+}
+
+/* Expanding metallic divider rule */
+.hairline-rule {
+  transform-origin: left center;
+  transition: transform 0.9s var(--ease-luxury);
+}
+
+.is-reveal-pending .hairline-rule {
+  transform: scaleX(0.2);
+}
+
+/* Card hover elevation & metallic border highlight */
+.pillar-card,
+.logistics-card,
+.nearby-card,
+.store-service-card,
+.review-card {
+  transition:
+    transform 0.48s var(--ease-luxury),
+    border-color 0.45s var(--ease-luxury),
+    box-shadow 0.48s var(--ease-luxury),
+    opacity 0.72s var(--ease-luxury);
+}
+
+.pillar-card:hover,
+.logistics-card:hover,
+.nearby-card:hover,
+.store-service-card:hover,
+.review-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-red);
+  box-shadow: 0 18px 34px rgba(15, 15, 16, 0.22);
+}
+
+/* Image hover zoom (scale 1.04–1.06 over 0.8s) */
+.media-zoom {
+  overflow: hidden;
+  background-color: var(--color-pale-silver);
+}
+
+.media-zoom picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.media-zoom img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.65s var(--ease-luxury);
+}
+
+.hover-card:hover .media-zoom img,
+.hover-card:focus-within .media-zoom img {
+  will-change: transform;
+  transform: scale(1.06);
+}
+
+/* Slower luxury Ken Burns drift on hero slides */
+@keyframes sscKenBurns {
+  0% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.hero-slide.is-active.is-kenburns img {
+  animation: sscKenBurns 18s var(--ease-luxury) forwards;
+}
+
+@media (max-width: 768px) {
+  .hero-slide.is-active.is-kenburns img {
+    animation: none;
+  }
+}
+
+/* Reduced motion: disable Ken Burns, parallax, glitter shimmer, page transition & reveals */
+@media (prefers-reduced-motion: reduce) {
+  .scroll-progress,
+  .glitter-sparks,
+  .hero__glints,
+  .hero__scroll-cue,
+  .whatsapp-fab::before {
+    display: none !important;
+  }
+
+  .page-shell--sub > section:first-child,
+  .hero__kicker-row,
+  .hero__title-stage,
+  .hero__subtitle,
+  .hero__ctas,
+  .btn--glint::after,
+  .hero__scroll-line {
+    animation: none !important;
+  }
+
+  .hero__title,
+  .glitter-text--silver,
+  .glitter-text--noir,
+  .section--ink .section-heading,
+  .section--charcoal .section-heading,
+  .section--crimson .section-heading,
+  .section--ivory .section-heading,
+  .section--silver .section-heading,
+  .heritage__heading,
+  .store-about__h2,
+  .final-cta__title {
+    background-image: none !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+
+  .hero-slide.is-active img {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .media-zoom img,
+  .btn,
+  .btn::after,
+  .link-draw::after,
+  .hairline-rule,
+  .pillar-card,
+  .logistics-card,
+  .nearby-card,
+  .store-service-card,
+  .review-card,
+  [data-reveal],
+  [data-line-reveal],
+  [data-line-reveal] [data-line],
+  [data-stagger] > *,
+  [data-editorial-row] [data-editorial-body],
+  [data-parallax] {
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+    animation: none !important;
+  }
+
+  .btn::before {
+    transition: none !important;
+    transform: scaleX(0) !important;
+  }
+
+  .btn:hover::before,
+  .btn:focus-visible::before {
+    transform: scaleX(1) !important;
+  }
+}

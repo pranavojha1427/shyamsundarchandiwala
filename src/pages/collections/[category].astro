@@ -1,0 +1,248 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Picture from '../../components/Picture.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import { collections, buildWhatsappUrl, site } from '../../utils/data';
+
+export function getStaticPaths() {
+  return collections.categories.map((cat) => ({
+    params: { category: cat.slug },
+    props: { category: cat },
+  }));
+}
+
+const { category } = Astro.props;
+const title = `${category.name} — 92.5 Silver Showcase | ${site.brand.name}`;
+const description = `${category.description} Enquire directly on WhatsApp or visit a Shyam Sundar Chandiwala showroom.`;
+const otherCategories = collections.categories.filter((c) => c.slug !== category.slug);
+---
+
+<BaseLayout title={title} description={description}>
+  <section class="section section--ivory cat-page">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/collections">Collections</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{category.name}</span>
+      </nav>
+
+      <header class="cat-page__header" data-reveal>
+        <div>
+          <span class="eyebrow">{category.kicker}</span>
+          <h1 class="display-title cat-page__title">{category.name}</h1>
+          <p class="section-sub">{category.description}</p>
+        </div>
+        <a
+          href={buildWhatsappUrl(`Hello Shyam Sundar Chandiwala, I would like to enquire about your ${category.name} collection.`)}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--whatsapp"
+        >
+          Enquire About {category.name}
+        </a>
+      </header>
+
+      <div class="subcat-bar" role="region" aria-label={`${category.name} sub-categories`} data-reveal>
+        {category.subCategories.map((sub) => (
+          <div id={sub.id} class="subcat-pill">
+            <strong>{sub.name}</strong>
+            <span>{sub.notes}</span>
+          </div>
+        ))}
+      </div>
+
+      <div class="showcase-masonry" data-stagger>
+        {category.items.map((item) => (
+          <article id={item.id} class="showcase-card hover-card">
+            <div class="showcase-card__media media-zoom">
+              <Picture
+                assetKey={item.assetKey}
+                alt={item.alt}
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 46vw, 420px"
+                loading="lazy"
+              />
+            </div>
+            <div class="showcase-card__body">
+              <div class="showcase-card__meta">
+                <span class="showcase-card__sub">{item.subCategory}</span>
+                {item.badge && <span class="showcase-card__badge">{item.badge}</span>}
+              </div>
+              <h2 class="display-title showcase-card__name">{item.name}</h2>
+              <a
+                href={buildWhatsappUrl(`Hello Shyam Sundar Chandiwala, I would like to enquire about "${item.name}" from your ${category.name} showcase.`)}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--outline btn--sm showcase-card__btn"
+              >
+                Enquire on WhatsApp
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <aside class="other-cats" aria-label="Explore other categories">
+        <span class="eyebrow">Explore Further</span>
+        <div class="other-cats__links">
+          {otherCategories.map((other) => (
+            <a href={`/collections/${other.slug}`} class="btn btn--outline btn--sm">
+              {other.name}
+            </a>
+          ))}
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <FinalCta />
+</BaseLayout>
+
+<style>
+  .breadcrumbs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: var(--text-xs);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+    margin-bottom: 1.75rem;
+  }
+
+  .breadcrumbs a:hover {
+    color: var(--color-ink);
+  }
+
+  .cat-page__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem 2.5rem;
+    margin-bottom: 2.25rem;
+  }
+
+  .cat-page__title {
+    font-size: var(--text-3xl);
+    margin-block: 0.65rem 0.85rem;
+  }
+
+  .subcat-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 0.85rem;
+    margin-bottom: clamp(2.5rem, 4vw, 3.5rem);
+  }
+
+  .subcat-pill {
+    padding: 0.95rem 1.1rem;
+    background-color: var(--color-pale-silver);
+    border: 1px solid var(--color-border);
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .subcat-pill strong {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 600;
+  }
+
+  .subcat-pill span {
+    font-size: 0.82rem;
+    color: var(--color-text-secondary);
+  }
+
+  .showcase-masonry {
+    columns: 3 300px;
+    column-gap: 1.5rem;
+  }
+
+  .showcase-card {
+    break-inside: avoid;
+    margin-bottom: 1.5rem;
+    background-color: var(--color-surface-silver);
+    background-image: var(--gradient-beige-light);
+    border: 1px solid var(--color-border);
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.3s var(--ease-luxury);
+  }
+
+  .showcase-card:hover {
+    border-color: var(--color-red);
+  }
+
+  .showcase-card__media {
+    width: 100%;
+    overflow: hidden;
+    background-color: var(--color-ivory);
+  }
+
+  .showcase-card__media :global(img) {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+  }
+
+  .showcase-card__body {
+    padding: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .showcase-card__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .showcase-card__sub {
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-accent-text);
+  }
+
+  .showcase-card__badge {
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.18rem 0.5rem;
+    background-color: var(--color-ivory);
+    border: 1px solid var(--color-border);
+  }
+
+  .showcase-card__name {
+    font-size: 1.45rem;
+    color: var(--color-ink);
+  }
+
+  .showcase-card__btn {
+    align-self: flex-start;
+    margin-top: 0.25rem;
+  }
+
+  .other-cats {
+    margin-top: clamp(3rem, 5vw, 4.5rem);
+    padding-top: 2rem;
+    border-top: 1px solid var(--color-border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+  }
+
+  .other-cats__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+</style>

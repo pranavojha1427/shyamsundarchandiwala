@@ -1,0 +1,169 @@
+---
+import { site, collections } from '../utils/data';
+
+const iconMap: Record<string, string> = {
+  idol: 'M12 3l3 4h-6l3-4zm-6 7h12v7H6v-7zm-2 9h16v2H4v-2z',
+  crown: 'M3 17l2-9 4 4 3-6 3 6 4-4 2 9H3zm2 3h14',
+  lamp: 'M12 2c1.5 2 2 3.4 2 4.5a2 2 0 1 1-4 0C10 5.4 10.5 4 12 2zm-5 9h10l-1.5 6h-7L7 11zm2 9h6',
+  purse: 'M8 8V6a4 4 0 0 1 8 0v2m-11 0h14l-1.2 12H6.2L5 8z',
+  watch: 'M9 3h6l.8 4H8.2L9 3zm0 18h6l.8-4H8.2L9 21zM12 8v4l2.5 1.5M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10z',
+  bangle: 'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zm0 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10z',
+};
+---
+
+<section id="heritage" class="section section--ivory heritage">
+  <div class="container heritage__wrap">
+    <div class="heritage__statement" data-line-reveal>
+      <span class="eyebrow" data-line>Our Heritage</span>
+      <h2 class="display-title heritage__heading" data-line>{site.story.headline}</h2>
+      <p class="heritage__lead" data-line>{site.story.lead}</p>
+      <p class="heritage__body" data-line>{site.story.mission}</p>
+      <div class="heritage__actions" data-line>
+        <a href="/about" class="link-draw">Read Our Story</a>
+        <a href={site.contact.profilePdf} target="_blank" rel="noopener noreferrer" class="link-draw">
+          Download Profile
+        </a>
+      </div>
+    </div>
+
+    <div class="heritage__quick" aria-label="Curated silver categories">
+      <div class="heritage__quick-head">
+        <p class="heritage__quick-label">Quick Showcase Index</p>
+        <span class="glitter-sparks" aria-hidden="true">
+          <span class="glitter-star"></span>
+          <span class="glitter-star glitter-star--sm"></span>
+        </span>
+      </div>
+      <ul class="quick-grid" data-stagger>
+        {collections.quickCategories.map((qc) => (
+          <li>
+            <a href={qc.href} class="quick-chip">
+              <span class="quick-chip__hex" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+                  <path d={iconMap[qc.icon] || iconMap.bangle} />
+                </svg>
+              </span>
+              <span class="quick-chip__name">{qc.name}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .heritage__wrap {
+    display: grid;
+    grid-template-columns: 1.25fr 0.95fr;
+    gap: clamp(2.5rem, 5vw, 5rem);
+    align-items: center;
+  }
+
+  .heritage__statement {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+  }
+
+  .heritage__heading {
+    font-size: clamp(2.3rem, 1.8rem + 2.4vw, 4rem);
+    color: var(--color-ink);
+  }
+
+  .heritage__lead {
+    font-family: var(--font-display);
+    font-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.5rem);
+    line-height: 1.45;
+    color: var(--color-charcoal);
+    max-width: 48ch;
+  }
+
+  .heritage__body {
+    font-size: var(--text-base);
+    color: var(--color-text-secondary);
+    max-width: 52ch;
+  }
+
+  .heritage__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.75rem;
+    padding-top: 0.5rem;
+  }
+
+  .heritage__quick {
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    background-color: var(--color-red-deep);
+    background-image: var(--gradient-crimson-soft);
+    color: var(--color-ivory);
+    border: 1px solid rgba(158, 27, 36, 0.55);
+  }
+
+  .heritage__quick-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .heritage__quick-label {
+    font-size: var(--text-xs);
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-silver);
+  }
+
+  .quick-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+
+  .quick-chip {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.75rem 0.9rem;
+    background-color: rgba(15, 15, 16, 0.42);
+    color: var(--color-ivory);
+    border: 1px solid rgba(246, 241, 231, 0.18);
+    transition: border-color 0.35s var(--ease-luxury), background-color 0.35s var(--ease-luxury), transform 0.35s var(--ease-luxury);
+  }
+
+  .quick-chip:hover {
+    border-color: var(--color-ivory);
+    background-color: rgba(15, 15, 16, 0.68);
+    transform: translateY(-2px);
+  }
+
+  .quick-chip__hex {
+    width: 36px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(246, 241, 231, 0.12);
+    color: var(--color-ivory);
+    flex-shrink: 0;
+  }
+
+  .quick-chip__name {
+    font-size: 0.88rem;
+    font-weight: 500;
+  }
+
+  @media (max-width: 960px) {
+    .heritage__wrap {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .quick-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,224 @@
+---
+import Picture from './Picture.astro';
+import { collections } from '../utils/data';
+
+const featuredPanels = [
+  {
+    title: 'Silver Jewellery',
+    subtitle: 'Chokers, Bangles & Lotkaan',
+    href: '/collections/jewellery',
+    assetKey: 'user/amethyst-choker-set.jpeg',
+    alt: 'Amethyst sterling silver necklace and earrings',
+  },
+  {
+    title: 'Bridal & Gifting',
+    subtitle: 'Clutches, Frames & Collectibles',
+    href: '/collections/gift-items',
+    assetKey: 'user/royal-silver-elephant.jpeg',
+    alt: 'Handcrafted sterling silver royal elephant collectible',
+  },
+  {
+    title: 'Silver Idols',
+    subtitle: 'Divine Murtis & Pooja Altars',
+    href: '/collections/silver-idols',
+    assetKey: 'user/durga-maa-idol.jpeg',
+    alt: 'Intricately sculpted silver Maa Durga temple murti',
+  },
+];
+---
+
+<div
+  id="mega-menu-panel"
+  class="mega-menu"
+  aria-hidden="true"
+  role="region"
+  aria-label="Collections directory"
+>
+  <div class="container mega-menu__inner">
+    <div class="mega-menu__header">
+      <span class="eyebrow">92.5 Hallmarked Silver Products</span>
+      <div class="mega-menu__controls">
+        <a href="/services" class="link-draw">Showroom Services</a>
+        <a href="/collections" class="link-draw">View All Products</a>
+        <button id="mega-menu-close" type="button" class="header-icon-btn" aria-label="Close collections menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <line x1="5" y1="5" x2="19" y2="19" />
+            <line x1="19" y1="5" x2="5" y2="19" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mega-menu__grid">
+      <div class="mega-menu__columns">
+        {collections.categories.map((cat) => (
+          <div class="mega-menu__col">
+            <a href={`/collections/${cat.slug}`} class="mega-menu__cat-title">
+              {cat.name}
+            </a>
+            <ul class="mega-menu__sublist">
+              {cat.subCategories.map((sub) => (
+                <li>
+                  <a href={`/collections/${cat.slug}#${sub.id}`} class="mega-menu__sublink">
+                    {sub.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+
+      <div class="mega-menu__panels">
+        {featuredPanels.map((panel) => (
+          <a href={panel.href} class="mega-panel hover-card">
+            <div class="mega-panel__media media-zoom">
+              <Picture
+                assetKey={panel.assetKey}
+                alt={panel.alt}
+                sizes="220px"
+                loading="lazy"
+              />
+            </div>
+            <div class="mega-panel__caption">
+              <span class="mega-panel__title">{panel.title}</span>
+              <span class="mega-panel__sub">{panel.subtitle}</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .mega-menu {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    z-index: var(--z-megamenu);
+    background-color: var(--color-ivory);
+    background-image: var(--gradient-beige-light);
+    color: var(--color-ink);
+    border-top: 1px solid rgba(158, 27, 36, 0.22);
+    border-bottom: 1px solid var(--color-border-strong);
+    box-shadow: 0 24px 60px rgba(15, 15, 16, 0.16);
+    opacity: 0;
+    visibility: hidden;
+    content-visibility: hidden;
+    transform: translateY(-10px);
+    transition: opacity 0.35s var(--ease-luxury),
+      transform 0.4s var(--ease-luxury),
+      visibility 0.35s;
+  }
+
+  .mega-menu.is-open {
+    opacity: 1;
+    visibility: visible;
+    content-visibility: visible;
+    transform: translateY(0);
+  }
+
+  .mega-menu__inner {
+    padding-block: 2rem 2.5rem;
+  }
+
+  .mega-menu__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 1.25rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .mega-menu__controls {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  .mega-menu__grid {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  .mega-menu__columns {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .mega-menu__cat-title {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    color: var(--color-ink);
+  }
+
+  .mega-menu__cat-title:hover {
+    color: var(--color-accent);
+  }
+
+  .mega-menu__sublist {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .mega-menu__sublink {
+    font-size: 0.85rem;
+    color: var(--color-text-secondary);
+    transition: color 0.25s var(--ease-luxury), transform 0.25s var(--ease-luxury);
+    display: inline-block;
+  }
+
+  .mega-menu__sublink:hover {
+    color: var(--color-ink);
+    transform: translateX(3px);
+  }
+
+  .mega-menu__panels {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .mega-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .mega-panel__media {
+    aspect-ratio: 4 / 5;
+  }
+
+  .mega-panel__title {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 600;
+  }
+
+  .mega-panel__sub {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--color-text-secondary);
+  }
+
+  @media (max-width: 1200px) {
+    .mega-menu__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .mega-menu__panels {
+      display: none;
+    }
+  }
+</style>

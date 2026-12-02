@@ -1,0 +1,231 @@
+---
+import { showrooms, collections } from '../utils/data';
+
+const searchIndex = [
+  ...collections.categories.map((cat) => ({
+    type: 'Category',
+    title: cat.name,
+    subtitle: cat.subCategories.map((s) => s.name).join(' · '),
+    href: `/collections/${cat.slug}`,
+  })),
+  ...collections.categories.flatMap((cat) =>
+    cat.items.map((item) => ({
+      type: cat.name,
+      title: item.name,
+      subtitle: item.subCategory,
+      href: `/collections/${cat.slug}#${item.id}`,
+    }))
+  ),
+  ...showrooms.map((store) => ({
+    type: 'Showroom',
+    title: store.name,
+    subtitle: `${store.state}${store.pincodeConfirmed && store.pincode ? ` · ${store.pincode}` : ''} · ${store.hours}`,
+    href: `/showrooms/${store.slug}`,
+  })),
+];
+---
+
+<div
+  id="search-overlay"
+  class="search-overlay"
+  aria-hidden="true"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="search-overlay-label"
+>
+  <div class="search-overlay__box">
+    <div class="container">
+      <div class="search-overlay__top">
+        <label id="search-overlay-label" for="global-search-input" class="eyebrow">
+          Search Collections & Showrooms
+        </label>
+        <button id="search-overlay-close" type="button" class="header-icon-btn" aria-label="Close search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <line x1="5" y1="5" x2="19" y2="19" />
+            <line x1="19" y1="5" x2="5" y2="19" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="search-overlay__input-wrap">
+        <input
+          id="global-search-input"
+          type="search"
+          placeholder="Search Necklace, Payal, Shiv Parivar, Kolkata, Ranchi, Kanpur..."
+          autocomplete="off"
+        />
+      </div>
+
+      <div id="global-search-results" class="search-overlay__results" aria-live="polite">
+        <p class="search-overlay__hint">
+          Popular searches: Jewellery, Silver Idols, Utensils, Kolkata, Dhanbad, Guwahati
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="application/json" id="ssc-search-data" set:html={JSON.stringify(searchIndex)} />
+
+<script>
+  const input = document.getElementById('global-search-input') as HTMLInputElement | null;
+  const resultsEl = document.getElementById('global-search-results');
+  const rawEl = document.getElementById('ssc-search-data');
+
+  interface SearchEntry {
+    type: string;
+    title: string;
+    subtitle: string;
+    href: string;
+  }
+
+  let entries: SearchEntry[] | null = null;
+  function getEntries(): SearchEntry[] {
+    if (!entries) {
+      entries = rawEl?.textContent ? JSON.parse(rawEl.textContent) : [];
+    }
+    return entries || [];
+  }
+
+  function escapeHtml(value: string) {
+    return value
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  input?.addEventListener('input', () => {
+    if (!resultsEl) return;
+    const q = input.value.trim().toLowerCase();
+    if (!q) {
+      resultsEl.innerHTML =
+        '<p class="search-overlay__hint">Popular searches: Jewellery, Silver Idols, Utensils, Kolkata, Dhanbad, Guwahati</p>';
+      return;
+    }
+
+    const matches = getEntries()
+      .filter(
+        (item) =>
+          item.title.toLowerCase().includes(q) ||
+          item.subtitle.toLowerCase().includes(q) ||
+          item.type.toLowerCase().includes(q)
+      )
+      .slice(0, 12);
+
+    if (!matches.length) {
+      resultsEl.innerHTML =
+        '<p class="search-overlay__hint">No matching collection or showroom found. Try another city, state or jewellery category.</p>';
+      return;
+    }
+
+    resultsEl.innerHTML = `<ul class="search-results-grid">${matches
+      .map(
+        (m) => `<li>
+          <a href="${escapeHtml(m.href)}" class="search-result-card">
+            <span class="search-result-card__type">${escapeHtml(m.type)}</span>
+            <strong class="search-result-card__title">${escapeHtml(m.title)}</strong>
+            <span class="search-result-card__sub">${escapeHtml(m.subtitle)}</span>
+          </a>
+        </li>`
+      )
+      .join('')}</ul>`;
+  });
+</script>
+
+<style>
+  .search-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-overlay);
+    background-color: rgba(17, 18, 20, 0.58);
+    opacity: 0;
+    visibility: hidden;
+    content-visibility: hidden;
+    transition: opacity 0.3s var(--ease-luxury), visibility 0.3s;
+  }
+
+  .search-overlay.is-open {
+    opacity: 1;
+    visibility: visible;
+    content-visibility: visible;
+  }
+
+  .search-overlay__box {
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+    padding-block: 1.75rem 2.25rem;
+    border-bottom: 1px solid var(--color-border-strong);
+    max-height: 80vh;
+    overflow-y: auto;
+  }
+
+  .search-overlay__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+  }
+
+  .search-overlay__input-wrap input {
+    width: 100%;
+    padding: 0.9rem 0;
+    border: 0;
+    border-bottom: 1px solid var(--color-border-strong);
+    background: transparent;
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 2.5vw, 2rem);
+    outline: none;
+  }
+
+  .search-overlay__input-wrap input:focus {
+    border-bottom-color: var(--color-ink);
+  }
+
+  .search-overlay__results {
+    margin-top: 1.5rem;
+  }
+
+  .search-overlay__hint {
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+  }
+
+  :global(.search-results-grid) {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 0.85rem;
+  }
+
+  :global(.search-result-card) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.9rem 1rem;
+    background-color: var(--color-pale-silver);
+    border: 1px solid var(--color-border);
+    transition: border-color 0.25s var(--ease-luxury);
+  }
+
+  :global(.search-result-card:hover) {
+    border-color: var(--color-ink);
+  }
+
+  :global(.search-result-card__type) {
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-accent-text);
+  }
+
+  :global(.search-result-card__title) {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 600;
+  }
+
+  :global(.search-result-card__sub) {
+    font-size: 0.8rem;
+    color: var(--color-text-secondary);
+  }
+</style>

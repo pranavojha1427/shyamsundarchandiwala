@@ -1,0 +1,444 @@
+---
+import MegaMenu from './MegaMenu.astro';
+import SearchOverlay from './SearchOverlay.astro';
+import { getLogo, site, buildWhatsappUrl } from '../utils/data';
+
+interface Props {
+  heroOverlay?: boolean;
+}
+
+const { heroOverlay = false } = Astro.props;
+const logo = getLogo();
+const rawPath = Astro.url.pathname;
+const basePrefix = import.meta.env.BASE_URL.replace(/\/$/, '');
+const currentPath =
+  basePrefix && rawPath.startsWith(basePrefix)
+    ? rawPath.slice(basePrefix.length) || '/'
+    : rawPath;
+
+const navLinksAfterProducts = [
+  { label: 'Store', href: '/showrooms' },
+  { label: 'Video', href: '/video' },
+  { label: 'About us', href: '/about' },
+  { label: 'Contact Us', href: '/contact' },
+];
+
+const whatsappHeaderHref = buildWhatsappUrl('Hello Shyam Sundar Chandiwala, I would like to enquire about your silver collections.');
+---
+
+<header
+  id="site-header"
+  class={`site-header ${heroOverlay ? 'is-overlay' : 'is-solid'}`}
+  data-hero-overlay={heroOverlay ? 'true' : 'false'}
+>
+  <div class="container site-header__inner">
+    <button
+      id="mobile-menu-toggle"
+      type="button"
+      class="header-icon-btn mobile-only"
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+      aria-controls="mobile-nav-drawer"
+    >
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <line x1="3" y1="7" x2="21" y2="7" />
+        <line x1="3" y1="12" x2="21" y2="12" />
+        <line x1="3" y1="17" x2="21" y2="17" />
+      </svg>
+    </button>
+
+    <a href="/" class="site-logo" aria-label="Shyam Sundar Chandiwala Home">
+      <img
+        src={logo.dark240Webp || logo.darkWebp}
+        srcset={logo.darkSrcset}
+        sizes="(max-width: 1023px) 72px, 121px"
+        alt="Shyam Sundar Chandiwala — The Shine of Purity"
+        width={logo.width}
+        height={logo.height}
+        class="site-logo__img site-logo__img--dark"
+        loading={heroOverlay ? 'lazy' : 'eager'}
+        decoding="async"
+      />
+      <img
+        src={logo.light240Webp || logo.lightWebp}
+        srcset={logo.lightSrcset}
+        sizes="(max-width: 1023px) 72px, 121px"
+        alt=""
+        width={logo.width}
+        height={logo.height}
+        class="site-logo__img site-logo__img--light"
+        loading={heroOverlay ? 'eager' : 'lazy'}
+        aria-hidden="true"
+        decoding="async"
+      />
+    </a>
+
+    <nav class="site-nav desktop-only" aria-label="Primary navigation">
+      <ul class="site-nav__list">
+        <li class="site-nav__item">
+          <a href="/" class={`site-nav__link ${currentPath === '/' ? 'is-current' : ''}`}>
+            Home
+          </a>
+        </li>
+        <li id="mega-menu-wrapper" class="site-nav__item">
+          <button
+            id="mega-menu-trigger"
+            type="button"
+            class={`site-nav__link site-nav__trigger ${currentPath.startsWith('/collections') ? 'is-current' : ''}`}
+            aria-expanded="false"
+            aria-controls="mega-menu-panel"
+          >
+            <span>Products</span>
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <polyline points="4 6 8 10 12 6" />
+            </svg>
+          </button>
+          <MegaMenu />
+        </li>
+        {navLinksAfterProducts.map((item) => (
+          <li class="site-nav__item">
+            <a
+              href={item.href}
+              class={`site-nav__link ${currentPath.startsWith(item.href) ? 'is-current' : ''}`}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="site-header__actions">
+      <button
+        id="search-overlay-trigger"
+        type="button"
+        class="header-icon-btn"
+        aria-label="Search collections and showrooms"
+        aria-controls="search-overlay"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <line x1="16.5" y1="16.5" x2="21" y2="21" />
+        </svg>
+      </button>
+
+      <a
+        href={whatsappHeaderHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="header-icon-btn header-wa-btn"
+        aria-label="Enquire on WhatsApp"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z" />
+          <path d="M9.5 8.8c.2-.4.4-.4.7-.4h.6c.2 0 .4.1.5.4l.7 1.6c.1.2.1.5-.1.7l-.5.6c-.1.2-.2.4 0 .7.4.8 1.2 1.6 2 2 .3.1.5.1.7 0l.6-.5c.2-.2.5-.2.7-.1l1.6.7c.3.1.4.3.4.5v.6c0 .3 0 .5-.4.7-.6.3-1.7.5-3-.1-1.6-.7-3.4-2.5-4.1-4.1-.6-1.3-.4-2.4-.1-3z" />
+        </svg>
+        <span class="desktop-only header-wa-btn__label">WhatsApp</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<aside
+  id="mobile-nav-drawer"
+  class="mobile-drawer"
+  aria-hidden="true"
+  aria-label="Mobile navigation"
+>
+  <div class="mobile-drawer__panel">
+    <div class="mobile-drawer__top">
+      <span class="eyebrow">Navigation</span>
+      <button id="mobile-nav-close" type="button" class="header-icon-btn" aria-label="Close navigation menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <line x1="5" y1="5" x2="19" y2="19" />
+          <line x1="19" y1="5" x2="5" y2="19" />
+        </svg>
+      </button>
+    </div>
+
+    <nav class="mobile-drawer__nav" aria-label="Mobile links">
+      <a href="/" class="mobile-drawer__link">Home</a>
+      <a href="/collections" class="mobile-drawer__link">Products</a>
+      <div class="mobile-drawer__sublinks">
+        <a href="/collections/jewellery">Jewellery</a>
+        <a href="/collections/mens">Men's Collection</a>
+        <a href="/collections/gift-items">Gift Items</a>
+        <a href="/collections/utensils">Utensils</a>
+        <a href="/collections/silver-idols">Silver Idols</a>
+        <a href="/services">Showroom Services</a>
+      </div>
+      {navLinksAfterProducts.map((item) => (
+        <a href={item.href} class="mobile-drawer__link">{item.label}</a>
+      ))}
+    </nav>
+
+    <div class="mobile-drawer__footer">
+      <a href={whatsappHeaderHref} target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp btn--sm">Enquire on WhatsApp</a>
+      <a href={site.contact.phoneHref} class="btn btn--outline btn--sm">Call {site.contact.phoneDisplay}</a>
+    </div>
+  </div>
+</aside>
+
+<SearchOverlay />
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: calc(var(--z-header) + 5);
+    height: var(--header-height);
+    width: 100%;
+    transition: background-color 0.45s var(--ease-luxury),
+      color 0.45s var(--ease-luxury),
+      border-color 0.45s var(--ease-luxury),
+      transform 0.45s var(--ease-luxury);
+  }
+
+  .site-header.is-overlay {
+    background-color: var(--color-ink);
+    background-image: linear-gradient(180deg, rgba(15, 15, 16, 1) 0%, rgba(20, 17, 17, 0.96) 100%);
+    color: var(--color-ivory);
+    border-bottom: 1px solid rgba(158, 27, 36, 0.42);
+  }
+
+  .site-header.is-solid {
+    background-color: var(--color-ivory);
+    background-image: linear-gradient(180deg, #F8F3EA 0%, #EFE6D5 100%);
+    color: var(--color-ink);
+    border-bottom: 1px solid rgba(158, 27, 36, 0.22);
+  }
+
+  .site-header.is-hidden {
+    transform: translateY(-100%);
+  }
+
+  .site-header__inner {
+    height: 100%;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .site-logo {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding-block: 4px;
+    flex-shrink: 0;
+  }
+
+  .site-logo__img {
+    height: 58px;
+    width: auto;
+    object-fit: contain;
+    transition: opacity 0.35s var(--ease-luxury);
+  }
+
+  .site-logo__img--light {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0;
+  }
+
+  .site-header.is-overlay:not(.is-solid) .site-logo__img--dark {
+    opacity: 0;
+  }
+
+  .site-header.is-overlay:not(.is-solid) .site-logo__img--light {
+    opacity: 1;
+  }
+
+  .site-nav {
+    justify-self: center;
+  }
+
+  .site-nav__list {
+    display: flex;
+    align-items: center;
+    gap: clamp(1.25rem, 2.2vw, 2.5rem);
+  }
+
+  .site-nav__link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding-block: 0.45rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .site-nav__link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1.5px;
+    background-color: var(--color-red);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.4s var(--ease-luxury);
+  }
+
+  .site-header.is-overlay .site-nav__link::after {
+    background-color: var(--color-accent-on-dark);
+  }
+
+  .site-nav__link:hover::after,
+  .site-nav__link:focus-visible::after,
+  .site-nav__link.is-current::after,
+  .site-nav__trigger[aria-expanded='true']::after {
+    transform: scaleX(1);
+  }
+
+  .site-header__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .header-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-width: 40px;
+    min-height: 40px;
+    padding-inline: 0.45rem;
+    border-radius: var(--radius-sm);
+    transition: opacity 0.3s var(--ease-luxury);
+  }
+
+  .header-icon-btn:hover {
+    opacity: 0.72;
+  }
+
+  .header-wa-btn__label {
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .mobile-only {
+    display: none;
+  }
+
+  @media (max-width: 1023px) {
+    .desktop-only {
+      display: none;
+    }
+
+    .mobile-only {
+      display: inline-flex;
+    }
+
+    .site-header {
+      height: 60px;
+    }
+
+    .site-header__inner {
+      grid-template-columns: 44px 1fr auto;
+      gap: 0.5rem;
+    }
+
+    .site-logo {
+      justify-self: center;
+    }
+
+    .site-logo__img {
+      height: 46px;
+    }
+
+    .site-logo__img--light {
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+  }
+
+  /* Mobile Drawer */
+  .mobile-drawer {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-drawer);
+    background-color: rgba(15, 15, 16, 0.58);
+    opacity: 0;
+    visibility: hidden;
+    content-visibility: hidden;
+    transition: opacity 0.35s var(--ease-luxury), visibility 0.35s;
+  }
+
+  .mobile-drawer.is-open {
+    opacity: 1;
+    visibility: visible;
+    content-visibility: visible;
+  }
+
+  .mobile-drawer__panel {
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: min(88vw, 360px);
+    background-color: var(--color-ivory);
+    background-image: var(--gradient-beige-light);
+    color: var(--color-ink);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow-y: auto;
+    transform: translateX(-100%);
+    transition: transform 0.45s var(--ease-luxury);
+  }
+
+  .mobile-drawer.is-open .mobile-drawer__panel {
+    transform: translateX(0);
+  }
+
+  .mobile-drawer__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .mobile-drawer__nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    margin-block: 1.5rem;
+  }
+
+  .mobile-drawer__link {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    padding-block: 0.45rem;
+    border-bottom: 1px solid rgba(17, 18, 20, 0.06);
+  }
+
+  .mobile-drawer__sublinks {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem 1rem;
+    padding: 0.75rem 0 0.9rem 0.75rem;
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+  }
+
+  .mobile-drawer__footer {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--color-border);
+  }
+</style>

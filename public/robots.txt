@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://shyamsundarchandiwala.com/sitemap-index.xml

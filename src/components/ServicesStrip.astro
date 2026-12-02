@@ -1,0 +1,121 @@
+---
+import { site, buildWhatsappUrl } from '../utils/data';
+
+const featuredServices = site.services.slice(0, 4);
+---
+
+<section id="services" class="section section--charcoal services-strip">
+  <div class="container">
+    <div class="services-strip__header" data-reveal>
+      <div>
+        <span class="eyebrow">Showroom Services</span>
+        <h2 class="section-heading">Care, Appointments & Exchange</h2>
+      </div>
+      <a href="/services" class="link-draw">View All Services</a>
+    </div>
+
+    <div class="services-strip__grid" data-stagger>
+      {featuredServices.map((srv, idx) => (
+        <article class="service-card" data-tilt-card>
+          <div>
+            <span class="service-card__index">0{idx + 1}</span>
+            <h3 class="display-title service-card__title">{srv.title}</h3>
+            <p class="service-card__summary">{srv.summary}</p>
+          </div>
+          <div class="service-card__links">
+            <a href={`/services#${srv.slug}`} class="link-draw">Details</a>
+            <a
+              href={buildWhatsappUrl(srv.whatsappText)}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="link-draw"
+            >
+              Enquire
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .services-strip__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.25rem;
+    margin-bottom: clamp(2rem, 3.5vw, 3rem);
+  }
+
+  .services-strip__header .section-heading {
+    margin-top: 0.6rem;
+  }
+
+  .services-strip__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .service-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: clamp(1.5rem, 2.5vw, 2rem);
+    background-color: var(--color-surface-charcoal);
+    background-image: linear-gradient(155deg, rgba(246, 241, 231, 0.05) 0%, rgba(15, 15, 16, 0.45) 100%);
+    border: 1px solid var(--color-border-dark);
+    border-top: 2px solid var(--color-border-red);
+    content-visibility: auto;
+    contain-intrinsic-size: auto 230px;
+    transform-style: preserve-3d;
+    transition: border-color 0.35s var(--ease-luxury), background-color 0.35s var(--ease-luxury);
+  }
+
+  .service-card:hover {
+    border-color: var(--color-red);
+  }
+
+  .service-card__index {
+    display: block;
+    font-size: var(--text-xs);
+    letter-spacing: 0.18em;
+    color: var(--color-accent-on-dark);
+    margin-bottom: 0.65rem;
+  }
+
+  .service-card__title {
+    font-size: 1.5rem;
+    color: var(--color-white);
+    margin-bottom: 0.65rem;
+  }
+
+  .service-card__summary {
+    font-size: 0.92rem;
+    color: var(--color-silver);
+  }
+
+  .service-card__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-border-dark);
+    color: var(--color-ivory);
+  }
+
+  @media (max-width: 1024px) {
+    .services-strip__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 600px) {
+    .services-strip__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

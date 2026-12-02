@@ -1,0 +1,644 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Picture from '../components/Picture.astro';
+import FinalCta from '../components/FinalCta.astro';
+import {
+  site,
+  getStateSummary,
+  upcomingShowrooms,
+  buildWhatsappUrl,
+} from '../utils/data';
+
+const summary = getStateSummary();
+const about = site.aboutPage;
+const verifiedReview = site.testimonials[0];
+const whatsappHref = buildWhatsappUrl(
+  'Hello Shyam Sundar Chandiwala, I would like to connect with your showroom team.'
+);
+const title = `About Us — Who We Are, Mission, Vision & Team | ${site.brand.name}`;
+const description = `Welcome to ${site.brand.name}. Founded by Sundar Bhalotia and Shyam Bhalotia, bringing 92.5 hallmarked silver craftsmanship across ${summary.totalShowrooms} open showrooms in India.`;
+---
+
+<BaseLayout title={title} description={description}>
+  <!-- 1. About Us / Who We Are -->
+  <section class="section section--ivory about-hero">
+    <div class="container">
+      <div class="about-hero__grid">
+        <div class="about-hero__copy" data-reveal>
+          <span class="eyebrow">About Us · {about.heroEyebrow}</span>
+          <h1 class="display-title about-hero__title">{about.heroTitle}</h1>
+          <hr class="hairline-rule" />
+          {about.introParagraphs.map((para, idx) => (
+            <p class={idx === 0 ? 'about-hero__lead' : 'about-hero__body'}>{para}</p>
+          ))}
+
+          <div class="about-hero__actions">
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--whatsapp"
+            >
+              Enquire on WhatsApp
+            </a>
+            <a
+              href={site.contact.profilePdf}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--outline"
+            >
+              Download Profile (PDF)
+            </a>
+          </div>
+        </div>
+
+        <div class="about-hero__media media-zoom hover-card" data-reveal>
+          <Picture
+            assetKey="user/royal-silver-elephant.jpeg"
+            alt="Shyam Sundar Chandiwala 92.5 sterling silver craftsmanship showcase"
+            sizes="(max-width: 900px) 100vw, 560px"
+            loading="eager"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Present Across India (21 Open + Barrackpore Coming Soon) -->
+  <section class="section section--silver about-presence">
+    <div class="container">
+      <div class="about-presence__head" data-reveal>
+        <div>
+          <span class="eyebrow">Present Across India</span>
+          <h2 class="section-heading">
+            {summary.totalShowrooms} Open Showrooms Across {summary.totalStates} States
+          </h2>
+          <p class="section-sub">
+            Whether you are looking for a trusted silver showroom nearby, visit any of our {summary.totalShowrooms} operational destinations including our newly opened showrooms in Hazaribagh and Dhanbad – Bank More.
+          </p>
+        </div>
+        <a href="/showrooms" class="btn btn--primary">Explore All Showrooms</a>
+      </div>
+
+      <ul class="presence-grid" data-stagger>
+        {summary.states.map((st) => (
+          <li class="presence-card">
+            <span class="presence-card__count">{st.count}</span>
+            <span class="presence-card__state">{st.state}</span>
+            <span class="presence-card__unit">{st.count === 1 ? 'Open Showroom' : 'Open Showrooms'}</span>
+          </li>
+        ))}
+      </ul>
+
+      {upcomingShowrooms.length > 0 && (
+        <div class="about-coming-soon" data-reveal>
+          <span class="eyebrow">Coming Soon</span>
+          <p>
+            Expanding our sterling heritage shortly to{' '}
+            <strong>{upcomingShowrooms.map((u) => `${u.name} (${u.state})`).join(', ')}</strong>.
+          </p>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <!-- 3. Why Shyam Sundar Chandiwala? (6 Extracted Reference Icons) -->
+  <section class="section section--charcoal about-why">
+    <div class="container">
+      <div class="about-why__head" data-reveal>
+        <span class="eyebrow">The SSC Promise</span>
+        <h2 class="section-heading">Why Shyam Sundar Chandiwala?</h2>
+      </div>
+
+      <div class="about-why__grid" data-stagger>
+        {about.whyChoose.map((item) => (
+          <article class="about-why__card">
+            <div class="about-why__icon">
+              <Picture
+                assetKey={item.iconAssetKey}
+                alt=""
+                sizes="72px"
+                loading="lazy"
+                className="about-why__img"
+              />
+            </div>
+            <h3 class="display-title about-why__title">{item.title}</h3>
+            <p class="about-why__sub">{item.subtitle}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Founders & Group Story -->
+  <section class="section section--ivory about-founders">
+    <div class="container">
+      <div class="about-founders__grid">
+        <div class="about-founders__portraits" data-stagger>
+          {about.foundersSection.founders.map((founder) => (
+            <figure class="founder-card">
+              <div class="founder-card__frame">
+                <Picture
+                  assetKey={founder.assetKey}
+                  alt={founder.alt}
+                  sizes="(max-width: 640px) 46vw, 240px"
+                  loading="lazy"
+                  objectPosition="center top"
+                />
+              </div>
+              <figcaption class="founder-card__caption">
+                <strong>{founder.name}</strong>
+                <span>{founder.role}</span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+
+        <div class="about-founders__copy" data-reveal>
+          <div class="about-founders__logo">
+            <Picture
+              assetKey={about.foundersSection.groupLogoKey}
+              alt="Founding Group Emblem"
+              sizes="110px"
+              loading="lazy"
+            />
+          </div>
+          <span class="eyebrow">Heritage Leadership</span>
+          <h2 class="section-heading">{about.foundersSection.subTitle}</h2>
+          <p class="about-founders__exp">{about.foundersSection.experienceHeadline}</p>
+          <p class="about-founders__lead">{about.foundersSection.lead}</p>
+          <p class="about-founders__body">{about.foundersSection.copy}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Our Mission & Our Vision -->
+  <section class="section section--silver about-mv">
+    <div class="container">
+      <div class="about-mv__grid" data-stagger>
+        <article class="mv-card mv-card--mission">
+          <span class="eyebrow">Purpose & Purity</span>
+          <h2 class="display-title mv-card__title">Our Mission</h2>
+          <hr class="hairline-rule" />
+          {about.missionParagraphs.map((p) => (
+            <p>{p}</p>
+          ))}
+        </article>
+
+        <article class="mv-card mv-card--vision">
+          <span class="eyebrow">Purity, Precision & Trust</span>
+          <h2 class="display-title mv-card__title">Our Vision</h2>
+          <hr class="hairline-rule" />
+          {about.visionParagraphs.map((p) => (
+            <p>{p}</p>
+          ))}
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Our Team -->
+  <section class="section section--ivory about-team">
+    <div class="container">
+      <div class="about-team__head" data-reveal>
+        <span class="eyebrow">People Behind SSC</span>
+        <h2 class="section-heading">Our Team</h2>
+      </div>
+
+      <div class="team-grid" data-stagger>
+        {about.team.map((member) => (
+          <figure class="team-card">
+            <div class="team-card__photo">
+              <Picture
+                assetKey={member.assetKey}
+                alt={member.alt}
+                sizes="(max-width: 640px) 46vw, 240px"
+                loading="lazy"
+                objectPosition="center top"
+              />
+            </div>
+            <figcaption class="team-card__meta">
+              <h3 class="display-title team-card__name">{member.name}</h3>
+              <p class="team-card__role">{member.role}</p>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Milestone & Patron Words -->
+  <section class="section section--crimson about-reviews">
+    <div class="container-narrow about-reviews__inner" data-reveal>
+      <span class="eyebrow">Client Milestone</span>
+      <h2 class="display-title about-milestone">{about.milestoneLabel}</h2>
+      {verifiedReview && (
+        <figure class="about-quote">
+          <blockquote>“{verifiedReview.quote}”</blockquote>
+          <figcaption>
+            <strong>{verifiedReview.author}</strong> · {verifiedReview.location} · {verifiedReview.category}
+          </figcaption>
+        </figure>
+      )}
+    </div>
+  </section>
+
+  <FinalCta />
+</BaseLayout>
+
+<style>
+  .about-hero__grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.9fr;
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: center;
+  }
+
+  .about-hero__copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .about-hero__title {
+    font-size: var(--text-3xl);
+  }
+
+  .about-hero__lead {
+    font-family: var(--font-display);
+    font-size: 1.38rem;
+    line-height: 1.45;
+    color: var(--color-ink);
+  }
+
+  .about-hero__body {
+    color: var(--color-text-secondary);
+  }
+
+  .about-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    margin-top: 0.5rem;
+  }
+
+  .about-hero__media {
+    border: 1px solid var(--color-border);
+  }
+
+  .about-presence__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .about-presence__head .section-heading {
+    margin-block: 0.6rem;
+  }
+
+  .presence-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+
+  .presence-card {
+    padding: 1.35rem;
+    background-color: var(--color-ivory);
+    background-image: var(--gradient-beige-light);
+    border: 1px solid var(--color-border);
+    border-top: 2px solid var(--color-red);
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .presence-card__count {
+    font-family: var(--font-display);
+    font-size: 2.25rem;
+    line-height: 1;
+    color: var(--color-red);
+  }
+
+  .presence-card__state {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 600;
+  }
+
+  .presence-card__unit {
+    font-size: 0.76rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+  }
+
+  .about-coming-soon {
+    margin-top: 1.5rem;
+    padding: 1.15rem 1.35rem;
+    background-color: var(--color-ink);
+    background-image: var(--gradient-black);
+    color: var(--color-ivory);
+    border-left: 3px solid var(--color-red);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .about-coming-soon .eyebrow {
+    color: var(--color-accent-on-dark);
+  }
+
+  .about-why__head {
+    margin-bottom: 2.25rem;
+  }
+
+  .about-why__head .section-heading {
+    margin-top: 0.6rem;
+    color: var(--color-white);
+  }
+
+  .about-why__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .about-why__card {
+    padding: 1.6rem;
+    background-color: rgba(246, 241, 231, 0.04);
+    border: 1px solid var(--color-border-dark);
+    border-top: 2px solid var(--color-border-red);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.65rem;
+  }
+
+  .about-why__icon {
+    width: 64px;
+    height: 64px;
+    padding: 0.65rem;
+    background-color: var(--color-ivory);
+    border: 1px solid var(--color-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .about-why__title {
+    font-size: 1.4rem;
+    color: var(--color-white);
+  }
+
+  .about-why__sub {
+    color: var(--color-silver);
+    font-size: 0.92rem;
+  }
+
+  .about-founders__grid {
+    display: grid;
+    grid-template-columns: 0.95fr 1.15fr;
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: center;
+  }
+
+  .about-founders__portraits {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.15rem;
+  }
+
+  .founder-card {
+    background-color: var(--color-ivory);
+    border: 1px solid var(--color-border);
+  }
+
+  .founder-card__frame {
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background-color: var(--color-pale-silver);
+  }
+
+  .founder-card__frame :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  .founder-card__caption {
+    padding: 0.85rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    border-top: 2px solid var(--color-red);
+  }
+
+  .founder-card__caption strong {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+  }
+
+  .founder-card__caption span {
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+  }
+
+  .about-founders__copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.9rem;
+  }
+
+  .about-founders__logo {
+    width: 92px;
+    padding: 0.35rem 0;
+  }
+
+  .about-founders__exp {
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-accent-text);
+  }
+
+  .about-founders__lead {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    line-height: 1.4;
+    color: var(--color-ink);
+  }
+
+  .about-founders__body {
+    color: var(--color-text-secondary);
+  }
+
+  .about-mv__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .mv-card {
+    padding: clamp(1.75rem, 3vw, 2.75rem);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.9rem;
+    border: 1px solid var(--color-border);
+  }
+
+  .mv-card--mission {
+    background-color: var(--color-ivory);
+    background-image: var(--gradient-beige-light);
+    color: var(--color-ink);
+  }
+
+  .mv-card--mission p {
+    color: var(--color-text-secondary);
+  }
+
+  .mv-card--vision {
+    background-color: var(--color-ink);
+    background-image: var(--gradient-black);
+    color: var(--color-ivory);
+    border-color: rgba(158, 27, 36, 0.45);
+  }
+
+  .mv-card--vision .eyebrow {
+    color: var(--color-accent-on-dark);
+  }
+
+  .mv-card--vision .eyebrow::before {
+    background-color: var(--color-accent-on-dark);
+  }
+
+  .mv-card--vision p {
+    color: var(--color-silver);
+  }
+
+  .mv-card__title {
+    font-size: 1.95rem;
+  }
+
+  .about-team__head {
+    margin-bottom: 2.25rem;
+  }
+
+  .about-team__head .section-heading {
+    margin-top: 0.6rem;
+  }
+
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .team-card {
+    background-color: var(--color-ivory);
+    border: 1px solid var(--color-border);
+  }
+
+  .team-card__photo {
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background-color: var(--color-pale-silver);
+  }
+
+  .team-card__photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  .team-card__meta {
+    padding: 0.95rem 1.05rem;
+    border-top: 2px solid var(--color-red);
+  }
+
+  .team-card__name {
+    font-size: 1.3rem;
+  }
+
+  .team-card__role {
+    font-size: 0.74rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-accent-text);
+    margin-top: 0.2rem;
+  }
+
+  .about-reviews__inner {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  .about-reviews .eyebrow {
+    color: var(--color-silver);
+  }
+
+  .about-reviews .eyebrow::before {
+    background-color: var(--color-ivory);
+  }
+
+  .about-milestone {
+    font-size: clamp(2rem, 1.4rem + 2vw, 3.2rem);
+    color: var(--color-white);
+  }
+
+  .about-quote {
+    margin-top: 0.5rem;
+    max-width: 60ch;
+  }
+
+  .about-quote blockquote {
+    font-family: var(--font-display);
+    font-size: clamp(1.2rem, 1rem + 0.6vw, 1.55rem);
+    font-style: italic;
+    color: var(--color-ivory);
+    margin-bottom: 0.65rem;
+  }
+
+  .about-quote figcaption {
+    font-size: 0.82rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-silver);
+  }
+
+  @media (max-width: 960px) {
+    .about-hero__grid,
+    .about-founders__grid,
+    .about-mv__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .about-why__grid,
+    .team-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 560px) {
+    .about-why__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
