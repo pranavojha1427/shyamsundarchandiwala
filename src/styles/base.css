@@ -381,3 +381,26 @@ button {
   content-visibility: auto;
   contain-intrinsic-size: auto 720px;
 }
+
+/* Shared mute/unmute toggle pill on autoplaying video stages */
+.video-sound-toggle {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  z-index: 4;
+  padding: 0.45rem 0.9rem;
+  background-color: rgba(15, 15, 16, 0.86);
+  color: var(--color-ivory);
+  border: 1px solid rgba(246, 241, 231, 0.4);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: background-color 0.25s var(--ease-luxury), border-color 0.25s var(--ease-luxury);
+}
+
+.video-sound-toggle:hover,
+.video-sound-toggle:focus-visible {
+  background-color: var(--color-red-deep);
+  border-color: var(--color-ivory);
+}

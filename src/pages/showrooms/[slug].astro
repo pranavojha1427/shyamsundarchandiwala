@@ -398,7 +398,12 @@ const storeSchema = {
         </a>
       </div>
 
-      <div class="store-video__stage" data-store-video={store.youtubeVideoId} data-store-title={`${store.name} Virtual Tour`}>
+      <div
+        class="store-video__stage"
+        data-autoplay-video={store.youtubeVideoId}
+        data-video-title={`${store.name} Virtual Tour`}
+        data-store-video={store.youtubeVideoId}
+      >
         <div class="store-video__poster">
           <Picture
             assetKey={store.photoAssetKey}
@@ -411,6 +416,7 @@ const storeSchema = {
         <button
           type="button"
           class="store-video__play-btn"
+          data-video-trigger
           data-store-video-play
           aria-label={`Play virtual tour video for ${store.name}`}
         >
@@ -559,26 +565,6 @@ const storeSchema = {
 
   <FinalCta />
 </BaseLayout>
-
-<script>
-  document.querySelectorAll<HTMLElement>('[data-store-video]').forEach((stage) => {
-    const playBtn = stage.querySelector<HTMLButtonElement>('[data-store-video-play]');
-    const videoId = stage.dataset.storeVideo;
-    const title = stage.dataset.storeTitle || 'Showroom Virtual Tour';
-
-    playBtn?.addEventListener('click', () => {
-      if (!videoId) return;
-      const iframe = document.createElement('iframe');
-      iframe.src = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0`;
-      iframe.title = title;
-      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
-      iframe.allowFullscreen = true;
-      iframe.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0;';
-      stage.innerHTML = '';
-      stage.appendChild(iframe);
-    });
-  });
-</script>
 
 <style>
   /* 1. Top Showroom Showcase Banner */

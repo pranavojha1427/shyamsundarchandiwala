@@ -2,7 +2,7 @@ export function initSiteMotion() {
   initAnnouncementBar();
   initHeaderAndNavigation();
   initHeroCrossfade();
-  initFilmLightbox();
+  initAutoplayVideoStages();
   initScrollProgress();
   initCopyButtons();
 
@@ -543,60 +543,128 @@ function initHeroCrossfade() {
   }, 7500);
 }
 
-function initFilmLightbox() {
-  const posterTrigger = document.getElementById('film-lightbox-trigger');
-  const modal = document.getElementById('film-lightbox-modal');
-  const closeBtn = document.getElementById('film-lightbox-close');
-  const frameHost = document.getElementById('film-iframe-host');
-  const bubble = document.getElementById('film-cursor-bubble');
-  if (!posterTrigger || !modal || !frameHost) return;
+function initAutoplayVideoStages() {
+  const stages = Array.from(document.querySelectorAll<HTMLElement>('[data-autoplay-video]'));
+  if (!stages.length) return;
 
-  const youtubeId = posterTrigger.dataset.youtubeId || 'C2ky92HfEKw';
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  if (bubble) {
-    posterTrigger.addEventListener('mousemove', (e) => {
-      if (
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
-        window.matchMedia('(pointer: coarse)').matches ||
-        window.innerWidth <= 900
-      ) {
-        return;
+  const mountVideo = (stage: HTMLElement, muted: boolean) => {
+    if (stage.dataset.videoMounted === 'true') return;
+    const ytId = stage.dataset.autoplayVideo;
+    if (!ytId) return;
+
+    stage.dataset.videoMounted = 'true';
+    const title = stage.dataset.videoTitle || 'Shyam Sundar Chandiwala Video';
+    const src = `https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&mute=${muted ? 1 : 0}&playsinline=1&rel=0&enablejsapi=1&loop=1&playlist=${ytId}`;
+
+    const iframe = document.createElement('iframe');
+    iframe.src = src;
+    iframe.title = title;
+    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+    iframe.allowFullscreen = true;
+    iframe.loading = 'eager';
+    iframe.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0;';
+
+    const soundBtn = document.createElement('button');
+    soundBtn.type = 'button';
+    soundBtn.className = 'video-sound-toggle';
+    let isMuted = muted;
+    soundBtn.setAttribute('aria-pressed', isMuted ? 'false' : 'true');
+    soundBtn.textContent = isMuted ? 'Muted · Tap for Sound' : 'Sound On';
+    soundBtn.addEventListener('click', () => {
+      isMuted = !isMuted;
+      soundBtn.setAttribute('aria-pressed', isMuted ? 'false' : 'true');
+      soundBtn.textContent = isMuted ? 'Muted · Tap for Sound' : 'Sound On';
+      const cmd = isMuted
+        ? '{"event":"command","func":"mute","args":[]}'
+        : '{"event":"command","func":"unMute","args":[]}';
+      iframe.contentWindow?.postMessage(cmd, '*');
+      if (!isMuted) {
+        iframe.contentWindow?.postMessage('{"event":"command","func":"setVolume","args":[100]}', '*');
       }
-      const rect = posterTrigger.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      bubble.style.opacity = '1';
-      bubble.style.transform = `translate3d(${x - 42}px, ${y - 42}px, 0)`;
     });
-    posterTrigger.addEventListener('mouseleave', () => {
-      bubble.style.opacity = '0';
-    });
-  }
 
-  const openModal = () => {
-    frameHost.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0" title="Shyam Sundar Chandiwala Brand Film" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="eager"></iframe>`;
-    modal.classList.add('is-open');
-    modal.setAttribute('aria-hidden', 'false');
-    closeBtn?.focus();
+    stage.innerHTML = '';
+    stage.style.position = 'relative';
+    stage.appendChild(iframe);
+    stage.appendChild(soundBtn);
   };
 
-  const closeModal = () => {
-    modal.classList.remove('is-open');
-    modal.setAttribute('aria-hidden', 'true');
-    frameHost.innerHTML = '';
-    posterTrigger.focus();
-  };
+  stages.forEach((stage) => {
+    const trigger = stage.querySelector<HTMLElement>('[data-video-trigger]');
+    const bubble = document.getElementById('film-cursor-bubble');
 
-  posterTrigger.addEventListener('click', openModal);
-  closeBtn?.addEventListener('click', closeModal);
-  modal.addEventListener('click', (e) => {
-    if (e.target === modal) closeModal();
-  });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && modal.classList.contains('is-open')) {
-      closeModal();
+    if (bubble && trigger && trigger.id === 'film-lightbox-trigger') {
+      trigger.addEventListener('mousemove', (e) => {
+        if (
+          window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+          window.matchMedia('(pointer: coarse)').matches ||
+          window.innerWidth <= 900
+        ) {
+          return;
+        }
+        const rect = trigger.getBoundingClientRect();
+        bubble.style.opacity = '1';
+        bubble.style.transform = `translate3d(${e.clientX - rect.left - 42}px, ${e.clientY - rect.top - 42}px, 0)`;
+      });
+      trigger.addEventListener('mouseleave', () => {
+        bubble.style.opacity = '0';
+      });
     }
+
+    // Fallback: clicking the poster before viewport autoplay starts unmuted immediately
+    trigger?.addEventListener('click', () => mountVideo(stage, false));
   });
+
+  if (reduced || !('IntersectionObserver' in window)) return;
+
+  const observeStages = () => {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const stage = entry.target as HTMLElement;
+          if (entry.isIntersecting) {
+            if (stage.dataset.videoMounted !== 'true') {
+              mountVideo(stage, true);
+            } else {
+              stage
+                .querySelector('iframe')
+                ?.contentWindow?.postMessage('{"event":"command","func":"playVideo","args":[]}', '*');
+            }
+          } else if (stage.dataset.videoMounted === 'true') {
+            stage
+              .querySelector('iframe')
+              ?.contentWindow?.postMessage('{"event":"command","func":"pauseVideo","args":[]}', '*');
+          }
+        });
+      },
+      { threshold: 0.25 }
+    );
+
+    stages.forEach((stage) => io.observe(stage));
+  };
+
+  // On the Home page (hero overlay present), defer below-the-fold IO setup until first interaction
+  // so content-visibility:auto stays untouched during initial paint; on /video & store pages start immediately.
+  const isHomeOverlay = document.getElementById('site-header')?.dataset.heroOverlay === 'true';
+  if (!isHomeOverlay) {
+    observeStages();
+  } else {
+    let observed = false;
+    const arm = () => {
+      if (observed) return;
+      observed = true;
+      observeStages();
+    };
+    window.addEventListener('scroll', arm, { once: true, passive: true });
+    window.addEventListener('touchstart', arm, { once: true, passive: true });
+    window.addEventListener('wheel', arm, { once: true, passive: true });
+    window.addEventListener('mousemove', arm, { once: true, passive: true });
+    window.addEventListener('pointermove', arm, { once: true, passive: true });
+    window.addEventListener('keydown', arm, { once: true, passive: true });
+    window.setTimeout(arm, 7200);
+  }
 }
 
 function initDesktopTilt(gsap: typeof import('gsap').default) {
