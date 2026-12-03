@@ -4,12 +4,14 @@ import Picture from '../components/Picture.astro';
 import FinalCta from '../components/FinalCta.astro';
 import {
   site,
+  getLogo,
   getStateSummary,
   upcomingShowrooms,
   buildWhatsappUrl,
 } from '../utils/data';
 
 const summary = getStateSummary();
+const brandLogo = getLogo();
 const about = site.aboutPage;
 const verifiedReview = site.testimonials[0];
 const whatsappHref = buildWhatsappUrl(
@@ -165,11 +167,15 @@ const description = `Welcome to ${site.brand.name}, founded by Sundar Bhalotia a
 
         <div class="about-founders__copy" data-reveal>
           <div class="about-founders__logo">
-            <Picture
-              assetKey={about.foundersSection.groupLogoKey}
-              alt="Founding Group Emblem"
-              sizes="110px"
+            <img
+              src={brandLogo.dark240Webp || brandLogo.darkWebp}
+              srcset={brandLogo.darkSrcset}
+              sizes="148px"
+              alt={`${site.brand.name} — ${site.brand.tagline}`}
+              width={brandLogo.width}
+              height={brandLogo.height}
               loading="lazy"
+              decoding="async"
             />
           </div>
           <span class="eyebrow">Heritage Leadership</span>
@@ -471,8 +477,14 @@ const description = `Welcome to ${site.brand.name}, founded by Sundar Bhalotia a
   }
 
   .about-founders__logo {
-    width: 92px;
-    padding: 0.35rem 0;
+    width: 148px;
+    padding: 0.25rem 0;
+  }
+
+  .about-founders__logo img {
+    width: 100%;
+    height: auto;
+    display: block;
   }
 
   .about-founders__exp {

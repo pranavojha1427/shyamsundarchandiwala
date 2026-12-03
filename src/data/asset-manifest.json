@@ -702,20 +702,6 @@
       "webpSrcset": "/assets/about/hm1-128w.webp 128w",
       "avifSrcset": "/assets/about/hm1-128w.avif 128w"
     },
-    "about/hn-logo.png": {
-      "type": "image",
-      "sourceFilename": "hn-logo.png",
-      "sourceUrl": "SSC About Us icons & group logo",
-      "originalWidth": 300,
-      "originalHeight": 174,
-      "width": 300,
-      "height": 174,
-      "under1200Wide": true,
-      "croppedBottomStrip": false,
-      "fallbackSrc": "/assets/about/hn-logo-300w.webp",
-      "webpSrcset": "/assets/about/hn-logo-300w.webp 300w",
-      "avifSrcset": "/assets/about/hn-logo-300w.avif 300w"
-    },
     "about/puzzle-1.png": {
       "type": "image",
       "sourceFilename": "puzzle-1.png",

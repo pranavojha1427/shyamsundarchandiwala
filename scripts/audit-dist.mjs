@@ -39,6 +39,7 @@ const FORBIDDEN_LITERALS = [
   /Bokaro Steel City 723101/i,
   /Burdwan 713101/i,
   /Burdwan 713301/i,
+  /hn-logo/i,
 ];
 
 const htmlFiles = walkHtml(DIST);
