@@ -145,6 +145,58 @@ export function buildStorePhoneHref(phone: string): string {
   return `tel:+${full}`;
 }
 
+export interface BreadcrumbItem {
+  name: string;
+  url: string;
+}
+
+export function resolveSiteUrl(
+  rawPath: string,
+  siteUrl?: URL | string,
+  baseUrl = '/'
+): string {
+  if (/^https?:\/\//i.test(rawPath)) {
+    return rawPath;
+  }
+  const origin = (siteUrl ? siteUrl.toString() : 'https://shyamsundarchandiwala.com').replace(/\/$/, '');
+  const basePrefix = baseUrl.replace(/\/$/, '');
+  const [pathPart, hashPart] = rawPath.split('#');
+  const [pathnameRaw, queryPart] = pathPart.split('?');
+  let cleanPath = pathnameRaw.startsWith('/') ? pathnameRaw : `/${pathnameRaw}`;
+  if (basePrefix && !cleanPath.startsWith(`${basePrefix}/`) && cleanPath !== basePrefix) {
+    cleanPath = cleanPath === '/' ? `${basePrefix}/` : `${basePrefix}${cleanPath}`;
+  }
+  const lastSeg = cleanPath.split('/').pop() || '';
+  const hasExt = /\.[a-z0-9]{2,6}$/i.test(lastSeg);
+  if (!hasExt && !cleanPath.endsWith('/')) {
+    cleanPath += '/';
+  }
+  return `${origin}${cleanPath}${queryPart ? `?${queryPart}` : ''}${hashPart ? `#${hashPart}` : ''}`;
+}
+
+export function buildVideoObjectSchema(opts: {
+  name: string;
+  description: string;
+  youtubeId: string;
+  thumbnailUrl: string;
+  siteUrl?: URL | string;
+  baseUrl?: string;
+}) {
+  const publisherUrl = resolveSiteUrl('/', opts.siteUrl, opts.baseUrl);
+  return {
+    '@type': 'VideoObject',
+    name: opts.name,
+    description: opts.description,
+    thumbnailUrl: [opts.thumbnailUrl, `https://i.ytimg.com/vi/${opts.youtubeId}/hqdefault.jpg`],
+    uploadDate: '2026-01-15T00:00:00+05:30',
+    embedUrl: `https://www.youtube-nocookie.com/embed/${opts.youtubeId}`,
+    contentUrl: `https://www.youtube.com/watch?v=${opts.youtubeId}`,
+    publisher: {
+      '@id': `${publisherUrl}#organization`,
+    },
+  };
+}
+
 export function getStateSummary() {
   const counts = new Map<string, number>();
   for (const s of showrooms) {

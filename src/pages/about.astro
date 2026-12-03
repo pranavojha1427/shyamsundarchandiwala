@@ -15,11 +15,20 @@ const verifiedReview = site.testimonials[0];
 const whatsappHref = buildWhatsappUrl(
   'Hello Shyam Sundar Chandiwala, I would like to connect with your showroom team.'
 );
-const title = `About Us — Who We Are, Mission, Vision & Team | ${site.brand.name}`;
-const description = `Welcome to ${site.brand.name}. Founded by Sundar Bhalotia and Shyam Bhalotia, bringing 92.5 hallmarked silver craftsmanship across ${summary.totalShowrooms} open showrooms in India.`;
+const title = `About Us — Heritage & 92.5 Silver | ${site.brand.name}`;
+const description = `Welcome to ${site.brand.name}, founded by Sundar Bhalotia and Shyam Bhalotia. Discover our mission, vision & ${summary.totalShowrooms} hallmarked 92.5 silver showrooms.`;
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout
+  title={title}
+  description={description}
+  pageType="AboutPage"
+  ogType="article"
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'About Us', url: '/about/' },
+  ]}
+>
   <!-- 1. About Us / Who We Are -->
   <section class="section section--ivory about-hero">
     <div class="container">

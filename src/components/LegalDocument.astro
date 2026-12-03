@@ -17,7 +17,15 @@ const headings = doc.blocks
 const fieldLabels = new Set(['Name', 'Designation', 'Company', 'Email', 'Phone', 'Address', 'Website', 'Personal Information', 'Usage Data', 'Uploaded Content']);
 ---
 
-<BaseLayout title={`${doc.title} | ${site.brand.name}`} description={doc.seoDescription}>
+<BaseLayout
+  title={`${doc.title} — ${site.brand.name}`}
+  description={doc.seoDescription}
+  ogType="article"
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: doc.title, url: `/${doc.slug}/` },
+  ]}
+>
   <section class="section section--ink legal-hero">
     <div class="container">
       <nav class="breadcrumbs" aria-label="Breadcrumb">

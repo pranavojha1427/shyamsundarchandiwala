@@ -2,14 +2,34 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Picture from '../components/Picture.astro';
 import FinalCta from '../components/FinalCta.astro';
-import { site, buildWhatsappUrl } from '../utils/data';
+import { site, buildWhatsappUrl, getAsset, resolveSiteUrl, buildVideoObjectSchema } from '../utils/data';
 
-const title = `Brand Film — ${site.brandFilm.title} | ${site.brand.name}`;
-const description = `${site.brandFilm.caption} Watch the official brand film of ${site.brand.name}.`;
+const baseUrl = import.meta.env.BASE_URL;
+const title = `Brand Film & Showroom Videos | ${site.brand.name}`;
+const description = `Watch ${site.brandFilm.title} brand film. Step inside our 92.5 sterling silver showrooms and explore handcrafted jewellery, idols & silverware.`;
 const whatsappHref = buildWhatsappUrl('Hello Shyam Sundar Chandiwala, I just watched your brand film and would like to enquire.');
+const filmThumbnailUrl = resolveSiteUrl(getAsset('user/vintage-telephone-showpiece.jpeg').fallbackSrc, Astro.site, baseUrl);
+const videoSchema = buildVideoObjectSchema({
+  name: `${site.brand.name} — ${site.brandFilm.title}`,
+  description,
+  youtubeId: site.brandFilm.youtubeId,
+  thumbnailUrl: filmThumbnailUrl,
+  siteUrl: Astro.site,
+  baseUrl,
+});
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout
+  title={title}
+  description={description}
+  ogType="article"
+  ogVideo={site.brandFilm.youtubeUrl}
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Brand Film', url: '/video/' },
+  ]}
+  structuredData={videoSchema}
+>
   <section class="section section--ivory video-page">
     <div class="container">
       <div class="video-page__head" data-reveal>

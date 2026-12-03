@@ -2,14 +2,41 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import WhySsc from '../components/WhySsc.astro';
 import FinalCta from '../components/FinalCta.astro';
-import { site, buildWhatsappUrl } from '../utils/data';
+import { site, buildWhatsappUrl, resolveSiteUrl } from '../utils/data';
 
+const baseUrl = import.meta.env.BASE_URL;
 const title = `Services, Care & Appointments | ${site.brand.name}`;
 const description =
   'Explore Shyam Sundar Chandiwala showroom services: Jewellery Care tips, Advance Booking Plan, Store Appointment, Old Silver Exchange and Pan-Showroom Exchange.';
+const servicesSchema = {
+  '@type': 'ItemList',
+  name: `${site.brand.name} Showroom Services`,
+  numberOfItems: site.services.length,
+  itemListElement: site.services.map((srv, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    item: {
+      '@type': 'Service',
+      name: srv.title,
+      description: srv.summary,
+      url: resolveSiteUrl(`/services/#${srv.slug}`, Astro.site, baseUrl),
+      provider: {
+        '@id': `${resolveSiteUrl('/', Astro.site, baseUrl)}#organization`,
+      },
+    },
+  })),
+};
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout
+  title={title}
+  description={description}
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Services', url: '/services/' },
+  ]}
+  structuredData={servicesSchema}
+>
   <section class="section section--ivory srv-page">
     <div class="container">
       <div class="srv-page__head" data-reveal>

@@ -2,14 +2,35 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Picture from '../../components/Picture.astro';
 import FinalCta from '../../components/FinalCta.astro';
-import { collections, buildWhatsappUrl, site } from '../../utils/data';
+import { collections, buildWhatsappUrl, site, resolveSiteUrl } from '../../utils/data';
 
+const baseUrl = import.meta.env.BASE_URL;
 const title = `Collections — 92.5 Sterling Silver | ${site.brand.name}`;
 const description =
-  'Explore Shyam Sundar Chandiwala showcase collections: Jewellery, Men’s Collection, Gift Items, Utensils and Silver Idols in 92.5 hallmarked silver.';
+  'Explore Shyam Sundar Chandiwala 92.5 sterling silver collections: Jewellery, Men’s Collection, Gift Items, Utensils and Silver Idols across 21 showrooms.';
+const collectionsListSchema = {
+  '@type': 'ItemList',
+  name: `${site.brand.name} Showcase Collections`,
+  numberOfItems: collections.categories.length,
+  itemListElement: collections.categories.map((cat, idx) => ({
+    '@type': 'ListItem',
+    position: idx + 1,
+    name: cat.name,
+    url: resolveSiteUrl(`/collections/${cat.slug}/`, Astro.site, baseUrl),
+  })),
+};
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout
+  title={title}
+  description={description}
+  pageType="CollectionPage"
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Collections', url: '/collections/' },
+  ]}
+  structuredData={collectionsListSchema}
+>
   <section class="section section--ivory col-hero">
     <div class="container">
       <div class="col-hero__head" data-reveal>

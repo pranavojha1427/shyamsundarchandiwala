@@ -7,6 +7,9 @@ import {
   collections,
   storeReviewHighlights,
   site,
+  getAsset,
+  resolveSiteUrl,
+  buildVideoObjectSchema,
   buildStoreMapUrl,
   buildStorePhoneHref,
   buildWhatsappUrl,
@@ -62,16 +65,25 @@ const storeServices = [
   },
 ];
 
+const baseUrl = import.meta.env.BASE_URL;
+const storeCanonicalUrl = resolveSiteUrl(`/showrooms/${store.slug}/`, Astro.site, baseUrl);
+const storePhotoAsset = getAsset(store.photoAssetKey);
+const storePhotoUrl = resolveSiteUrl(storePhotoAsset.fallbackSrc, Astro.site, baseUrl);
+
 const storeSchema = {
-  '@context': 'https://schema.org',
   '@type': 'JewelryStore',
+  '@id': `${storeCanonicalUrl}#localbusiness`,
   name: `${site.brand.name} — ${store.name}`,
+  alternateName: store.sourceHeading || store.name,
   description,
-  url: `https://shyamsundarchandiwala.com/showrooms/${store.slug}`,
-  image: `https://shyamsundarchandiwala.com/assets/logo/SSC-logo-01-scaled.png`,
+  url: storeCanonicalUrl,
+  image: storePhotoUrl,
   telephone: `+91-${store.phone}`,
   email: store.email || site.contact.email,
+  priceRange: '₹₹',
   openingHours: store.hoursSchema,
+  hasMap: mapHref,
+  areaServed: [store.locality, store.city, store.state],
   address: {
     '@type': 'PostalAddress',
     streetAddress: store.address,
@@ -81,13 +93,57 @@ const storeSchema = {
     addressCountry: 'IN',
   },
   parentOrganization: {
-    '@type': 'Organization',
-    name: site.brand.name,
+    '@id': `${resolveSiteUrl('/', Astro.site, baseUrl)}#organization`,
   },
 };
+
+const faqSchema =
+  store.faqs && store.faqs.length > 0
+    ? {
+        '@type': 'FAQPage',
+        mainEntity: store.faqs.map((faq) => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: faq.answer,
+          },
+        })),
+      }
+    : null;
+
+const videoSchema = store.youtubeVideoId
+  ? buildVideoObjectSchema({
+      name: `${store.sourceHeading || store.name} Tour — ${site.brand.name}`,
+      description: `Virtual showroom tour of ${site.brand.name} ${store.name} in ${store.state}.`,
+      youtubeId: store.youtubeVideoId,
+      thumbnailUrl: storePhotoUrl,
+      siteUrl: Astro.site,
+      baseUrl,
+    })
+  : null;
+
+const storeStructuredData = [
+  storeSchema,
+  ...(faqSchema ? [faqSchema] : []),
+  ...(videoSchema ? [videoSchema] : []),
+];
+
+const storeOgVideo = store.youtubeVideoId ? `https://www.youtube.com/watch?v=${store.youtubeVideoId}` : undefined;
 ---
 
-<BaseLayout title={title} description={description} structuredData={storeSchema}>
+<BaseLayout
+  title={title}
+  description={description}
+  ogType="article"
+  ogVideo={storeOgVideo}
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Showrooms', url: '/showrooms/' },
+    { name: store.sourceHeading || store.name, url: `/showrooms/${store.slug}/` },
+  ]}
+  structuredData={storeStructuredData}
+>
   <!-- 1. Showroom Banner Header (Obsidian + Crimson Trim) -->
   <section class="section--ink store-detail-hero">
     <div class="container">

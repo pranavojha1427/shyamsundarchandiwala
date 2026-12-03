@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Picture from '../../components/Picture.astro';
 import FinalCta from '../../components/FinalCta.astro';
-import { collections, buildWhatsappUrl, site } from '../../utils/data';
+import { collections, buildWhatsappUrl, site, resolveSiteUrl } from '../../utils/data';
 
 export function getStaticPaths() {
   return collections.categories.map((cat) => ({
@@ -12,12 +12,37 @@ export function getStaticPaths() {
 }
 
 const { category } = Astro.props;
-const title = `${category.name} — 92.5 Silver Showcase | ${site.brand.name}`;
-const description = `${category.description} Enquire directly on WhatsApp or visit a Shyam Sundar Chandiwala showroom.`;
+const baseUrl = import.meta.env.BASE_URL;
+const title = (category as { seoTitle?: string }).seoTitle || `${category.name} — 92.5 Silver | ${site.brand.name}`;
+const description =
+  (category as { seoDescription?: string }).seoDescription ||
+  `${category.description} Enquire on WhatsApp or visit a ${site.brand.name} showroom.`;
 const otherCategories = collections.categories.filter((c) => c.slug !== category.slug);
+
+const categoryItemsSchema = {
+  '@type': 'ItemList',
+  name: `${category.name} — ${site.brand.name}`,
+  numberOfItems: category.items.length,
+  itemListElement: category.items.map((item, idx) => ({
+    '@type': 'ListItem',
+    position: idx + 1,
+    name: item.name,
+    url: resolveSiteUrl(`/collections/${category.slug}/#${item.id}`, Astro.site, baseUrl),
+  })),
+};
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout
+  title={title}
+  description={description}
+  pageType="CollectionPage"
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Collections', url: '/collections/' },
+    { name: category.name, url: `/collections/${category.slug}/` },
+  ]}
+  structuredData={categoryItemsSchema}
+>
   <section class="section section--ivory cat-page">
     <div class="container">
       <nav class="breadcrumbs" aria-label="Breadcrumb">

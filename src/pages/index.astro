@@ -11,23 +11,59 @@ import ServicesStrip from '../components/ServicesStrip.astro';
 import TestimonialCarousel from '../components/TestimonialCarousel.astro';
 import FinalCta from '../components/FinalCta.astro';
 import Picture from '../components/Picture.astro';
-import { site, campaigns, getStateSummary, getAsset } from '../utils/data';
+import {
+  site,
+  campaigns,
+  collections,
+  getStateSummary,
+  getAsset,
+  resolveSiteUrl,
+  buildVideoObjectSchema,
+} from '../utils/data';
 
 const summary = getStateSummary();
+const baseUrl = import.meta.env.BASE_URL;
 const heroAsset = getAsset(campaigns.heroSlides[0].assetKey);
 const heroAvifFallback = heroAsset.avifSrcset.split(',').pop()?.trim().split(' ')[0] || heroAsset.fallbackSrc;
 const preloadHero = campaigns.heroVideo?.active
   ? { fallback: campaigns.heroVideo.posterSrc || '/assets/hero/hero-poster.webp', type: 'image/webp' }
   : { srcset: heroAsset.avifSrcset, fallback: heroAvifFallback, type: 'image/avif' };
-const title = `${site.brand.name} — ${site.brand.tagline} | 92.5 Silver Showrooms`;
-const description = `${site.brand.heroStatement} Explore 92.5 hallmarked silver jewellery, utensils, divine silver idols and gifts across ${summary.totalShowrooms} showrooms in ${summary.totalStates} states.`;
+
+const title = `Elegant 925 Silver Jewellery | ${site.brand.name}`;
+const description = `Discover stunning 925 silver jewellery by ${site.brand.name}. Handcrafted rings, necklaces, earrings, utensils & silver idols across ${summary.totalShowrooms} showrooms.`;
+
+const homeFilmThumbnail = resolveSiteUrl(getAsset('user/vintage-telephone-showpiece.jpeg').fallbackSrc, Astro.site, baseUrl);
+const homeStructuredData = [
+  buildVideoObjectSchema({
+    name: `${site.brand.name} — ${site.brandFilm.title}`,
+    description: site.brandFilm.caption,
+    youtubeId: site.brandFilm.youtubeId,
+    thumbnailUrl: homeFilmThumbnail,
+    siteUrl: Astro.site,
+    baseUrl,
+  }),
+  {
+    '@type': 'ItemList',
+    name: `${site.brand.name} 92.5 Silver Collections`,
+    numberOfItems: collections.categories.length,
+    itemListElement: collections.categories.map((cat, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: cat.name,
+      url: resolveSiteUrl(`/collections/${cat.slug}/`, Astro.site, baseUrl),
+    })),
+  },
+];
 ---
 
 <BaseLayout
   title={title}
   description={description}
+  ogVideo={site.brandFilm.youtubeUrl}
   heroOverlay={true}
   preloadHeroAsset={preloadHero}
+  breadcrumbs={[{ name: 'Home', url: '/' }]}
+  structuredData={homeStructuredData}
 >
   <Hero />
 

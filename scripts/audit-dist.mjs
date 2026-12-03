@@ -64,7 +64,13 @@ const showroomsHasUpcoming = stores.upcoming.every((u) => showroomsHtml.includes
 const hasSitemap = fs.existsSync(path.join(DIST, 'sitemap-index.xml'));
 const hasRobots = fs.existsSync(path.join(DIST, 'robots.txt'));
 const hasOrgJsonLd = indexHtml.includes('"@type":"Organization"');
-const hasOgImage = indexHtml.includes('property="og:image"');
+const hasWebSiteJsonLd = indexHtml.includes('"@type":"WebSite"');
+const hasBreadcrumbJsonLd = indexHtml.includes('"@type":"BreadcrumbList"');
+const hasHomeVideoSchema = indexHtml.includes('"@type":"VideoObject"') && indexHtml.includes('property="og:video"');
+const hasRobotsMeta = /name="robots"\s+content="[^"]*max-image-preview:large/i.test(indexHtml);
+const hasOgImage = indexHtml.includes('property="og:image"') && indexHtml.includes('ssc-og-card.png');
+const notFoundHtml = fs.existsSync(path.join(DIST, '404.html')) ? fs.readFileSync(path.join(DIST, '404.html'), 'utf8') : '';
+const has404Noindex = /name="robots"\s+content="noindex,\s*nofollow"/i.test(notFoundHtml) && !/<link\s+rel="canonical"/i.test(notFoundHtml);
 const hasHeroVideoFiles =
   fs.existsSync(path.join(DIST, 'assets/hero/hero-reel.mp4')) &&
   fs.existsSync(path.join(DIST, 'assets/hero/hero-poster.webp')) &&
@@ -94,6 +100,8 @@ const storePageCheck = stores.showrooms.map((s) => {
     slug: s.slug,
     exists,
     hasJewelryStore: html.includes('"@type":"JewelryStore"'),
+    hasBreadcrumb: html.includes('"@type":"BreadcrumbList"'),
+    hasFaqSchema: !(s.faqs && s.faqs.length > 0) || html.includes('"@type":"FAQPage"'),
     hasTel: html.includes(`tel:+91${s.phone}`),
     hasWa: html.includes(`https://wa.me/91${s.phone}`),
     hasMap: html.includes('https://www.google.com/maps/embed'),
@@ -110,11 +118,22 @@ console.log('Forbidden pattern violations:', violations);
 console.log('Home has full StoreFinder section (expected false):', homeHasStoreFinder);
 console.log('Missing stores on /showrooms:', missingStoresPage.map((s) => s.name));
 console.log('Upcoming showroom on /showrooms:', showroomsHasUpcoming);
-console.log('SEO artifacts:', { hasSitemap, hasRobots, hasOrgJsonLd, hasOgImage, hasHeroVideoFiles });
+console.log('SEO artifacts:', {
+  hasSitemap,
+  hasRobots,
+  hasOrgJsonLd,
+  hasWebSiteJsonLd,
+  hasBreadcrumbJsonLd,
+  hasHomeVideoSchema,
+  hasRobotsMeta,
+  hasOgImage,
+  has404Noindex,
+  hasHeroVideoFiles,
+});
 console.log('Legal pages ok:', legalChecks.filter((x) => x.exists && x.hasExpectedText && x.linkedInFooter).length, '/', legalChecks.length);
 console.log(
   'Store detail pages ok:',
-  storePageCheck.filter((x) => x.exists && x.hasJewelryStore && x.hasTel && x.hasWa && x.hasMap && x.hasQr && x.hasYoutube && x.hasRichAbout).length,
+  storePageCheck.filter((x) => x.exists && x.hasJewelryStore && x.hasBreadcrumb && x.hasFaqSchema && x.hasTel && x.hasWa && x.hasMap && x.hasQr && x.hasYoutube && x.hasRichAbout).length,
   '/',
   storePageCheck.length
 );
@@ -127,10 +146,15 @@ if (
   !hasSitemap ||
   !hasRobots ||
   !hasOrgJsonLd ||
+  !hasWebSiteJsonLd ||
+  !hasBreadcrumbJsonLd ||
+  !hasHomeVideoSchema ||
+  !hasRobotsMeta ||
   !hasOgImage ||
+  !has404Noindex ||
   !hasHeroVideoFiles ||
   legalChecks.some((x) => !x.exists || !x.hasExpectedText || !x.linkedInFooter) ||
-  storePageCheck.some((x) => !x.exists || !x.hasJewelryStore || !x.hasTel || !x.hasWa || !x.hasMap || !x.hasQr || !x.hasYoutube || !x.hasRichAbout)
+  storePageCheck.some((x) => !x.exists || !x.hasJewelryStore || !x.hasBreadcrumb || !x.hasFaqSchema || !x.hasTel || !x.hasWa || !x.hasMap || !x.hasQr || !x.hasYoutube || !x.hasRichAbout)
 ) {
   console.error('AUDIT FAILED');
   process.exit(1);

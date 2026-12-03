@@ -2,11 +2,19 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { site, showrooms, buildWhatsappUrl } from '../utils/data';
 
-const title = `Contact Us — Help Desk & Showroom Enquiries | ${site.brand.name}`;
-const description = `Get in touch with ${site.brand.name}. Call or WhatsApp ${site.contact.phoneDisplay}, email ${site.contact.email}, or visit our help desk (${site.contact.helpDeskHours}).`;
+const title = `Contact Us — Help Desk & Showrooms | ${site.brand.name}`;
+const description = `Contact ${site.brand.name} for showroom appointments & 92.5 silver enquiries. Call or WhatsApp ${site.contact.phoneDisplay} or email ${site.contact.email}.`;
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout
+  title={title}
+  description={description}
+  pageType="ContactPage"
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Contact Us', url: '/contact/' },
+  ]}
+>
   <section class="section section--ivory contact-page">
     <div class="container">
       <div class="contact-page__grid">

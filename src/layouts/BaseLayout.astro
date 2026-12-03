@@ -5,7 +5,7 @@ import '../styles/motion.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import WhatsAppFab from '../components/WhatsAppFab.astro';
-import { site, campaigns } from '../utils/data';
+import { site, campaigns, resolveSiteUrl, type BreadcrumbItem } from '../utils/data';
 import cormorant400Url from '@fontsource/cormorant-garamond/files/cormorant-garamond-latin-400-normal.woff2?url';
 import cormorant500Url from '@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-normal.woff2?url';
 import cormorant400ItalicUrl from '@fontsource/cormorant-garamond/files/cormorant-garamond-latin-400-italic.woff2?url';
@@ -16,8 +16,16 @@ interface Props {
   title: string;
   description: string;
   ogImage?: string;
+  ogImageWidth?: number;
+  ogImageHeight?: number;
+  ogImageAlt?: string;
+  ogType?: 'website' | 'article';
+  ogVideo?: string;
+  pageType?: 'WebPage' | 'CollectionPage' | 'AboutPage' | 'ContactPage';
   canonicalPath?: string;
+  noindex?: boolean;
   heroOverlay?: boolean;
+  breadcrumbs?: BreadcrumbItem[];
   preloadHeroAsset?: { srcset?: string; fallback: string; type?: string };
   structuredData?: Record<string, unknown> | Record<string, unknown>[];
 }
@@ -25,25 +33,53 @@ interface Props {
 const {
   title,
   description,
-  ogImage = '/assets/logo/SSC-logo-01-scaled.png',
+  ogImage = '/assets/og/ssc-og-card.png',
+  ogImageWidth = 1200,
+  ogImageHeight = 630,
+  ogImageAlt = `${site.brand.name} — ${site.brand.tagline} (92.5 Sterling Silver)`,
+  ogType = 'website',
+  ogVideo,
+  pageType = 'WebPage',
   canonicalPath = Astro.url.pathname,
+  noindex = false,
   heroOverlay = false,
+  breadcrumbs = [{ name: 'Home', url: '/' }],
   preloadHeroAsset,
   structuredData,
 } = Astro.props;
 
-const siteOrigin = 'https://shyamsundarchandiwala.com';
-const canonicalUrl = new URL(canonicalPath, siteOrigin).toString();
-const ogImageUrl = new URL(ogImage, siteOrigin).toString();
+const baseUrl = import.meta.env.BASE_URL;
+const siteHomeUrl = resolveSiteUrl('/', Astro.site, baseUrl);
+const canonicalUrl = resolveSiteUrl(canonicalPath, Astro.site, baseUrl);
+const ogImageUrl = resolveSiteUrl(ogImage, Astro.site, baseUrl);
+const logoUrl = resolveSiteUrl('/assets/logo/SSC-logo-01-scaled.png', Astro.site, baseUrl);
+const showroomsSearchUrl = `${resolveSiteUrl('/showrooms/', Astro.site, baseUrl)}?q={search_term_string}`;
+
+const normalizedBreadcrumbs = breadcrumbs.map((b, idx) => ({
+  '@type': 'ListItem',
+  position: idx + 1,
+  name: b.name,
+  item: resolveSiteUrl(b.url, Astro.site, baseUrl),
+}));
 
 const organizationSchema = {
-  '@context': 'https://schema.org',
   '@type': 'Organization',
+  '@id': `${siteHomeUrl}#organization`,
   name: site.brand.name,
   alternateName: site.brand.shortName,
   description: site.brand.positioning,
-  url: siteOrigin,
-  logo: `${siteOrigin}/assets/logo/SSC-logo-01-scaled.png`,
+  url: siteHomeUrl,
+  logo: {
+    '@type': 'ImageObject',
+    '@id': `${siteHomeUrl}#organizationLogo`,
+    url: logoUrl,
+    width: 1600,
+    height: 1600,
+    caption: `${site.brand.name} Logo`,
+  },
+  image: {
+    '@id': `${siteHomeUrl}#organizationLogo`,
+  },
   telephone: '+91-86532-81818',
   email: site.contact.email,
   sameAs: site.contact.socials.map((s) => s.href),
@@ -56,11 +92,84 @@ const organizationSchema = {
   },
 };
 
-const schemas = structuredData
+const webSiteSchema = {
+  '@type': 'WebSite',
+  '@id': `${siteHomeUrl}#website`,
+  url: siteHomeUrl,
+  name: site.brand.name,
+  alternateName: `${site.brand.name} — ${site.brand.tagline}`,
+  description: site.brand.positioning,
+  inLanguage: 'en-IN',
+  publisher: {
+    '@id': `${siteHomeUrl}#organization`,
+  },
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: {
+      '@type': 'EntryPoint',
+      urlTemplate: showroomsSearchUrl,
+    },
+    'query-input': 'required name=search_term_string',
+  },
+};
+
+const breadcrumbListSchema = {
+  '@type': 'BreadcrumbList',
+  '@id': `${canonicalUrl}#breadcrumblist`,
+  itemListElement: normalizedBreadcrumbs,
+};
+
+const webPageSchema = {
+  '@type': pageType,
+  '@id': `${canonicalUrl}#webpage`,
+  url: canonicalUrl,
+  name: title,
+  description,
+  inLanguage: 'en-IN',
+  isPartOf: {
+    '@id': `${siteHomeUrl}#website`,
+  },
+  about: {
+    '@id': `${siteHomeUrl}#organization`,
+  },
+  breadcrumb: {
+    '@id': `${canonicalUrl}#breadcrumblist`,
+  },
+  primaryImageOfPage: {
+    '@type': 'ImageObject',
+    '@id': `${canonicalUrl}#primaryImage`,
+    url: ogImageUrl,
+    width: ogImageWidth,
+    height: ogImageHeight,
+    caption: ogImageAlt,
+  },
+  datePublished: '2025-05-20T05:14:45+00:00',
+  dateModified: new Date().toISOString(),
+};
+
+const extraList = structuredData
   ? Array.isArray(structuredData)
-    ? [organizationSchema, ...structuredData]
-    : [organizationSchema, structuredData]
-  : [organizationSchema];
+    ? structuredData
+    : [structuredData]
+  : [];
+
+const normalizedExtras = extraList.map((entry) => {
+  const { ['@context']: _ignored, ...rest } = entry;
+  return rest;
+});
+
+const schemaGraph = noindex
+  ? null
+  : {
+      '@context': 'https://schema.org',
+      '@graph': [
+        organizationSchema,
+        webSiteSchema,
+        breadcrumbListSchema,
+        webPageSchema,
+        ...normalizedExtras,
+      ],
+    };
 ---
 
 <!doctype html>
@@ -70,7 +179,12 @@ const schemas = structuredData
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonicalUrl} />
+    <meta
+      name="robots"
+      content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}
+    />
+    <meta name="author" content={site.brand.name} />
+    {!noindex && <link rel="canonical" href={canonicalUrl} />}
 
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" href="/favicon.png" />
@@ -93,22 +207,44 @@ const schemas = structuredData
     <link rel="preload" as="font" type="font/woff2" href={jost500Url} crossorigin />
     <meta name="theme-color" content="#0F0F10" />
 
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content={site.brand.name} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:image" content={ogImageUrl} />
+    {!noindex && (
+      <>
+        <meta property="og:locale" content="en_IN" />
+        <meta property="og:locale:alternate" content="en_US" />
+        <meta property="og:type" content={ogType} />
+        <meta property="og:site_name" content={site.brand.name} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={canonicalUrl} />
+        <meta property="og:image" content={ogImageUrl} />
+        <meta property="og:image:secure_url" content={ogImageUrl} />
+        <meta property="og:image:width" content={String(ogImageWidth)} />
+        <meta property="og:image:height" content={String(ogImageHeight)} />
+        <meta property="og:image:alt" content={ogImageAlt} />
+        {ogVideo && (
+          <>
+            <meta property="og:video" content={ogVideo} />
+            <meta property="og:video:secure_url" content={ogVideo} />
+          </>
+        )}
+        {ogType === 'article' && (
+          <>
+            <meta property="article:publisher" content="https://www.facebook.com/sschandiwala/" />
+            <meta property="article:modified_time" content={new Date().toISOString()} />
+          </>
+        )}
 
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@SSC_LLP" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={ogImageUrl} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:site" content="@SSC_LLP" />
+        <meta name="twitter:creator" content="@SSC_LLP" />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={ogImageUrl} />
+        <meta name="twitter:image:alt" content={ogImageAlt} />
+      </>
+    )}
 
-    {schemas.map((schema) => (
-      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
-    ))}
+    {schemaGraph && <script type="application/ld+json" set:html={JSON.stringify(schemaGraph)} />}
   </head>
   <body>
     <div id="scroll-progress-bar" class="scroll-progress" aria-hidden="true"></div>
